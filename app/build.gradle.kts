@@ -14,7 +14,7 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.21"
     id("com.android.built-in-kotlin")
     id("com.android.legacy-kapt")
-    id("com.google.devtools.ksp") version "2.3.12"
+    id("com.google.devtools.ksp") version "2.3.14"
     id("com.android.application")
     id("kotlin-parcelize")
     id("com.github.spotbugs")
@@ -57,7 +57,7 @@ android {
             providers.gradleProperty("NC_TEST_SERVER_PASSWORD").getOrElse("")
 
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // Checked by scripts/xenia/checkVersion.py, which also documents the scheme's invariants.
@@ -111,6 +111,12 @@ android {
                 events("started", "failed", "skipped")
                 exceptionFormat = TestExceptionFormat.FULL
             }
+            // Robolectric downloads its Android SDK jars itself, from Maven Central unless told otherwise. Take
+            // them from the mirror the build uses too, see build.gradle; Robolectric checks their SHA-512.
+            it.systemProperty(
+                "robolectric.dependency.repo.url",
+                "https://maven-central.storage-download.googleapis.com/maven2/"
+            )
         }
         unitTests.isReturnDefaultValues = true
     }
@@ -223,6 +229,7 @@ dependencies {
     constraints {
         implementation("com.google.guava:guava:33.7.2-android")
     }
+    implementation("androidx.core:core-telecom:1.0.0")
     implementation("androidx.media3:media3-session:1.11.1")
     kapt("org.jetbrains.kotlin:kotlin-metadata-jvm:$kotlinVersion")
     androidTestImplementation("androidx.room:room-testing-android:$roomVersion")
@@ -238,7 +245,7 @@ dependencies {
 
     implementation(fileTree(mapOf("include" to listOf("*"), "dir" to "libs")))
 
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion")
 
@@ -257,7 +264,7 @@ dependencies {
     implementation("com.github.bitfireAT:dav4jvm:2.1.3") {
         exclude(group = "org.ogce", module = "xpp3") // Android comes with its own XmlPullParser
     }
-    implementation("org.conscrypt:conscrypt-android:2.7.0")
+    implementation("org.conscrypt:conscrypt-android:2.9.0")
     implementation("com.github.nextcloud-deps:qrcodescanner:0.1.2.4") // "com.github.blikoon:QRCodeScanner:0.1.2"
 
     implementation("androidx.exifinterface:exifinterface:1.4.2")
@@ -270,6 +277,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycleVersion")
 
     implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.browser:browser:1.10.0")
 
     implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
     implementation("io.reactivex.rxjava2:rxjava:2.2.21")
@@ -279,7 +287,7 @@ dependencies {
     implementation("com.squareup.okhttp3:logging-interceptor:$okhttpVersion")
 
     implementation("com.bluelinelabs:logansquare:1.3.7")
-    implementation("com.fasterxml.jackson.core:jackson-core:2.22.4")
+    implementation("com.fasterxml.jackson.core:jackson-core:2.23.0")
     kapt("com.bluelinelabs:logansquare-compiler:1.3.7")
 
     implementation("com.squareup.retrofit2:retrofit:$retrofit2Version")
@@ -303,7 +311,7 @@ dependencies {
     implementation("androidx.room:room-ktx:$roomVersion")
 
     implementation("org.parceler:parceler-api:$parcelerVersion")
-    implementation("org.apache.commons:commons-lang3:3.21.0")
+    implementation("org.apache.commons:commons-lang3:3.22.0")
     implementation("com.google.code.findbugs:jsr305:3.0.2")
     implementation("joda-time:joda-time:2.15.0")
     implementation("io.coil-kt:coil:$coilKtVersion")
@@ -331,7 +339,7 @@ dependencies {
     implementation("io.noties.markwon:ext-tasklist:$markwonVersion")
     implementation("io.noties.markwon:ext-tables:$markwonVersion")
 
-    implementation("io.github.crow-misia.libyuv:libyuv-android:0.43.2")
+    implementation("io.github.crow-misia.libyuv:libyuv-android:0.44.0")
 
     // Avatar picker
     implementation("com.github.nextcloud-deps:ImagePicker:2.1.0.2")
@@ -353,13 +361,13 @@ dependencies {
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.sharetarget:sharetarget:1.2.0")
     implementation("androidx.activity:activity-ktx:1.13.0")
-    implementation("com.github.nextcloud.android-common:ui:0.34.0")
-    implementation("com.github.nextcloud.android-common:core:0.34.0")
+    implementation("com.github.nextcloud.android-common:ui:580a84868ae2af10b2ace13dadc083f166047493")
+    implementation("com.github.nextcloud.android-common:core:580a84868ae2af10b2ace13dadc083f166047493")
     implementation("com.github.nextcloud-deps:android-talk-webrtc:155.8059.1")
     implementation("com.github.nextcloud-releases:talk-clients-vodozemac:0.0.2")
 
     "gplayImplementation"("com.google.android.gms:play-services-base:18.11.1")
-    "gplayImplementation"("com.google.firebase:firebase-messaging:26.0.1")
+    "gplayImplementation"("com.google.firebase:firebase-messaging:26.0.2")
 
     implementation("org.unifiedpush.android:connector:3.3.5")
     "genericImplementation"("org.unifiedpush.android:embedded-fcm-distributor:3.1.0")
@@ -376,6 +384,7 @@ dependencies {
     // tests
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4:1.12.1")
+    testImplementation("androidx.compose.ui:ui-test-junit4:1.12.1")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 
     testImplementation("junit:junit:4.13.2")
@@ -410,7 +419,7 @@ dependencies {
     testImplementation("com.squareup.okhttp3:mockwebserver3:$okhttpVersion")
     testImplementation("com.squareup.okhttp3:okhttp-tls:$okhttpVersion")
     testImplementation("com.google.dagger:hilt-android-testing:2.60.1")
-    testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation("org.robolectric:robolectric:4.18")
     // conscrypt-android provides Android JNI libs only; the openjdk-uber variant bundles
     // JVM host natives so Robolectric can initialise the security provider without crashing.
     testImplementation("org.conscrypt:conscrypt-openjdk-uber:2.7.0")

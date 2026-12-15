@@ -9,7 +9,6 @@ package com.nextcloud.talk.jobs
 import android.Manifest
 import android.accounts.Account
 import android.accounts.AccountManager
-import android.app.Activity
 import android.content.ContentProviderOperation
 import android.content.Context
 import android.content.OperationApplicationException
@@ -471,7 +470,6 @@ class ContactAddressBookWorker(val context: Context, workerParameters: WorkerPar
 
     companion object {
         const val TAG = "ContactAddressBook"
-        const val REQUEST_PERMISSION = 231
         const val KEY_FORCE = "KEY_FORCE"
         const val DELETE_ALL = "DELETE_ALL"
         const val TAG_UPLOAD = "ContactAddressBookUpload"
@@ -496,41 +494,25 @@ class ContactAddressBookWorker(val context: Context, workerParameters: WorkerPar
             }
         }
 
-        fun enqueueUpload(context: Context, force: Boolean) {
-            WorkManager.getInstance(context).enqueue(uploadRequest(force))
-        }
-
         private fun uploadRequest(force: Boolean): OneTimeWorkRequest =
             OneTimeWorkRequest.Builder(ContactAddressBookWorker::class.java)
                 .setInputData(Data.Builder().putBoolean(KEY_FORCE, force).build())
                 .addTag(TAG_UPLOAD)
                 .build()
 
-        fun checkPermission(activity: Activity, context: Context): Boolean {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CONTACTS) !=
-                PackageManager.PERMISSION_GRANTED ||
-                ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) !=
-                PackageManager.PERMISSION_GRANTED
-            ) {
-                activity.requestPermissions(
-                    arrayOf(Manifest.permission.WRITE_CONTACTS, Manifest.permission.READ_CONTACTS),
-                    REQUEST_PERMISSION
-                )
-                return false
-            } else {
-                enqueueUpload(context, force = true)
-                return true
-            }
+        /** Synchronizes the address book now, regardless of when it was synchronized last. */
+        fun syncNow(workManager: WorkManager) {
+            workManager.enqueue(uploadRequest(force = true))
         }
 
-        fun deleteAll(workManager: WorkManager = WorkManager.getInstance()) {
+        fun deleteAll(workManager: WorkManager) {
+            // an upload still queued or running must not bring the contacts back (XEN-287)
             workManager.cancelAllWorkByTag(TAG_UPLOAD)
-            workManager
-                .enqueue(
-                    OneTimeWorkRequest.Builder(ContactAddressBookWorker::class.java)
-                        .setInputData(Data.Builder().putBoolean(DELETE_ALL, true).build())
-                        .build()
-                )
+            workManager.enqueue(
+                OneTimeWorkRequest.Builder(ContactAddressBookWorker::class.java)
+                    .setInputData(Data.Builder().putBoolean(DELETE_ALL, true).build())
+                    .build()
+            )
         }
     }
 }

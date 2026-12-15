@@ -7,7 +7,6 @@
  */
 package com.nextcloud.talk.chat.viewmodels
 
-import android.app.Activity
 import android.content.Context
 import android.net.Uri
 import android.os.Bundle
@@ -15,22 +14,30 @@ import android.provider.OpenableColumns
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
+import androidx.core.net.toUri
+import androidx.core.content.FileProvider
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.asFlow
 import androidx.lifecycle.viewModelScope
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
 import com.google.gson.Gson
+import com.nextcloud.talk.BuildConfig
 import com.nextcloud.talk.R
 import com.nextcloud.talk.application.NextcloudTalkApplication
 import com.nextcloud.talk.arbitrarystorage.ArbitraryStorageManager
 import com.nextcloud.talk.chat.data.ChatMessageRepository
+import com.nextcloud.talk.chat.data.LinkPreviewCache
 import com.nextcloud.talk.chat.data.io.AudioFocusRequestManager
 import com.nextcloud.talk.chat.data.io.MediaRecorderManager
 import com.nextcloud.talk.chat.data.model.ChatMessage
 import com.nextcloud.talk.chat.data.model.FileParameters
 import com.nextcloud.talk.chat.data.network.ChatNetworkDataSource
+import com.nextcloud.talk.chat.runProviderCall
 import com.nextcloud.talk.chat.ui.model.ChatMessageUi
 import com.nextcloud.talk.chat.ui.model.MessageStatusIcon
 import com.nextcloud.talk.chat.ui.model.MessageTypeContent
@@ -43,14 +50,10 @@ import com.nextcloud.talk.conversationlist.viewmodels.ConversationsListViewModel
 import com.nextcloud.talk.dagger.modules.ApplicationScope
 import com.nextcloud.talk.data.database.mappers.toDomainModel
 import com.nextcloud.talk.data.database.model.ChatMessageEntity
-import com.nextcloud.talk.data.database.model.SendStatus
 import com.nextcloud.talk.data.user.model.User
 import com.nextcloud.talk.jobs.ReadMarkerSyncWorker
 import com.nextcloud.talk.jobs.SendMessageWorker
 import com.nextcloud.talk.jobs.ShareOperationWorker
-import androidx.lifecycle.asFlow
-import androidx.work.WorkInfo
-import androidx.work.WorkManager
 import com.nextcloud.talk.jobs.UploadAndShareFilesWorker
 import com.nextcloud.talk.logger.Logger
 import com.nextcloud.talk.mediaviewer.model.MediaViewerGroup
@@ -75,7 +78,7 @@ import com.nextcloud.talk.threadsoverview.data.ThreadsRepository
 import com.nextcloud.talk.users.UserManager
 import com.nextcloud.talk.utils.ApiUtils
 import com.nextcloud.talk.utils.CapabilitiesUtil.hasSpreedFeatureCapability
-import com.nextcloud.talk.utils.CharacterAvatarUtils
+import com.nextcloud.talk.utils.ContactUtils
 import com.nextcloud.talk.utils.ConversationUtils
 import com.nextcloud.talk.utils.Mimetype
 import com.nextcloud.talk.utils.MimetypeUtils
@@ -83,12 +86,12 @@ import com.nextcloud.talk.utils.ParticipantPermissions
 import com.nextcloud.talk.utils.SpreedFeatures
 import com.nextcloud.talk.utils.UploadSourceGrants
 import com.nextcloud.talk.utils.UserIdUtils
-import com.nextcloud.talk.utils.throttleLatest
 import com.nextcloud.talk.utils.bundle.BundleKeys
 import com.nextcloud.talk.utils.isTransientFailure
 import com.nextcloud.talk.utils.message.SendMessageUtils
 import com.nextcloud.talk.utils.message.groupHashOf
 import com.nextcloud.talk.utils.preferences.AppPreferences
+import com.nextcloud.talk.utils.throttleLatest
 import com.nextcloud.talk.webrtc.WebSocketConnectionHelper
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -117,6 +120,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -146,7 +150,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.util.UUID
 import javax.inject.Inject
-import androidx.core.net.toUri
 
 private const val FILE_PLACEHOLDER_MESSAGE = "{file}"
 private const val VCARD_MIMETYPE = "text/vcard"
@@ -360,11 +363,9 @@ class ChatViewModel @AssistedInject constructor(
     private val _noMoreSearchResults = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val noMoreSearchResults: MutableSharedFlow<Unit> = _noMoreSearchResults
 
-    private var localLastReadMessage: Int = 0
-
     // Newest message list from the database, updated before the throttled rebuild of the UI items. It is the
     // source of truth for the user's own sends (temporary copy with its send status, then the accepted
-    // message) when the read marker is decided, see updateRemoteLastReadMessageIfNeeded.
+    // message) when the read marker is decided, see onNewestMessageSeen.
     @Volatile
     private var latestMessages: List<ChatMessage> = emptyList()
 
@@ -388,6 +389,10 @@ class ChatViewModel @AssistedInject constructor(
 
     private var lobbyPollingJob: Job? = null
 
+    // The message polling lives as long as this view model. A new screen after a configuration change calls
+    // initData() again, which must not start a second polling loop next to the running one.
+    private var messagePollingJob: Job? = null
+
     private val _uploadProgressMap = MutableStateFlow<Map<String, Int>>(emptyMap())
     val uploadProgressMap: StateFlow<Map<String, Int>> = _uploadProgressMap
 
@@ -404,8 +409,8 @@ class ChatViewModel @AssistedInject constructor(
     // name, which would otherwise cancel every other queued upload too.
     private val uploadReferenceToWorkId = mutableMapOf<String, UUID>()
 
-    // Maps referenceId -> the order files were sent in during this screen's session, assigned the
-    // moment each upload starts. Deliberately session-local and never persisted or sent anywhere:
+    // Maps referenceId -> the order files and text messages were sent in during this screen's session,
+    // assigned the moment each upload starts or each text message is stored for sending. Deliberately session-local and never persisted or sent anywhere:
     // uploads within a conversation are chained sequentially (see UploadAndShareFilesWorker.upload),
     // so a file can still be mid-upload when an earlier one in the same batch has already synced
     // back with its real, server-assigned timestamp - which, purely because of how long the earlier
@@ -417,25 +422,15 @@ class ChatViewModel @AssistedInject constructor(
     private val referenceIdSendSequence = mutableMapOf<String, Long>()
     private var nextSendSequenceValue = 0L
 
-    // Corrects the relative order of messages we know the local send sequence for (see
-    // referenceIdSendSequence above), leaving every other message's position untouched - so this
-    // never reorders anything relative to messages with no known hint (other users' messages,
-    // messages sent before this screen session, older history, ...), only fixes the relative order
-    // among messages from the SAME batch while some are still catching up on syncing. Applied the
-    // same way as applyMessageGrouping()/applySystemMessageGrouping() above it: in place, on the raw
-    // ChatMessage list, before it's mapped to ChatMessageUi.
-    @Suppress("Detekt.ReturnCount")
-    private fun reorderKnownSendSequence(messages: MutableList<ChatMessage>) {
-        if (referenceIdSendSequence.isEmpty()) return
-
-        val hintedIndices = messages.indices.filter { referenceIdSendSequence.containsKey(messages[it].referenceId) }
-        if (hintedIndices.size < 2) return
-
-        val hintedItems = hintedIndices.map { messages[it] }
-        val sortedItems = hintedItems.sortedBy { referenceIdSendSequence[it.referenceId] }
-        if (sortedItems == hintedItems) return
-
-        hintedIndices.forEachIndexed { position, index -> messages[index] = sortedItems[position] }
+    /**
+     * Records that the message with [referenceId] was sent from this chat now, after the ones recorded before. Its
+     * server copy has the server timestamp and a positive id, which sort it below the messages of the same batch still
+     * pending; the sequence keeps it in place, see [reorderKnownSendSequence].
+     */
+    fun registerSendSequence(referenceId: String) {
+        synchronized(referenceIdSendSequence) {
+            referenceIdSendSequence[referenceId] = nextSendSequenceValue++
+        }
     }
 
     fun cancelUpload(referenceId: String) {
@@ -460,8 +455,8 @@ class ChatViewModel @AssistedInject constructor(
      * The locally known media (image/video) groups for the media viewer, oldest first - every
      * already-synced MessageItem/MediaGroupItem currently loaded in this chat. This is what lets
      * the viewer navigate toward newer items instantly (bounded by what's already loaded here) and
-     * toward older items without a network round trip until this local knowledge is exhausted -
-     * see MediaViewerViewModel.loadOlderGroups(). The caller locates the tapped message's own
+     * toward older items, which MediaViewerViewModel.loadOlderGroups() extends from the network
+     * before this local knowledge is exhausted. The caller locates the tapped message's own
      * position within the result.
      */
     fun mediaViewerSeed(): List<MediaViewerGroup> =
@@ -506,11 +501,37 @@ class ChatViewModel @AssistedInject constructor(
     override fun onStop(owner: LifecycleOwner) {
         super.onStop(owner)
         currentLifeCycleFlag = LifeCycleFlag.STOPPED
-        // a rotation stops the activity but not the recording: the new activity goes on with it
-        if ((owner as? Activity)?.isChangingConfigurations != true) {
-            mediaRecorderManager.handleOnStop()
-        }
+        // A stopped chat keeps a voice recording running: it ends when the chat is left (onCleared) or by
+        // interruptAudioRecording, not when a rotation or another Talk screen like the media viewer covers the chat.
         chatRepository.handleOnStop()
+    }
+
+    override fun onCleared() {
+        // the recording can not be shown again once the chat is gone
+        if (mediaRecorderManager.mediaRecorderState == MediaRecorderManager.MediaRecorderState.RECORDING) {
+            stopAndDiscardAudioRecording()
+        }
+    }
+
+    /**
+     * Ends a running recording although the chat was not left, e.g. because the app went to the background: a locked
+     * recording keeps what was captured so far and is shown as interrupted, a recording that was still held is
+     * discarded like on a cancelled touch.
+     */
+    fun interruptAudioRecording() {
+        if (mediaRecorderManager.mediaRecorderState != MediaRecorderManager.MediaRecorderState.RECORDING) {
+            return
+        }
+        if (_getVoiceRecordingLocked.value == true) {
+            stopAudioRecording()
+            _voiceRecordingInterrupted.value = true
+        } else {
+            stopAndDiscardAudioRecording()
+        }
+    }
+
+    fun onVoiceRecordingInterruptionShown() {
+        _voiceRecordingInterrupted.value = false
     }
 
     fun onSignalingChatMessageReceived(chatMessages: List<ChatMessageDto>) {
@@ -530,6 +551,12 @@ class ChatViewModel @AssistedInject constructor(
     private val _getVoiceRecordingInProgress: MutableLiveData<Boolean> = MutableLiveData()
     val getVoiceRecordingInProgress: LiveData<Boolean>
         get() = _getVoiceRecordingInProgress
+
+    private val _voiceRecordingInterrupted: MutableLiveData<Boolean> = MutableLiveData(false)
+
+    /** True while the stop of a locked recording by leaving the app was not shown to the user yet. */
+    val voiceRecordingInterrupted: LiveData<Boolean>
+        get() = _voiceRecordingInterrupted
 
     private val _getVoiceRecordingLocked: MutableLiveData<Boolean> = MutableLiveData()
     val getVoiceRecordingLocked: LiveData<Boolean>
@@ -582,6 +609,8 @@ class ChatViewModel @AssistedInject constructor(
     fun dismissMessageActions() {
         _messageActionsMessageId.value = null
     }
+
+    val messageSelection = MessageSelection()
 
     val getLastCommonReadFlow = chatRepository.lastCommonReadFlow
 
@@ -663,6 +692,14 @@ class ChatViewModel @AssistedInject constructor(
     val actionFailures: SharedFlow<Int> = _actionFailures
 
     private val reactionLocks = mutableMapOf<Int, Mutex>()
+
+    private val linkPreviews = LinkPreviewCache(viewModelScope, LINK_PREVIEW_CACHE_SIZE) { url ->
+        withContext(Dispatchers.IO) {
+            chatNetworkDataSource
+                .getOpenGraph(currentUser.getCredentials(), currentUser.baseUrl!!, url)
+                ?.openGraphObject
+        }
+    }
 
     @Volatile private var firstUnreadMessageId: Int? = null
 
@@ -753,7 +790,6 @@ class ChatViewModel @AssistedInject constructor(
         map { entities ->
             entities.map { entity ->
                 entity.toDomainModel().apply {
-                    avatarUrl = getAvatarUrl(this)
                     incoming = actorId != userId
                 }
             }
@@ -800,6 +836,21 @@ class ChatViewModel @AssistedInject constructor(
                         .map { messages -> messages.associateBy { it.jsonMessageId.toLong() } }
                 }
             }
+
+    /**
+     * Reply count of the open thread, read from its cached messages. Every thread message carries the thread's
+     * current count, so this follows the chat while it is open. Emits nothing outside of a thread.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val cachedThreadReplies: Flow<Int> =
+        conversationThreadId?.let { threadId ->
+            conversationAndUserFlow
+                .flatMapLatest { (conversation, _) ->
+                    chatRepository.observeThreadReplies(conversation.internalId, threadId)
+                }
+                .filterNotNull()
+                .distinctUntilChanged()
+        } ?: emptyFlow()
 
     // ------------------------------
     // Last read message cache
@@ -1257,14 +1308,18 @@ class ChatViewModel @AssistedInject constructor(
                         .distinct()
 
                 val isClassified = conversation != null && ConversationUtils.isClassified(conversation, capabilities)
-                val user = currentUserFlow.value
+                val user = currentUser
+                val authHeader = ApiUtils.getCredentials(user.username, user.token)
                 applyMessageGrouping(messages)
                 applySystemMessageGrouping(messages)
-                reorderKnownSendSequence(messages)
+                synchronized(referenceIdSendSequence) {
+                    reorderKnownSendSequence(messages, referenceIdSendSequence)
+                }
                 val uiMessages = messages.map { message ->
                     val parent: ChatMessage? = combinedMap[message.parentMessageId]
                     message.toUiModel(
-                        user = user ?: currentUser,
+                        user = user,
+                        authHeader = authHeader,
                         chatMessage = message,
                         lastCommonReadMessageId = lastCommonRead,
                         parentMessage = parent,
@@ -1291,6 +1346,7 @@ class ChatViewModel @AssistedInject constructor(
                 _uiState.update { current ->
                     current.copy(items = items)
                 }
+                messageSelection.retainOnly(items.flatMapTo(HashSet()) { it.selectableMessageIds() })
             }
             .launchIn(viewModelScope)
     }
@@ -1468,11 +1524,13 @@ class ChatViewModel @AssistedInject constructor(
 
                 // The live-update mode (chat relay vs long polling) is decided in parallel: the
                 // initial load must never wait for the websocket to connect.
-                viewModelScope.launch {
-                    val isChatRelaySupported = withTimeoutOrNull(WEBSOCKET_CONNECT_TIMEOUT_MS) {
-                        awaitChatRelaySupport(user)
-                    } ?: false
-                    startMessagePolling(isChatRelaySupported)
+                if (messagePollingJob == null) {
+                    messagePollingJob = viewModelScope.launch {
+                        val isChatRelaySupported = withTimeoutOrNull(WEBSOCKET_CONNECT_TIMEOUT_MS) {
+                            awaitChatRelaySupport(user)
+                        } ?: false
+                        startMessagePolling(isChatRelaySupported)
+                    }
                 }
 
                 loadInitialMessages(
@@ -1481,8 +1539,33 @@ class ChatViewModel @AssistedInject constructor(
                 )
 
                 getCapabilities(user, chatRoomToken, conversation)
+                refreshThreadReplies(credentials, user)
             }
             .launchIn(viewModelScope)
+    }
+
+    /**
+     * Updates the reply counts of the cached thread roots of the main chat with the counts of the recently
+     * active threads on the server. Does nothing inside a thread or when the server has no threads.
+     */
+    @Suppress("Detekt.TooGenericExceptionCaught")
+    private fun refreshThreadReplies(credentials: String, user: User) {
+        if (conversationThreadId != null) return
+        viewModelScope.launch {
+            val capabilities = spreedCapabilities.filterNotNull().first()
+            if (!hasSpreedFeatureCapability(capabilities, SpreedFeatures.THREADS)) return@launch
+            try {
+                val url = ApiUtils.getUrlForRecentThreads(version = 1, baseUrl = user.baseUrl, token = chatRoomToken)
+                val threads = threadsRepository.getThreads(credentials, url, RECENT_THREADS_LIMIT).ocs?.data.orEmpty()
+                chatRepository.updateThreadReplies(
+                    threads.mapNotNull { it.thread }.associate { it.id.toLong() to it.numReplies }
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logger.e(TAG, "Failed to refresh the reply counts of the recent threads", e)
+            }
+        }
     }
 
     fun isChatRelaySupported(user: User): Boolean {
@@ -1504,10 +1587,6 @@ class ChatViewModel @AssistedInject constructor(
                 chatRepository.updateConversation(conversation)
 
                 getCapabilities(user, chatRoomToken, conversation)
-
-                advanceLocalLastReadMessageIfNeeded(
-                    conversation.lastReadMessage
-                )
             }
             .launchIn(viewModelScope)
     }
@@ -1658,24 +1737,6 @@ class ChatViewModel @AssistedInject constructor(
     }
 
     // val timeString = DateUtils.getLocalTimeStringFromTimestamp(message.timestamp)
-
-    /**
-     * Avatar to request from the server for a message, empty for the actors the server has none for
-     * - those get their avatar drawn on the client instead, see [CharacterAvatarUtils].
-     */
-    fun getAvatarUrl(message: ChatMessage): String =
-        if (!message.hasClientSideAvatar()) {
-            ApiUtils.getUrlForAvatar(
-                currentUser.baseUrl,
-                message.actorId,
-                false
-            )
-        } else {
-            ""
-        }
-
-    private fun ChatMessage.hasClientSideAvatar(): Boolean =
-        CharacterAvatarUtils.avatarFor(actorType, actorId, actorDisplayName, guestLabel = null) != null
 
     fun initData() {
         chatRepository.initData(
@@ -1992,6 +2053,12 @@ class ChatViewModel @AssistedInject constructor(
 
     fun messageIdsToDelete(messageId: Int): List<Int> = messageIdsToDelete(_uiState.value.items, messageId)
 
+    fun messageIdsToForward(selectedIds: Collection<Int>): List<Int> =
+        messageIdsToForward(_uiState.value.items, selectedIds)
+
+    fun selectedIdOfRow(selectedIds: Set<Int>, messageId: Int): Int? =
+        selectedIdOfRow(_uiState.value.items, selectedIds, messageId)
+
     fun deleteChatMessages(credentials: String, urlsByMessageId: Map<Int, String>) {
         val deletedPlaceholder = NextcloudTalkApplication.sharedApplication!!
             .getString(R.string.message_deleted_by_you)
@@ -2019,92 +2086,47 @@ class ChatViewModel @AssistedInject constructor(
     }
 
     // Runs on the background dispatcher of the rebuild pipeline (flowOn in observeMessages): it only
-    // publishes the immutable list through a volatile field. localLastReadMessage is written on the main
-    // thread only, so the own message is combined with it when the marker is decided (readMarkerToSend).
+    // publishes the immutable list through a volatile field. The own message is combined with the reported
+    // message on the main thread when the marker is decided (onNewestMessageSeen).
     //
     // Only the list of the newest messages counts. A window around a quoted or searched message (search and
     // old chat block mode) can lie far from them and miss the own message just sent, which must still be
-    // known when the chat is left from there.
+    // known when the read marker is decided.
     private fun onMessagesChanged(messages: List<ChatMessage>) {
         if (chatMode.value == ChatMode.DEFAULT_MODE || contextAnchorMessageId.value == null) {
             latestMessages = messages
         }
     }
 
-    fun advanceLocalLastReadMessageIfNeeded(messageId: Int) {
-        Log.d(TAG, "advanceLocalLastReadMessageIfNeeded, messageId: $messageId")
-        Log.d(TAG, "advanceLocalLastReadMessageIfNeeded, localLastReadMessage: $localLastReadMessage")
-
-        if (keepMarkedAsUnread) {
-            Log.d(TAG, "advanceLocalLastReadMessageIfNeeded, skipped: the chat was marked as unread")
-            return
-        }
-
-        if (localLastReadMessage < messageId && -1 < messageId) {
-            Log.d(TAG, "advanceLocalLastReadMessageIfNeeded, setting localLastReadMessage to $messageId")
-            localLastReadMessage = messageId
-        }
-    }
-
     /**
-     * Please use with caution to not spam the server
+     * Marks the chat as read up to [messageId], the newest message the user has seen. Nothing happens when the
+     * chat was marked as unread, or when the conversation is already read that far.
      */
-    fun updateRemoteLastReadMessageIfNeeded() {
-        Log.d(TAG, "updateRemoteLastReadMessageIfNeeded, localLastReadMessage: $localLastReadMessage")
+    fun onNewestMessageSeen(messageId: Int) {
+        Log.d(TAG, "onNewestMessageSeen, messageId: $messageId")
         if (keepMarkedAsUnread) {
-            Log.d(TAG, "updateRemoteLastReadMessageIfNeeded, skipped: the chat was marked as unread")
+            Log.d(TAG, "onNewestMessageSeen, skipped: the chat was marked as unread")
             return
         }
-        val conversationLastReadMessage = _uiState.value.conversation?.lastReadMessage ?: return
-        Log.d(TAG, "updateRemoteLastReadMessageIfNeeded, conversation.lastReadMessage: $conversationLastReadMessage")
-
-        val messages = latestMessages
-        val newestOwnMessageId = newestOwnMessageId(messages)
-        val marker = localReadMarker(
-            localLastReadMessage = localLastReadMessage,
-            conversationLastReadMessage = conversationLastReadMessage,
-            newestOwnMessageId = newestOwnMessageId
-        )
-        if (marker != null) {
-            // The local read state is always written; only the server request waits for an own message
-            // that is still on its way (offline queue included), see readMarkerToSend.
-            val sendToServer = readMarkerToSend(
-                localLastReadMessage = localLastReadMessage,
+        val marker = _uiState.value.conversation?.lastReadMessage?.let { conversationLastReadMessage ->
+            localReadMarker(
+                messageId = messageId,
                 conversationLastReadMessage = conversationLastReadMessage,
-                newestOwnMessageId = newestOwnMessageId,
-                hasUnconfirmedOwnMessage = hasUnconfirmedOwnMessage(messages)
-            ) != null
-            Log.d(TAG, "updateRemoteLastReadMessageIfNeeded, setChatReadMessage, sendToServer: $sendToServer")
-
-            setChatReadMessage(marker, sendToServer)
-        }
+                newestOwnMessageId = newestOwnMessageId(latestMessages)
+            )
+        } ?: return
+        Log.d(TAG, "onNewestMessageSeen, markChatAsRead: $marker")
+        markChatAsRead(marker)
     }
 
-    /**
-     * Marks the chat as read up to [lastReadMessage]: the local conversation entry is updated
-     * immediately (optimistic, so the conversation list reflects it right away) while sending the
-     * marker to the server is delegated to [ReadMarkerSyncWorker], which retries transient
-     * failures with backoff. The server stays the authority — every room list sync re-asserts its
-     * read state, so a marker that ultimately could not be sent falls back to the server state
-     * instead of leaving the client diverged.
-     *
-     * [markPendingReadMarker] runs synchronously, before anything is launched, so the marker is
-     * armed the instant this returns: leaving the chat commonly races the conversation list's own
-     * resume-triggered sync, and that race is only guarded correctly if the pending marker already
-     * exists by the time the sync's response is merged. [updateLocalReadState] itself does two
-     * suspending database reads before writing - registering the marker only there, inside a
-     * launched coroutine, previously left a real gap (observed at ~250ms, more under main-thread
-     * contention) during which such a sync could see no pending marker yet and apply unguarded.
-     */
     /**
      * Marks the chat as unread from [firstUnreadMessage] on: the read marker moves back to the message
      * before it, the conversation entry is left unread until the server reports its own state, and the
-     * chat stops advancing the marker on its own for the rest of this visit - otherwise scrolling, or
-     * simply leaving the chat, would immediately mark everything read again.
+     * chat stops advancing the marker on its own for the rest of this visit - otherwise staying at the
+     * newest messages would immediately mark everything read again.
      */
     fun markChatAsUnread(lastReadMessage: Int) {
         keepMarkedAsUnread = true
-        localLastReadMessage = lastReadMessage
         resetUnreadMarkerCache()
         _uiState.update { it.copy(markedAsUnreadByUser = true) }
 
@@ -2119,20 +2141,26 @@ class ChatViewModel @AssistedInject constructor(
         )
     }
 
-    fun setChatReadMessage(lastReadMessage: Int, sendToServer: Boolean = true) {
+    /**
+     * Marks the chat as read up to [lastReadMessage]: the local conversation entry is updated
+     * immediately (optimistic, so the conversation list reflects it right away) while sending the
+     * marker to the server is delegated to [ReadMarkerSyncWorker], which retries transient
+     * failures with backoff. The server stays the authority — every room list sync re-asserts its
+     * read state, so a marker that ultimately could not be sent falls back to the server state
+     * instead of leaving the client diverged.
+     *
+     * [markPendingReadMarker] runs synchronously, before anything is launched, so the marker is
+     * armed the instant this returns: the marker commonly races a room list sync, e.g. the conversation
+     * list's own resume-triggered sync, and that race is only guarded correctly if the pending marker already
+     * exists by the time the sync's response is merged. [updateLocalReadState] does suspending
+     * database reads before it writes, so a sync merged meanwhile would find no pending marker yet
+     * and apply unguarded.
+     */
+    fun markChatAsRead(lastReadMessage: Int) {
         // marking as read is the explicit counterpart of marking as unread and hands the read marker
         // back to the automatic handling
         keepMarkedAsUnread = false
         _uiState.update { it.copy(markedAsUnreadByUser = false) }
-        if (!sendToServer) {
-            // The marker waits for an own message that is on its way: show the lower unread count, but keep
-            // the stored marker and register nothing pending, so the marker is decided again (and sent) by
-            // the next call once the message is confirmed or failed.
-            viewModelScope.launch {
-                chatRepository.updateLocalUnreadCountOnly(lastReadMessage)
-            }
-            return
-        }
         chatRepository.markPendingReadMarker(lastReadMessage)
         viewModelScope.launch {
             chatRepository.updateLocalReadState(lastReadMessage)
@@ -2342,21 +2370,27 @@ class ChatViewModel @AssistedInject constructor(
     fun startAudioRecording(context: Context, currentConversation: ConversationModel) {
         audioFocusRequestManager.audioFocusRequest(true) {
             Log.d(TAG, "Recording Started")
-            mediaRecorderManager.start(context, currentConversation)
+            mediaRecorderManager.start(context, currentConversation, onSilenced = ::interruptAudioRecording)
             _getVoiceRecordingInProgress.postValue(true)
         }
     }
 
+    /** Stops the recorder whether or not the audio focus is given back, so the shown state never outlasts it. */
     fun stopAudioRecording() {
-        audioFocusRequestManager.audioFocusRequest(false) {
-            mediaRecorderManager.stop()
-            _getVoiceRecordingInProgress.postValue(false)
-            Log.d(TAG, "Recording stopped")
-        }
+        mediaRecorderManager.stop()
+        _getVoiceRecordingInProgress.postValue(false)
+        Log.d(TAG, "Recording stopped")
+        audioFocusRequestManager.audioFocusRequest(false) {}
     }
 
     fun stopAndSendAudioRecording(roomToken: String = "", replyToMessageId: Int? = null, displayName: String) {
         stopAudioRecording()
+
+        val voiceRecordFile = mediaRecorderManager.currentVoiceRecordFile
+        if (voiceRecordFile.isEmpty() || !File(voiceRecordFile).exists()) {
+            Log.w(TAG, "No voice recording file available. Nothing to upload")
+            return
+        }
 
         if (mediaRecorderManager.mediaRecorderState != MediaRecorderManager.MediaRecorderState.ERROR) {
             val uri = Uri.fromFile(File(mediaRecorderManager.currentVoiceRecordFile))
@@ -2381,7 +2415,29 @@ class ChatViewModel @AssistedInject constructor(
 
     fun getCurrentVoiceRecordFile(): String = mediaRecorderManager.currentVoiceRecordFile
 
+    /** Saves the picked contact as a vCard and uploads it, also when the chat is recreated meanwhile. */
     @Suppress("LongParameterList")
+    fun shareContact(contactUri: Uri, roomToken: String, replyToMessageId: Int?, displayName: String) {
+        val context = NextcloudTalkApplication.sharedApplication!!.applicationContext
+        viewModelScope.launch {
+            val file = runProviderCall(onFailure = { e -> logger.e(TAG, "Failed to read contact $contactUri", e) }) {
+                ContactUtils.saveContactAsVcfFile(context, contactUri)
+            }
+            if (file == null) {
+                _actionFailures.emit(R.string.nc_common_error_sorry)
+                return@launch
+            }
+            val shareUri = FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID, file)
+            uploadFile(
+                fileUri = shareUri.toString(),
+                isVoiceMessage = false,
+                roomToken = roomToken,
+                replyToMessageId = replyToMessageId,
+                displayName = displayName
+            )
+        }
+    }
+
     fun uploadFile(
         fileUri: String,
         isVoiceMessage: Boolean,
@@ -2421,7 +2477,7 @@ class ChatViewModel @AssistedInject constructor(
 
         val referenceId = SendMessageUtils().generateGroupedReferenceId(uploadId ?: UUID.randomUUID().toString(), order)
         metaDataMap["referenceId"] = referenceId
-        referenceIdSendSequence[referenceId] = nextSendSequenceValue++
+        registerSendSequence(referenceId)
 
         val metaData = Gson().toJson(metaDataMap)
 
@@ -2671,16 +2727,7 @@ class ChatViewModel @AssistedInject constructor(
         }
     }
 
-    suspend fun fetchOpenGraph(url: String): OpenGraphObjectDto? =
-        withContext(Dispatchers.IO) {
-            runCatching {
-                chatNetworkDataSource.getOpenGraph(
-                    currentUser.getCredentials(),
-                    currentUser.baseUrl!!,
-                    url
-                )?.openGraphObject
-            }.getOrNull()
-        }
+    suspend fun fetchOpenGraph(url: String): OpenGraphObjectDto? = linkPreviews.get(url)
 
     suspend fun updateMessageDraft() {
         val model = conversationRepository.getLocallyStoredConversation(
@@ -2765,6 +2812,27 @@ class ChatViewModel @AssistedInject constructor(
     }
 
     companion object {
+        // Corrects the relative order of messages we know the local send sequence for (see
+        // referenceIdSendSequence), leaving every other message's position untouched - so this
+        // never reorders anything relative to messages with no known hint (other users' messages,
+        // messages sent before this screen session, older history, ...), only fixes the relative order
+        // among messages from the SAME batch while some are still catching up on syncing. Applied the
+        // same way as applyMessageGrouping()/applySystemMessageGrouping(): in place, on the raw
+        // ChatMessage list, before it's mapped to ChatMessageUi.
+        @Suppress("Detekt.ReturnCount")
+        internal fun reorderKnownSendSequence(messages: MutableList<ChatMessage>, sequence: Map<String, Long>) {
+            if (sequence.isEmpty()) return
+
+            val hintedIndices = messages.indices.filter { sequence.containsKey(messages[it].referenceId) }
+            if (hintedIndices.size < 2) return
+
+            val hintedItems = hintedIndices.map { messages[it] }
+            val sortedItems = hintedItems.sortedBy { sequence[it.referenceId] }
+            if (sortedItems == hintedItems) return
+
+            hintedIndices.forEachIndexed { position, index -> messages[index] = sortedItems[position] }
+        }
+
         private val TAG = ChatViewModel::class.java.simpleName
         private const val MILLIS_PER_SECOND = 1000L
 
@@ -2782,54 +2850,22 @@ class ChatViewModel @AssistedInject constructor(
         /**
          * Id of the newest message sent by the user that the server has already accepted, or null; the
          * server marks everything up to it as read. Temporary messages (negative ids) are not accepted yet
-         * and are ignored.
+         * and are ignored. System messages with the user as actor (e.g. a call the user started) do not move
+         * the marker on the server and are ignored too.
          */
         internal fun newestOwnMessageId(messages: List<ChatMessage>): Int? =
-            messages.filter { !it.incoming && it.jsonMessageId > 0 }
+            messages.filter { !it.incoming && it.jsonMessageId > 0 && !it.isSystemMessage }
                 .maxOfOrNull { it.jsonMessageId }
 
         /**
-         * True while a text message of the user is on its way to the server: its temporary copy is stored
-         * and not failed, so the server may have accepted it (and moved the user's read marker to it)
-         * already, while its server copy is not in [messages] yet. This client must not send an older
-         * marker over it. A file placeholder is not counted before its upload is finished: the server has
-         * no message for it until then.
+         * The new read marker for [messageId], or null when the conversation is already read that far. The server
+         * sets the marker to a message at the moment the user sends it, so the marker is never below the newest
+         * confirmed own message: that would move the marker back and leave the message with a single check mark
+         * for the other participants. A message still on its way is not known here yet; once it is confirmed it
+         * becomes the newest message on screen and is reported on its own.
          */
-        internal fun hasUnconfirmedOwnMessage(messages: List<ChatMessage>): Boolean =
-            messages.any { message ->
-                val isFileUploading = message.sendStatus != SendStatus.SENT_PENDING_ACK &&
-                    message.messageParameters.orEmpty().containsKey("file")
-                !message.incoming &&
-                    message.isTemporary &&
-                    message.sendStatus != SendStatus.FAILED &&
-                    !isFileUploading
-            }
-
-        /**
-         * The read marker to send to the server, or null when nothing has to be sent. The server sets the
-         * marker to a message at the moment the user sends it, so the client never sends a marker
-         * below the newest own message: that would move the marker back and leave the message with a
-         * single check mark for the other participants.
-         */
-        internal fun readMarkerToSend(
-            localLastReadMessage: Int,
-            conversationLastReadMessage: Int,
-            newestOwnMessageId: Int?,
-            hasUnconfirmedOwnMessage: Boolean
-        ): Int? =
-            localReadMarker(localLastReadMessage, conversationLastReadMessage, newestOwnMessageId)
-                .takeUnless { hasUnconfirmedOwnMessage }
-
-        /**
-         * The read marker to write into the local conversation state, or null when it has it already.
-         * Unlike [readMarkerToSend] it does not wait for an own message that is on its way: the local state
-         * is not sent anywhere, so the conversation list loses its unread count right away, also offline.
-         */
-        internal fun localReadMarker(
-            localLastReadMessage: Int,
-            conversationLastReadMessage: Int,
-            newestOwnMessageId: Int?
-        ): Int? = maxOf(localLastReadMessage, newestOwnMessageId ?: 0).takeIf { it > conversationLastReadMessage }
+        internal fun localReadMarker(messageId: Int, conversationLastReadMessage: Int, newestOwnMessageId: Int?): Int? =
+            maxOf(messageId, newestOwnMessageId ?: 0).takeIf { it > conversationLastReadMessage }
 
         /**
          * Ids of the messages a delete of [messageId] applies to: every already-uploaded message of the
@@ -2843,6 +2879,26 @@ class ChatViewModel @AssistedInject constructor(
                 ?.filter { it.id == messageId || it.content !is MessageTypeContent.UploadingMedia }
                 ?.map { it.id }
                 ?: listOf(messageId)
+
+        /**
+         * Ids to forward for the selected [selectedIds]: a selected media group file stands for its whole group
+         * (same expansion as a delete), each message once, oldest first.
+         */
+        internal fun messageIdsToForward(items: List<ChatItem>, selectedIds: Collection<Int>): List<Int> =
+            selectedIds.flatMap { messageIdsToDelete(items, it) }.distinct().sorted()
+
+        /**
+         * The selected id of the row [messageId] is shown in, or null when the row is not selected. A media group
+         * row is selected by any one of its files, so a toggle of another file of it must not select it twice.
+         */
+        internal fun selectedIdOfRow(items: List<ChatItem>, selectedIds: Set<Int>, messageId: Int): Int? =
+            items
+                .filterIsInstance<ChatItem.MediaGroupItem>()
+                .firstOrNull { group -> group.messages.any { it.id == messageId } }
+                ?.messages
+                ?.firstOrNull { it.id in selectedIds }
+                ?.id
+                ?: messageId.takeIf { it in selectedIds }
 
         /**
          * Returns the read marker that makes [messageId] the first unread message: the id of the
@@ -2873,19 +2929,43 @@ class ChatViewModel @AssistedInject constructor(
          * (e.g. after a capped fetch of only the newest messages) and a marker latched onto it
          * would sit in the middle of the unread messages. Temporary messages carry negative ids
          * and don't count as proof.
+         *
+         * System messages are never unread: the server does not count them and the read marker is not moved past
+         * them, see [newestReportableMessageId]. When only system messages follow the boundary there is no marker.
          */
         internal fun findFirstUnreadMessageId(uiMessages: List<ChatMessageUi>, lastReadMessage: Int): Int? {
             val unreadBoundaryIsVisible = uiMessages.any { it.id in 1..lastReadMessage }
             if (!unreadBoundaryIsVisible) {
                 return null
             }
-            return uiMessages.firstOrNull { it.id > lastReadMessage }?.id
+            return uiMessages.firstOrNull {
+                it.id > lastReadMessage && it.content !is MessageTypeContent.SystemMessage
+            }?.id
         }
+
+        /**
+         * Returns the id of the newest message in [items] that can be reported as read, or null when there is
+         * none. [items] run newest first. System messages are skipped, the server does not count them as unread.
+         * Temporary messages are skipped, they have no server id yet.
+         */
+        internal fun newestReportableMessageId(items: List<ChatItem>): Int? =
+            items.asSequence()
+                .flatMap { item ->
+                    when (item) {
+                        is ChatItem.MessageItem -> sequenceOf(item.uiMessage)
+                        is ChatItem.MediaGroupItem -> item.messages.asReversed().asSequence()
+                        else -> emptySequence()
+                    }
+                }
+                .firstOrNull { it.id > 0 && it.content !is MessageTypeContent.SystemMessage }
+                ?.id
 
         const val JOIN_ROOM_RETRY_COUNT: Long = 3
         const val HTTP_CODE_OK: Int = 200
         private const val CONVERSATION_AND_USER_FLOW_SHARING_TIMEOUT_MS = 5_000L
         private const val WEBSOCKET_CONNECT_TIMEOUT_MS = 3000L
+        private const val RECENT_THREADS_LIMIT = 50
+        private const val LINK_PREVIEW_CACHE_SIZE = 100
         private const val WEBSOCKET_POLL_INTERVAL_MS = 50L
         private const val ROOM_REFRESH_DEBOUNCE_MS = 500L
         private const val MESSAGES_REBUILD_WINDOW_MS = 200L
@@ -2954,6 +3034,22 @@ class ChatViewModel @AssistedInject constructor(
             }
 
         fun containsMessage(messageId: Int): Boolean = messageId in messageIds()
+
+        /** Ids of the messages of this item that can be selected, see [isSelectable]. */
+        fun selectableMessageIds(): List<Int> =
+            when (this) {
+                is MessageItem -> listOf(uiMessage.id).filter { uiMessage.isSelectable() }
+                is MediaGroupItem -> messages.filter { it.isSelectable() }.map { it.id }
+                else -> emptyList()
+            }
+
+        /** Whether the row shows the checkmark of a selection. A media group shows it for any selected file of it. */
+        fun isChecked(selectedMessageIds: Set<Int>): Boolean =
+            when (this) {
+                is MessageItem -> uiMessage.id in selectedMessageIds
+                is MediaGroupItem -> messages.any { it.id in selectedMessageIds }
+                else -> false
+            }
 
         fun dateOrNull(): LocalDate? =
             when (this) {
