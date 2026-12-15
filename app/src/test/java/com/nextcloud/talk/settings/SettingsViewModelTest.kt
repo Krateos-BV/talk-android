@@ -7,7 +7,6 @@
 package com.nextcloud.talk.settings
 
 import android.content.Context
-import android.content.res.Resources
 import androidx.lifecycle.ViewModelStore
 import androidx.work.WorkManager
 import com.nextcloud.talk.R
@@ -102,11 +101,7 @@ class SettingsViewModelTest {
             onBlocking { getUsers() } doReturn listOf(user)
         }
         workManager = mock()
-        val resources = mock<Resources> {
-            on { getBoolean(R.bool.is_branded_client) } doReturn false
-        }
         context = mock {
-            on { this.resources } doReturn resources
             on { getString(R.string.nc_no_proxy) } doReturn NO_PROXY
             on { getString(R.string.nc_settings_http_value) } doReturn "3128"
             on { getString(R.string.nc_settings_socks_value) } doReturn "1080"
