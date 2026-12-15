@@ -383,7 +383,7 @@ How to translate with transifex:
     <string name="nc_permissions_ask">Set permissions</string>
     <string name="nc_camera_permission_hint">To enable video communication please grant \"Camera\" permission.</string>
     <string name="nc_microphone_permission_hint">To enable voice communication please grant \"Microphone\" permission.</string>
-    <string name="nc_bluetooth_permission_hint">To enable bluetooth speakers please grant \"Nearby devices\" permission.</string>
+    <string name="nc_bluetooth_permission_hint">To enable Bluetooth speakers please grant \"Nearby devices\" permission.</string>
     <string name="nc_notification_permission_hint">To show call notifications and keep calls active in the background, please grant \"Notifications\" permission.</string>
     <string name="nc_local_network_permission_title">Allow local network access</string>
     <string name="nc_local_network_permission_message">This server is on your local network. It can only be reached with the \"Nearby devices\" permission. Without it, connecting to the server fails.</string>
@@ -639,7 +639,16 @@ How to translate with transifex:
     <!-- Chat -->
     <string name="nc_copy_message">Copy</string>
     <string name="nc_copy_message_link">Copy message link</string>
+    <string name="nc_select_message">Select</string>
+    <string name="nc_chat_selection_message_limit">You can select up to 100 messages</string>
+    <string name="nc_chat_selection_text_limit">Selected messages can contain up to 32,000 characters in total</string>
     <string name="nc_forward_message">Forward</string>
+    <string name="nc_chat_selected_count">Selected: %1$d</string>
+    <plurals name="nc_delete_selected_messages">
+        <item quantity="one">Delete %d message</item>
+        <item quantity="other">Delete %d messages</item>
+    </plurals>
+    <string name="nc_delete_selected_messages_are_you_sure">Are you sure you want to delete the selected messages?</string>
     <string name="nc_reply">Reply</string>
     <string name="nc_reply_privately">Reply privately</string>
     <plurals name="nc_conversation_auto_delete_info">
@@ -1037,8 +1046,6 @@ How to translate with transifex:
     <string name="ban_participant">Ban participant</string>
     <string name="show_banned_participants">Show banned participants</string>
     <string name="bans_list">Bans list</string>
-    <string name="connection_lost_sent_messages_are_queued">Connection lost - Sent messages are queued</string>
-    <string name="connection_established">Connection established</string>
     <string name="message_deleted_by_you">Message deleted by you</string>
     <string name="unban">Unban</string>
     <string name="internal_note">Internal note</string>
