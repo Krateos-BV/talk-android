@@ -494,59 +494,25 @@ class ContactAddressBookWorker(val context: Context, workerParameters: WorkerPar
             }
         }
 
-<<<<<<< HEAD
-        fun enqueueUpload(context: Context, force: Boolean) {
-            WorkManager.getInstance(context).enqueue(uploadRequest(force))
-        }
-
         private fun uploadRequest(force: Boolean): OneTimeWorkRequest =
             OneTimeWorkRequest.Builder(ContactAddressBookWorker::class.java)
                 .setInputData(Data.Builder().putBoolean(KEY_FORCE, force).build())
                 .addTag(TAG_UPLOAD)
                 .build()
 
-        fun checkPermission(activity: Activity, context: Context): Boolean {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CONTACTS) !=
-                PackageManager.PERMISSION_GRANTED ||
-                ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) !=
-                PackageManager.PERMISSION_GRANTED
-            ) {
-                activity.requestPermissions(
-                    arrayOf(Manifest.permission.WRITE_CONTACTS, Manifest.permission.READ_CONTACTS),
-                    REQUEST_PERMISSION
-                )
-                return false
-            } else {
-                enqueueUpload(context, force = true)
-                return true
-            }
-        }
-
-        fun deleteAll(workManager: WorkManager = WorkManager.getInstance()) {
-            workManager.cancelAllWorkByTag(TAG_UPLOAD)
-            workManager
-                .enqueue(
-                    OneTimeWorkRequest.Builder(ContactAddressBookWorker::class.java)
-                        .setInputData(Data.Builder().putBoolean(DELETE_ALL, true).build())
-                        .build()
-                )
-=======
         /** Synchronizes the address book now, regardless of when it was synchronized last. */
         fun syncNow(workManager: WorkManager) {
-            workManager.enqueue(
-                OneTimeWorkRequest.Builder(ContactAddressBookWorker::class.java)
-                    .setInputData(Data.Builder().putBoolean(KEY_FORCE, true).build())
-                    .build()
-            )
+            workManager.enqueue(uploadRequest(force = true))
         }
 
         fun deleteAll(workManager: WorkManager) {
+            // an upload still queued or running must not bring the contacts back (XEN-287)
+            workManager.cancelAllWorkByTag(TAG_UPLOAD)
             workManager.enqueue(
                 OneTimeWorkRequest.Builder(ContactAddressBookWorker::class.java)
                     .setInputData(Data.Builder().putBoolean(DELETE_ALL, true).build())
                     .build()
             )
->>>>>>> upstream/master
         }
     }
 }

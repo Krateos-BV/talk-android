@@ -60,17 +60,10 @@ android {
         targetSdk = 37
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-<<<<<<< HEAD
         // Checked by scripts/xenia/checkVersion.py, which also documents the scheme's invariants.
         // CalVer YY.M.D.ID; versionCode is the date-encoded integer YYMMDDID (ID zero-padded to 3 digits)
         versionCode = 260926000
         versionName = "26.9.26.0"
-=======
-        // mayor.minor.hotfix.increment (for increment: 01-50=Alpha / 51-89=RC / 90-99=stable)
-        // xx   .xxx  .xx    .xx
-        versionCode = 260000009
-        versionName = "26.0.0 Alpha 09"
->>>>>>> upstream/master
 
         vectorDrawables.useSupportLibrary = true
 
@@ -114,20 +107,16 @@ android {
         unitTests.all {
             it.useJUnitPlatform()
             it.maxHeapSize = "2g"
-<<<<<<< HEAD
             it.testLogging {
                 events("started", "failed", "skipped")
                 exceptionFormat = TestExceptionFormat.FULL
             }
-=======
-            it.testLogging.events("started", "failed", "skipped")
             // Robolectric downloads its Android SDK jars itself, from Maven Central unless told otherwise. Take
             // them from the mirror the build uses too, see build.gradle; Robolectric checks their SHA-512.
             it.systemProperty(
                 "robolectric.dependency.repo.url",
                 "https://maven-central.storage-download.googleapis.com/maven2/"
             )
->>>>>>> upstream/master
         }
         unitTests.isReturnDefaultValues = true
     }
@@ -349,13 +338,7 @@ dependencies {
     implementation("io.noties.markwon:ext-tasklist:$markwonVersion")
     implementation("io.noties.markwon:ext-tables:$markwonVersion")
 
-<<<<<<< HEAD
-    implementation("io.github.crow-misia.libyuv:libyuv-android:0.43.2")
-=======
-    // Computer Vision - for background effects during video calls (gplay only for now)
-    "gplayImplementation"("com.google.ai.edge.litert:litert:1.4.2")
     implementation("io.github.crow-misia.libyuv:libyuv-android:0.44.0")
->>>>>>> upstream/master
 
     // Avatar picker
     implementation("com.github.nextcloud-deps:ImagePicker:2.1.0.2")

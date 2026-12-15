@@ -431,7 +431,8 @@ class SettingsViewModel @AssistedInject constructor(
             account = accountState(initialUser),
             appearance = AppearanceUiState(
                 theme = appPreferences.theme,
-                showEcosystemSetting = !context.resources.getBoolean(R.bool.is_branded_client),
+                // Xenia Talk is a branded client and still offers the ecosystem shortcuts (XEN-287)
+                showEcosystemSetting = true,
                 showEcosystem = appPreferences.isShowEcosystem
             ),
             notifications = NotificationsUiState(

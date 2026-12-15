@@ -295,21 +295,12 @@ class ChooseAccountDialogCompose {
         activity.startActivity(intent)
     }
 
-<<<<<<< HEAD
-    private fun openEcosystemFiles(currentUser: User) {
-        ecosystemLauncher.openApp(XeniaEcosystemApp.FILES, getAccountHandle(currentUser))
-    }
-
-    private fun openEcosystemNotes(currentUser: User) {
-        ecosystemLauncher.openApp(XeniaEcosystemApp.NOTES, getAccountHandle(currentUser))
-=======
     private fun openEcosystemFiles(activity: Activity, currentUser: User) {
-        ecosystemManager.openApp(EcosystemApp.FILES, getAccountHandle(activity, currentUser))
+        getAccountHandle(activity, currentUser)?.let { ecosystemLauncher.openApp(XeniaEcosystemApp.FILES, it) }
     }
 
     private fun openEcosystemNotes(activity: Activity, currentUser: User) {
-        ecosystemManager.openApp(EcosystemApp.NOTES, getAccountHandle(activity, currentUser))
->>>>>>> upstream/master
+        getAccountHandle(activity, currentUser)?.let { ecosystemLauncher.openApp(XeniaEcosystemApp.NOTES, it) }
     }
 
     private fun getAccountHandle(activity: Activity, user: User): String? =

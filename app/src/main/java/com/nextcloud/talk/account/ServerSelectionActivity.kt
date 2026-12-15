@@ -246,21 +246,17 @@ class ServerSelectionActivity : BaseActivity() {
             binding.importOrChooseProviderText.visibility = View.INVISIBLE
             binding.certTextView.visibility = View.INVISIBLE
         }
-        localNetworkPermission.ensure(listOf(enteredServer().first))
-    }
-
-<<<<<<< HEAD
-        val secureUrl = UriUtils.toSecureServerUrl(url)
+        val secureUrl = enteredSecureServer()
         if (secureUrl == null) {
             setErrorText(resources!!.getString(R.string.nc_server_https_required))
             return
-=======
-    // The entered server with https:// added when it has no protocol, and whether it had one
-    private fun enteredServer(): Pair<String, Boolean> {
-        val url = binding.serverEntryTextInputEditText.text.toString().trim().removeSuffix("/")
-        val hasProtocol = UriUtils.hasHttpProtocolPrefixed(url)
-        return Pair(if (hasProtocol) url else "https://$url", hasProtocol)
+        }
+        localNetworkPermission.ensure(listOf(secureUrl))
     }
+
+    // The entered server, or null when it is not an https server (cleartext http is not accepted)
+    private fun enteredSecureServer(): String? =
+        UriUtils.toSecureServerUrl(binding.serverEntryTextInputEditText.text.toString().trim().removeSuffix("/"))
 
     private fun onLocalNetworkResult(granted: Boolean) {
         val qrData = pendingQrData
@@ -274,13 +270,15 @@ class ServerSelectionActivity : BaseActivity() {
             }
             else -> {
                 // the result can come to an activity recreated meanwhile, which doesn't show the progress yet
-                val (serverUrl, hasProtocol) = enteredServer()
-                showserverEntryProgressBar()
-                checkServer(serverUrl, !hasProtocol)
+                val serverUrl = enteredSecureServer()
+                if (serverUrl == null) {
+                    setErrorText(resources!!.getString(R.string.nc_server_https_required))
+                } else {
+                    showserverEntryProgressBar()
+                    checkServer(serverUrl)
+                }
             }
->>>>>>> upstream/master
         }
-        checkServer(secureUrl)
     }
 
     private fun checkServer(url: String) {

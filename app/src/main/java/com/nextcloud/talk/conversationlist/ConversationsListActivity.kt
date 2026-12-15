@@ -474,11 +474,7 @@ class ConversationsListActivity : BaseActivity() {
             credentials = credentials ?: "",
             showLogo = BrandingUtils.isOriginalNextcloudClient(applicationContext),
             viewThemeUtils = viewThemeUtils,
-<<<<<<< HEAD
-            isShowEcosystem = appPreferences.isShowEcosystem,
-=======
             showEcosystemFlow = showEcosystemState,
->>>>>>> upstream/master
             snackbarHostState = snackbarHostState,
             isMaintenanceModeFlow = isMaintenanceModeState,
             isOnlineFlow = networkMonitor.isOnline,
@@ -663,8 +659,8 @@ class ConversationsListActivity : BaseActivity() {
 
         showNotificationWarningState.value = shouldShowNotificationWarning()
         // may have been changed in the settings meanwhile
-        val isBrandedClient = resources.getBoolean(R.bool.is_branded_client)
-        showEcosystemState.value = appPreferences.isShowEcosystem && !isBrandedClient
+        // Xenia Talk is a branded client and still shows the ecosystem shortcuts (XEN-287)
+        showEcosystemState.value = appPreferences.isShowEcosystem
         showShareToScreenState.value = isShare(intent)
 
         takeConversationOfShortcut()
