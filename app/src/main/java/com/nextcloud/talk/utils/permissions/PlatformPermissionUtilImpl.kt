@@ -81,12 +81,8 @@ class PlatformPermissionUtilImpl(private val context: Context) : PlatformPermiss
     override fun isLocationPermissionGranted(): Boolean =
         PermissionChecker.checkSelfPermission(
             context,
-            Manifest.permission.ACCESS_FINE_LOCATION
-        ) == PermissionChecker.PERMISSION_GRANTED ||
-            PermissionChecker.checkSelfPermission(
-                context,
-                Manifest.permission.ACCESS_COARSE_LOCATION
-            ) == PermissionChecker.PERMISSION_GRANTED
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PermissionChecker.PERMISSION_GRANTED
 
     @RequiresApi(Build.VERSION_CODES.CINNAMON_BUN)
     override fun isLocalNetworkPermissionGranted(): Boolean =
