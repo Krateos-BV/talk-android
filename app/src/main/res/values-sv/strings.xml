@@ -53,7 +53,7 @@
     <string name="delete_avatar">Ta bort avatar</string>
     <string name="delete_voice_recording">Ta bort röstinspelning</string>
     <string name="deleted_conversation">Raderade konversationen %1$s</string>
-    <string name="dnd">Stör ej</string>
+    <string name="dnd">Stör inte</string>
     <string name="dontClear">Rensa inte</string>
     <string name="ecosystem_apps_files">Filer</string>
     <string name="ecosystem_apps_more">Mer</string>
@@ -78,6 +78,9 @@
     <string name="full_screen_intent_permission_not_granted">Behörighet att visa inkommande samtalsskärm över låsskärmen är inte beviljad. Bevilja detta så att inkommande samtal visas på låsskärmen!</string>
     <string name="full_screen_intent_permission_title">Visa inkommande samtal över låsskärmen</string>
     <string name="gplay_available_no">Google Play-tjänster är inte tillgängliga. Aviseringar stöds inte</string>
+    <string name="group_group_first">Gruppchattar först</string>
+    <string name="group_none">Ingen gruppering</string>
+    <string name="group_private_first">Privata chattar först</string>
     <string name="hint_edited_message">(redigerad)</string>
     <string name="internal_note">Intern anteckning</string>
     <string name="invisible">Osynlig</string>
@@ -95,6 +98,7 @@
     <string name="lower_hand">Ta ner handen</string>
     <string name="media_message_content_description">Förhandsvisa fil</string>
     <string name="media_message_content_play">Spela upp mediefil</string>
+    <string name="meetings">Möten</string>
     <string name="mention_open_chat_with">Öppna chatt med %1$s</string>
     <string name="mentioned">Omnämnd</string>
     <string name="menu_item_sort_by_date_newest_first">Nyast först</string>
@@ -103,6 +107,7 @@
     <string name="menu_item_sort_by_name_z_a">Ö - A</string>
     <string name="menu_item_sort_by_size_biggest_first">Störst först</string>
     <string name="menu_item_sort_by_size_smallest_first">Minst först</string>
+    <string name="message_context_menu_title">Meddelandeåtgärder</string>
     <string name="message_copied">Meddelandet har kopierats</string>
     <string name="message_delete_are_you_sure">Är du säker på att du vill ta bort detta meddelande?</string>
     <string name="message_deleted_by_you">Meddelandet togs bort av dig</string>
@@ -111,6 +116,7 @@
     <string name="message_search_hint">Sök ...</string>
     <string name="message_search_next_result">Nästa sökresultat</string>
     <string name="message_search_no_more_results">Inga fler meddelanden hittades</string>
+    <string name="message_search_no_results">Inga meddelanden hittades</string>
     <string name="message_search_previous_result">Föregående sökresultat</string>
     <string name="messages">Meddelanden</string>
     <string name="mute_all_notifications">Stäng av alla aviseringar</string>
@@ -148,6 +154,10 @@
     <string name="nc_audio_retry">Försök spela upp igen</string>
     <string name="nc_audio_seek">Uppspelningsposition</string>
     <string name="nc_biometric_unlock">Lås upp %1$s</string>
+<<<<<<< HEAD
+=======
+    <string name="nc_bluetooth_permission_hint">Aktivera Bluetooth-högtalare genom att ge behörigheten ”Enheter i närheten”.</string>
+>>>>>>> upstream/master
     <string name="nc_call_button_content_description_answer_video_call">Svara som videosamtal</string>
     <string name="nc_call_button_content_description_answer_voice_only">Svara endast som röstsamtal</string>
     <string name="nc_call_button_content_description_audio_output">Ändra ljudutgång</string>
@@ -156,7 +166,11 @@
     <string name="nc_call_button_content_description_microphone">Växla mikrofon</string>
     <string name="nc_call_button_content_description_pip">Öppna bild i bild-läge</string>
     <string name="nc_call_button_content_description_switch_camera">Växla kamera</string>
+<<<<<<< HEAD
     <string name="nc_call_e2ee_requires_hpb">End-to-end-krypterade samtal kräver en högpresterande backend (HPB)</string>
+=======
+    <string name="nc_call_e2ee_requires_hpb">End-to-end-krypterade samtal kräver en högpresterande serverdel (HPB)</string>
+>>>>>>> upstream/master
     <string name="nc_call_e2ee_setup_failed">Det gick inte att konfigurera end-to-end-kryptering för det här samtalet</string>
     <string name="nc_call_incoming">INKOMMANDE</string>
     <string name="nc_call_join_failed">Det gick inte att ansluta till samtalet. Försök igen.</string>
@@ -222,6 +236,9 @@
     <string name="nc_contact_chat_start_message">Du har ännu ingen konversation med %1$s. Om du startar en läggs den till i konversationslistan för er båda.</string>
     <string name="nc_contact_chat_start_title">Starta en konversation?</string>
     <string name="nc_contacts_done">Färdig</string>
+    <string name="nc_contacts_section_emails">E-postadresser</string>
+    <string name="nc_contacts_section_groups">Grupper</string>
+    <string name="nc_contacts_section_teams">Team</string>
     <string name="nc_conversation_created_invalid_participants">Vissa deltagare kunde inte läggas till</string>
     <string name="nc_conversation_created_invalid_participants_named">Det gick inte att lägga till följande deltagare: %1$s</string>
     <string name="nc_conversation_created_public">Gäster kan ansluta till den här konversationen via dess länk. Dela den nu eller senare från konversationsinställningarna.</string>
@@ -300,6 +317,7 @@
     <string name="nc_dialog_save_to_storage_no">Nej</string>
     <string name="nc_dialog_save_to_storage_title">Spara till lagring?</string>
     <string name="nc_dialog_save_to_storage_yes">Ja</string>
+    <string name="nc_discard">Förkasta</string>
     <string name="nc_display_name_not_fetched">Visningsnamn kunde inte hämtas, avbryter</string>
     <string name="nc_display_name_not_stored">Kunde inte lagra visningsnamnet, avbryter</string>
     <string name="nc_draft_prefix">Utkast: %1$s</string>
@@ -370,6 +388,7 @@
     <string name="nc_license_summary">GNU General Public License, Version 3</string>
     <string name="nc_license_title">Licens</string>
     <string name="nc_limit_hit">Gränsen på %s tecken har nåtts</string>
+    <string name="nc_listable_scope_failed">Det gick inte att ändra vem som kan hitta konversationen</string>
     <string name="nc_lobby">Lobby</string>
     <string name="nc_lobby_start_date">Det här mötet är planerat till %1$s</string>
     <string name="nc_lobby_start_soon">Mötet börjar snart</string>
@@ -406,7 +425,13 @@
     <string name="nc_media_quality_original_hint">Att skicka ursprunglig kvalitet använder mer mobildata.</string>
     <string name="nc_media_quality_reduced">Reducerad kvalitet</string>
     <string name="nc_meeting_ended">Möte avslutat</string>
+<<<<<<< HEAD
     <string name="nc_mention_everyone">Alla</string>
+=======
+    <string name="nc_mention_all_allowed">Tillåt deltagarna att nämna @all</string>
+    <string name="nc_mention_everyone">Alla</string>
+    <string name="nc_mention_permissions_failed">Det gick inte att ändra vem som kan nämna @all</string>
+>>>>>>> upstream/master
     <string name="nc_message_failed">Kunde inte skicka meddelandet</string>
     <string name="nc_message_failed_to_send">Kunde inte skicka meddelande:</string>
     <string name="nc_message_not_added_to_notes">Kunde inte lägga till meddelandet i anteckningar</string>
@@ -499,10 +524,11 @@
     <string name="nc_remove_from_favorites">Ta bort från favoriter</string>
     <string name="nc_remove_group_and_members">Ta bort grupp och medlemmar</string>
     <string name="nc_remove_participant">Ta bort deltagare</string>
+    <string name="nc_remove_participant_named">Ta bort %1$s</string>
     <string name="nc_remove_password">Ta bort lösenordet</string>
     <string name="nc_remove_team_and_members">Ta bort team och medlemmar</string>
     <string name="nc_rename">Byt namn på konversation</string>
-    <string name="nc_rename_confirm">Döp om</string>
+    <string name="nc_rename_confirm">Byt namn</string>
     <string name="nc_reply">Svara</string>
     <string name="nc_reply_privately">Svara privat</string>
     <string name="nc_reply_to_thread">Svara i tråd: %1$s</string>
@@ -511,6 +537,8 @@
     <string name="nc_retry">Försök igen</string>
     <string name="nc_room_retention">Rummet har behållits framgångsrikt</string>
     <string name="nc_save_message">Spara</string>
+    <string name="nc_save_participant_changes_text">Du har ändrat de valda deltagarna.</string>
+    <string name="nc_save_participant_changes_title">Spara ändringar?</string>
     <string name="nc_save_success">Sparad</string>
     <string name="nc_schedule_message">Schemalägg meddelande</string>
     <string name="nc_schedule_message_title">Schemalägg meddelande</string>
@@ -610,7 +638,7 @@
     <string name="nc_settings_reauthorize">Godkänn konto på nytt</string>
     <string name="nc_settings_remove">Ta bort</string>
     <string name="nc_settings_remove_account">Ta bort konto</string>
-    <string name="nc_settings_remove_confirmation">Bekräfta att du vill radera aktuellt konto.</string>
+    <string name="nc_settings_remove_confirmation">Bekräfta att du vill ta bort det aktuella kontot.</string>
     <string name="nc_settings_screen_enable_unifiedpush_desc">Ta emot push-notiser via en extern UnifiedPush-tjänst</string>
     <string name="nc_settings_screen_enable_unifiedpush_title">Aktivera UnifiedPush</string>
     <string name="nc_settings_screen_lock_desc">Lås %1$s med Androids skärmlås eller en biometrisk metod som stöds</string>
@@ -632,7 +660,7 @@
     <string name="nc_settings_theme_light">Ljus</string>
     <string name="nc_settings_theme_title">Tema</string>
     <string name="nc_settings_typing_status_desc">Dela min skrivstatus och visa andras skrivstatus</string>
-    <string name="nc_settings_typing_status_hpb_description">Skrivstatus är endast tillgänglig när du använder en högpresterande backend (HPB)</string>
+    <string name="nc_settings_typing_status_hpb_description">Skrivstatus är endast tillgänglig när du använder en högpresterande serverdel (HPB)</string>
     <string name="nc_settings_typing_status_title">Skrivstatus</string>
     <string name="nc_settings_use_credentials_title">Proxy kräver inloggningsuppgifter</string>
     <string name="nc_settings_warning">Varning</string>
@@ -654,8 +682,14 @@
     <string name="nc_shortcut_conversation_not_found">Genvägens konversation hittades inte</string>
     <string name="nc_shortcut_created">Genväg skapad</string>
     <string name="nc_show_ecosystem_title">Visa appväxlare</string>
+    <string name="nc_show_keyboard">Visa tangentbordet</string>
     <string name="nc_show_notification_warning_description">När aviseringar inte är korrekt inställda, visa en vanlig varning</string>
     <string name="nc_show_notification_warning_title">Visa vanlig varning för avisering</string>
+    <string name="nc_sip_dial_in">SIP-uppringning</string>
+    <string name="nc_sip_dial_in_without_pin">Tillåt inringning utan PIN-kod</string>
+    <string name="nc_sip_meeting_id">Mötes-ID</string>
+    <string name="nc_sip_state_failed">Det gick inte att ändra SIP-inringningen</string>
+    <string name="nc_sip_your_pin">Din pinkod</string>
     <string name="nc_sort_by">Sortera efter</string>
     <string name="nc_start_group_chat">Starta gruppchatt</string>
     <string name="nc_start_screen_sharing">Dela skärm</string>
@@ -683,6 +717,7 @@
     <string name="nc_voice_message">Röstmeddelande</string>
     <string name="nc_voice_message_hold_to_record_info">Håll ned för att spela in, släpp för att skicka.</string>
     <string name="nc_voice_message_missing_audio_permission">Tillstånd för ljudinspelning krävs</string>
+    <string name="nc_voice_message_record_again">Spela in igen</string>
     <string name="nc_voice_message_recording_interrupted">Inspelningen stoppades</string>
     <string name="nc_voice_message_slide_to_cancel">« Dra för att avbryta</string>
     <string name="nc_voice_message_stop_recording">Stoppa inspelning</string>
@@ -693,6 +728,7 @@
     <string name="nc_zoom_out">Zooma ut</string>
     <string name="next_week">Nästa vecka</string>
     <string name="no_conversations_archived">Inga arkiverade konversationer</string>
+    <string name="no_meetings">Du har inga schemalagda möten</string>
     <string name="no_offline_messages_saved">Inga offlinemeddelanden sparade</string>
     <string name="no_phone_book_integration_due_to_permissions">Ingen integrering av telefonnummer på grund av saknade behörigheter</string>
     <string name="no_scheduled_messages_offline">Ingen anslutning till servern – schemalagda meddelanden kunde inte läsas in</string>
@@ -746,7 +782,11 @@
     <string name="reaction_add_failed">Det gick inte att lägga till reaktionen</string>
     <string name="reaction_delete_failed">Det gick inte att ta bort reaktionen</string>
     <string name="reaction_forbidden">Du har inte behörighet att lägga till eller ta bort reaktioner i denna konversation</string>
+    <string name="reactions_load_failed">Det gick inte att läsa in reaktioner</string>
+    <string name="reactions_remove">Ta bort reaktion</string>
     <string name="reactions_tab_all">Alla</string>
+    <string name="reactions_tap_to_remove">Tryck för att ta bort</string>
+    <string name="reactions_you">Du</string>
     <string name="read_storage_no_permission">Att dela filer från lagring är inte möjligt utan behörighet</string>
     <string name="recent_threads">Senaste trådar</string>
     <string name="record_active_info">Samtalet spelas in</string>
@@ -778,7 +818,7 @@
     <string name="scope_published_description">Synkronisera med betrodda servrar och den globala och offentliga adressboken</string>
     <string name="scope_published_title">Publicerad</string>
     <string name="scope_toggle_description">Ändra hemlighetsnivå för %1$s</string>
-    <string name="scroll_to_bottom">Bläddra till botten</string>
+    <string name="scroll_to_bottom">Bläddra längst ned</string>
     <string name="search_icon">Sökikon</string>
     <string name="secondsAgo">sekunder sedan</string>
     <string name="selected_list_item">Vald</string>
@@ -797,8 +837,15 @@
     <string name="shared_items_poll">Omröstning</string>
     <string name="shared_items_recording">Samtalsinspelning</string>
     <string name="shared_items_voice">Röst</string>
+<<<<<<< HEAD
+=======
+    <string name="show_all_threads">Visa alla trådar</string>
+>>>>>>> upstream/master
     <string name="show_banned_participants">Visa blockerade deltagare</string>
     <string name="silent_message_hint">Tyst meddelande</string>
+    <string name="sort_alphabetically">Alfabetiskt</string>
+    <string name="sort_by_activity">Efter aktivitet</string>
+    <string name="sort_conversations">Sortera konversationer</string>
     <string name="starred">Favorit</string>
     <string name="startCallForbidden">Du får inte starta ett samtal</string>
     <string name="start_thread">Skapa en tråd</string>
@@ -869,6 +916,10 @@
     <string name="voice_room">Ljudrum</string>
     <string name="voice_room_preset">Gå direkt med i samtalet, perfekt för avstämningar eller spontana möten</string>
     <string name="whats_your_status">Vad är din status?</string>
+    <plurals name="nc_add_participants_count">
+        <item quantity="one">Lägg till %d deltagare</item>
+        <item quantity="other">Lägg till %d deltagare</item>
+    </plurals>
     <plurals name="nc_new_messages_count">
         <item quantity="one">%d nytt meddelande</item>
         <item quantity="other">%d nya meddelanden</item>
@@ -893,6 +944,13 @@
         <item quantity="one">%d röst</item>
         <item quantity="other">%d röster</item>
     </plurals>
+<<<<<<< HEAD
+=======
+    <plurals name="reactions_tab_description">
+        <item quantity="one">%1$s, %2$d reaktion</item>
+        <item quantity="other">%1$s, %2$d reaktioner</item>
+    </plurals>
+>>>>>>> upstream/master
     <plurals name="nc_conversation_tags_unread_conversations">
         <item quantity="one">%d konversation med olästa meddelanden</item>
         <item quantity="other">%d konversationer med olästa meddelanden</item>
