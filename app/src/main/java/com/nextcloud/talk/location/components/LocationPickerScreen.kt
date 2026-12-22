@@ -137,9 +137,7 @@ private const val USER_LOCATION_LAYER_ID = "location-picker-user-location"
 private const val COLOR_NC_BLUE_PACKED = 0xFF0082C9.toInt()
 private const val TAG = "LocationPickerScreen"
 
-// request both, so that the user can choose between precise and approximate location (API 31+)
-private val locationPermissions =
-    arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+private val locationPermissions = arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION)
 
 @Suppress("Detekt.LongMethod", "Detekt.LongParameterList")
 @Composable
@@ -784,7 +782,7 @@ private fun getLastKnownLocation(locationManager: LocationManager): android.loca
             else -> null
         }
     } catch (e: SecurityException) {
-        // before API 31 the GPS provider requires fine location, which may not be granted
+        // before API 31 the GPS provider requires fine location, which this app does not request
         Log.w(TAG, "Missing permission to get last known location", e)
         null
     }
@@ -793,11 +791,7 @@ private fun isLocationPermissionsGranted(context: Context): Boolean =
     PermissionChecker.checkSelfPermission(
         context,
         Manifest.permission.ACCESS_COARSE_LOCATION
-    ) == PermissionChecker.PERMISSION_GRANTED ||
-        PermissionChecker.checkSelfPermission(
-            context,
-            Manifest.permission.ACCESS_FINE_LOCATION
-        ) == PermissionChecker.PERMISSION_GRANTED
+    ) == PermissionChecker.PERMISSION_GRANTED
 
 @Suppress("Detekt.TooGenericExceptionCaught")
 private fun requestLocationUpdates(
