@@ -6,6 +6,7 @@
  */
 package com.nextcloud.talk.api
 
+import android.app.Application
 import com.nextcloud.talk.logger.Level
 import com.nextcloud.talk.logger.Logger
 import com.nextcloud.talk.logger.LogsRepository
@@ -20,12 +21,17 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
 import org.mockito.kotlin.argumentCaptor
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
+@RunWith(RobolectricTestRunner::class)
+@Config(application = Application::class, sdk = [33])
 class LoggingHttpInterceptorTest {
 
     private val server = MockWebServer()
