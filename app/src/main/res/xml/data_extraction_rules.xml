@@ -13,7 +13,8 @@
       device-bound and transfers to neither a cloud backup nor another device. A database or
       wrapped-key prefs restored elsewhere cannot be decrypted, so they are excluded from both;
       the cache is rebuilt from the server after sign-in. QA ships under a separate applicationId
-      with its own product name.
+      with its own product name. The push key pair is stored unencrypted and is excluded as well; a
+      new one is generated at the next push registration.
     -->
     <cloud-backup>
         <exclude
@@ -28,6 +29,7 @@
         <exclude domain="database" path="nextcloud_talk_qa.sqlite-shm"/>
         <exclude domain="database" path="nextcloud_talk_qa.sqlite-journal"/>
         <exclude domain="sharedpref" path="talk_db_key.xml"/>
+        <exclude domain="root" path="app_PushKeystore/"/>
     </cloud-backup>
     <device-transfer>
         <exclude
@@ -42,5 +44,6 @@
         <exclude domain="database" path="nextcloud_talk_qa.sqlite-shm"/>
         <exclude domain="database" path="nextcloud_talk_qa.sqlite-journal"/>
         <exclude domain="sharedpref" path="talk_db_key.xml"/>
+        <exclude domain="root" path="app_PushKeystore/"/>
     </device-transfer>
 </data-extraction-rules>
