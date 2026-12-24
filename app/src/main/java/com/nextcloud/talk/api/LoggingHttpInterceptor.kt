@@ -37,9 +37,13 @@ class LoggingHttpInterceptor @Inject constructor(
                 sb.clear()
             }
         }.apply {
-            level = HttpLoggingInterceptor.Level.BODY
+            // Bodies carry credentials (login app password, conversation passwords, signaling and TURN
+            // secrets), so none of them is ever logged.
+            level = HttpLoggingInterceptor.Level.HEADERS
             redactHeader("Authorization")
             redactHeader("Proxy-Authorization")
+            redactHeader("Cookie")
+            redactHeader("Set-Cookie")
         }.intercept(chain)
     }
 }
