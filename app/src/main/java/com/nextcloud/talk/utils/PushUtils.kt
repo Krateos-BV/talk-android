@@ -75,7 +75,7 @@ class PushUtils {
     init {
         sharedApplication!!.componentApplication.inject(this)
         val keyPath = sharedApplication!!
-            .getDir("PushKeystore", Context.MODE_PRIVATE)
+            .getDir(KEY_DIRECTORY, Context.MODE_PRIVATE)
             .absolutePath
         publicKeyFile = File(keyPath, "push_key.pub")
         privateKeyFile = File(keyPath, "push_key.priv")
@@ -396,6 +396,7 @@ class PushUtils {
 
     companion object {
         private const val TAG = "PushUtils"
+        const val KEY_DIRECTORY = "PushKeystore"
         private const val RSA_KEY_SIZE: Int = 2048
         private const val RETURN_CODE_KEY_GENERATION_SUCCESSFUL: Int = 0
         private const val RETURN_CODE_KEY_ALREADY_EXISTS: Int = -1

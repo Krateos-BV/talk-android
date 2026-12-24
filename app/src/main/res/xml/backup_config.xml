@@ -26,4 +26,6 @@
     <exclude domain="database" path="nextcloud_talk_qa.sqlite-shm"/>
     <exclude domain="database" path="nextcloud_talk_qa.sqlite-journal"/>
     <exclude domain="sharedpref" path="talk_db_key.xml"/>
+    <!-- the push key pair is stored unencrypted; a new one is generated at the next push registration -->
+    <exclude domain="root" path="app_PushKeystore/"/>
 </full-backup-content>
