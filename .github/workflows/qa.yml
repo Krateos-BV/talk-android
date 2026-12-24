@@ -49,10 +49,7 @@ jobs:
             echo "org.gradle.parallel=true"
             echo "org.gradle.configureondemand=true"
           } > "$HOME/.gradle/gradle.properties"
-          [ -e app/build.gradle ] && sed -i "/qa/,/\}/ s/versionCode .*/versionCode ${{github.event.number}} /" "app/build.gradle"
-          [ -e app/build.gradle ] && sed -i "/qa/,/\}/ s/versionName .*/versionName \"${{github.event.number}}\"/" "app/build.gradle"
-          [ -e app/build.gradle.kts ] && sed -i "/qa/,/\}/ s/versionCode .*/versionCode = ${{github.event.number}} /" "app/build.gradle.kts"
-          [ -e app/build.gradle.kts ] && sed -i "/qa/,/\}/ s/versionName .*/versionName = \"${{github.event.number}}\"/" "app/build.gradle.kts"
+          sed -i 's/versionNameSuffix = "-qa"/versionNameSuffix = "-qa.${{github.event.number}}"/' app/build.gradle.kts
           ./gradlew assembleQaDebug
           if [ -n "$KS_PASS" ]; then
             $(find /usr/local/lib/android/sdk/build-tools/*/apksigner | sort | tail -n1) sign  --ks-pass pass:"$KS_PASS" --key-pass pass:"$KEY_PASS" --ks-key-alias key0 --ks ".github/workflows/QA_keystore.jks" app/build/outputs/apk/qa/debug/*qa-debug*.apk
@@ -61,7 +58,15 @@ jobs:
             signing="debug key of this build; uninstall an earlier QA build before installing"
           fi
           apk=$(find app/build/outputs/apk/qa/debug -name '*qa-debug*.apk' | head -n1)
+          aapt2=$(find /usr/local/lib/android/sdk/build-tools/*/aapt2 | sort | tail -n1)
+          version=$("$aapt2" dump badging "$apk" | sed -n "s/^package:.*versionName='\([^']*\)'.*/\1/p")
+          if ! [[ $version =~ ^[0-9]+(\.[0-9]+){3}-qa\.${{github.event.number}}$ ]]; then
+            echo "::error::QA APK reports version '$version'; servers reject anything below a real release version"
+            exit 1
+          fi
+          echo "QA APK version: $version"
           {
+            echo "version=$version"
             echo "signing=$signing"
             echo "apk-path=$apk"
             echo "apk-name=$(basename "$apk")"
@@ -106,7 +111,7 @@ jobs:
             | **Download** | [${{ steps.build-qa.outputs.apk-name }}](${{ steps.upload-apk.outputs.artifact-url }}) |
             | **QR code** | [Open the QR code for this download](${{ steps.upload-qr.outputs.artifact-url }}) |
             | **Commit** | ${{ github.event.pull_request.head.sha }} |
-            | **Version** | `${{ github.event.number }}` |
+            | **Version** | `${{ steps.build-qa.outputs.version }}` |
             | **Signed with** | ${{ steps.build-qa.outputs.signing }} |
             | **Available until** | 7 days after this build |
 
