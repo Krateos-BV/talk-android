@@ -93,8 +93,7 @@ android {
         create("qa") {
             applicationId = "eu.xeniacloud.talk.qa"
             dimension = "default"
-            versionCode = 1
-            versionName = "1"
+            versionNameSuffix = "-qa"
         }
     }
 
