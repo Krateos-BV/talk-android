@@ -44,6 +44,9 @@ interface ChatMessageRepository : LifecycleAwareManager {
 
     val incomingMessageFlow: Flow<Unit>
 
+    /** Emits the newly received messages that belong to a thread, including thread replies and new threads. */
+    val incomingThreadMessageFlow: Flow<List<ChatMessageDto>>
+
     val isLoadingFlow: Flow<Boolean>
 
     // /**
@@ -116,6 +119,11 @@ interface ChatMessageRepository : LifecycleAwareManager {
      * Gets a individual message.
      */
     fun getMessage(messageId: Long, bundle: Bundle): Flow<ChatMessage>
+
+    /**
+     * Emits the locally stored message and again on every change of it, e.g. of its reactions.
+     */
+    fun observeMessage(messageId: Long): Flow<ChatMessage>
 
     @Deprecated("getMessage(messageId: Long, bundle: Bundle)")
     suspend fun getParentMessageById(messageId: Long): Flow<ChatMessage>
