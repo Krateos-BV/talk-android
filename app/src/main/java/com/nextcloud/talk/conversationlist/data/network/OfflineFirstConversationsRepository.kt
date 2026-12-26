@@ -33,7 +33,6 @@ import com.nextcloud.talk.utils.withRetry
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.TimeoutCancellationException
@@ -87,7 +86,7 @@ class OfflineFirstConversationsRepository @Inject constructor(
         get() = _syncErrorFlow
     private val _syncErrorFlow: MutableSharedFlow<OfflineConversationsRepository.SyncError> = MutableSharedFlow()
 
-    private val scope = CoroutineScope(Dispatchers.IO)
+    private val scope = loggingCoroutineScope(TAG, Dispatchers.IO)
 
     /** One lock per account, held for the whole of a room list sync. See [syncRoomListExclusively]. */
     private val roomListSyncLocks = ConcurrentHashMap<Long, Mutex>()

@@ -64,7 +64,7 @@ jobs:
                         for pid in $(jps -l | awk '/GradleWorkerMain/ {print $1}'); do jstack "$pid"; done
                     ) > "$RUNNER_TEMP/thread-dump.txt" 2>&1 < /dev/null &
                     failed=0
-                    for run in 1 2 3 4; do
+                    for run in 1 2 3 4 5 6 7 8 9 10; do
                         echo "=== run $run ==="
                         ./gradlew --no-daemon testGplayDebugUnitTest --rerun || failed=1
                         date -u +%FT%TZ
