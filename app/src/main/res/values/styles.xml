@@ -117,11 +117,6 @@
         <item name="android:textSize">16sp</item>
     </style>
 
-    <style name="ChipOutgoingTextAppearance" parent="TextAppearance.MaterialComponents.Chip">
-        <item name="android:textColor">@color/textColorOnPrimaryBackground</item>
-        <item name="android:textSize">@dimen/chat_text_size</item>
-    </style>
-
     <style name="appActionBarPopupMenu" parent="@style/Widget.Material3.PopupMenu.Overflow">
         <item name="android:colorPrimary">@color/fg_inverse</item>
         <item name="android:textColorSecondary">@color/fontAppbar</item>
@@ -258,13 +253,6 @@
         <item name="android:colorControlActivated">@color/colorPrimary</item>
     </style>
 
-    <style name="Nextcloud.Material.Outgoing.SeekBar" parent="Widget.AppCompat.SeekBar">
-        <item name="android:progressBackgroundTint">#deffffff</item>
-        <item name="android:progressTint">#ffffff</item>
-        <item name="android:colorControlActivated">#ffffff</item>
-        <item name="android:colorControlNormal">#ffffff</item>
-    </style>
-
     <style name="CustomShapeAppearanceBottomSheetDialog" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopRight">16dp</item>
@@ -279,11 +267,6 @@
         <item name="android:textAllCaps">false</item>
         <item name="android:typeface">sans</item>
         <item name="android:textStyle">bold</item>
-    </style>
-
-    <style name="TextAppearanceTab" parent="TextAppearance.Design.Tab">
-        <item name="textAllCaps">false</item>
-        <item name="android:textAllCaps">false</item>
     </style>
 
     <style name="fab_3_rounded">
