@@ -6,6 +6,7 @@
  */
 package com.nextcloud.talk.data.source.local
 
+import com.nextcloud.talk.utils.PushUtils
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.w3c.dom.Element
@@ -14,20 +15,20 @@ import java.io.File
 import java.util.Locale
 import javax.xml.parsers.DocumentBuilderFactory
 
-class DatabaseBackupExclusionTest {
+class BackupExclusionTest {
 
     @Test
-    fun fullBackupExcludesDatabaseAndWrappedKey() {
+    fun fullBackupExcludesSecrets() {
         assertExcluded("backup_config.xml", "full-backup-content")
     }
 
     @Test
-    fun cloudBackupExcludesDatabaseAndWrappedKey() {
+    fun cloudBackupExcludesSecrets() {
         assertExcluded("data_extraction_rules.xml", "cloud-backup")
     }
 
     @Test
-    fun deviceTransferExcludesDatabaseAndWrappedKey() {
+    fun deviceTransferExcludesSecrets() {
         assertExcluded("data_extraction_rules.xml", "device-transfer")
     }
 
@@ -47,7 +48,8 @@ class DatabaseBackupExclusionTest {
         listOf("main", "qa").flatMap { sourceSet ->
             val database = databaseName(sourceSet)
             listOf("", "-wal", "-shm", "-journal").map { "database" to database + it }
-        } + ("sharedpref" to "${DatabaseKeyManager.PREFS_NAME}.xml")
+        } + ("sharedpref" to "${DatabaseKeyManager.PREFS_NAME}.xml") +
+            ("root" to "app_${PushUtils.KEY_DIRECTORY}/")
 
     private fun databaseName(sourceSet: String): String =
         parse("src/$sourceSet/res/values/setup.xml")
