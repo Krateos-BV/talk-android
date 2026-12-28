@@ -10,6 +10,7 @@ package com.nextcloud.talk.dagger.modules
 import android.content.Context
 import androidx.work.WorkManager
 import com.nextcloud.talk.logger.FileLogHandler
+import com.nextcloud.talk.logger.LegacyLogPurge
 import com.nextcloud.talk.logger.Level
 import com.nextcloud.talk.logger.Logger
 import com.nextcloud.talk.logger.LoggerImpl
@@ -49,6 +50,7 @@ class UtilsModule {
     @Singleton
     fun provideLoggerImpl(context: Context): LoggerImpl {
         val logDir = File(context.filesDir, LOG_DIR_NAME)
+        LegacyLogPurge.purgeOnce(logDir)
         val handler = FileLogHandler(logDir, LOG_FILE_NAME, maxSize = LOG_FILE_MAX_SIZE)
         val impl = LoggerImpl(handler = handler)
         val savedLevelName = context

@@ -38,10 +38,13 @@ import com.nextcloud.talk.chat.data.model.ChatMessage
 import com.nextcloud.talk.chat.data.model.FileParameters
 import com.nextcloud.talk.chat.data.network.ChatNetworkDataSource
 import com.nextcloud.talk.chat.runProviderCall
+import com.nextcloud.talk.chat.ui.ReactionsSheetSelf
+import com.nextcloud.talk.chat.ui.ReactionsSheetUiState
 import com.nextcloud.talk.chat.ui.model.ChatMessageUi
 import com.nextcloud.talk.chat.ui.model.MessageStatusIcon
 import com.nextcloud.talk.chat.ui.model.MessageTypeContent
 import com.nextcloud.talk.chat.ui.model.toUiModel
+import com.nextcloud.talk.chat.ui.reactionsSheetState
 import com.nextcloud.talk.chat.viewmodels.ChatViewModel.Companion.POST_UPLOAD_FETCH_RETRY_DELAYS_MS
 import com.nextcloud.talk.conversationlist.DirectShareHelper
 import com.nextcloud.talk.conversationlist.data.OfflineConversationsRepository
@@ -75,6 +78,7 @@ import com.nextcloud.talk.models.json.userAbsence.UserAbsenceDataDto
 import com.nextcloud.talk.repositories.reactions.ReactionsRepository
 import com.nextcloud.talk.repositories.unifiedsearch.UnifiedSearchRepository
 import com.nextcloud.talk.threadsoverview.data.ThreadsRepository
+import com.nextcloud.talk.threadsoverview.withIncomingMessages
 import com.nextcloud.talk.users.UserManager
 import com.nextcloud.talk.utils.ApiUtils
 import com.nextcloud.talk.utils.CapabilitiesUtil.hasSpreedFeatureCapability
@@ -96,10 +100,6 @@ import com.nextcloud.talk.webrtc.WebSocketConnectionHelper
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import io.reactivex.Observer
-import io.reactivex.android.schedulers.AndroidSchedulers
-import io.reactivex.disposables.Disposable
-import io.reactivex.schedulers.Schedulers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -350,6 +350,15 @@ class ChatViewModel @AssistedInject constructor(
     val currentUser: User
         get() = currentUserFlow.value ?: initialUser
 
+    private val _recentThreads = MutableStateFlow<List<ThreadInfoDto>>(emptyList())
+
+    /** The recently active threads of the main chat, the most recent first. */
+    val recentThreads: StateFlow<List<ThreadInfoDto>> = _recentThreads
+    private var recentThreadsJob: Job? = null
+
+    // thread messages received while the recent threads are fetched, to apply them to the fetched list as well
+    private var threadMessagesDuringRefresh: MutableList<ChatMessageDto>? = null
+
     private var messageSearchHelper: MessageSearchHelper? = null
     private var searchRequestJob: Job? = null
     private val contextAnchorMessageId = MutableStateFlow<Long?>(null)
@@ -379,7 +388,6 @@ class ChatViewModel @AssistedInject constructor(
     private var isLoadMoreInProgress = false
 
     lateinit var currentLifeCycleFlag: LifeCycleFlag
-    val disposableSet = mutableSetOf<Disposable>()
 
     var messageDraft: MessageDraft = MessageDraft()
     var hiddenUpcomingEvent: String? = null
@@ -488,8 +496,9 @@ class ChatViewModel @AssistedInject constructor(
         currentLifeCycleFlag = LifeCycleFlag.PAUSED
         roomJoinClaimed = false
         joinRoomJob?.cancel()
-        disposableSet.forEach { disposable -> disposable.dispose() }
-        disposableSet.clear()
+        capabilitiesJob?.cancel()
+        pendingCapabilitiesRequest = null
+        createRoomJob?.cancel()
         searchRequestJob?.cancel()
         messageSearchHelper?.cancelSearch()
         mediaRecorderManager.handleOnPause()
@@ -544,9 +553,11 @@ class ChatViewModel @AssistedInject constructor(
         showUnreadMessagesMarker = shouldShow
     }
 
-    private val _recordTouchObserver: MutableLiveData<Float> = MutableLiveData()
-    val recordTouchObserver: LiveData<Float>
-        get() = _recordTouchObserver
+    private val _voiceRecordingLockOffset: MutableLiveData<Float> = MutableLiveData()
+
+    /** How far the lock of a held voice recording is moved up, in pixels. */
+    val voiceRecordingLockOffset: LiveData<Float>
+        get() = _voiceRecordingLockOffset
 
     private val _getVoiceRecordingInProgress: MutableLiveData<Boolean> = MutableLiveData()
     val getVoiceRecordingInProgress: LiveData<Boolean>
@@ -577,15 +588,45 @@ class ChatViewModel @AssistedInject constructor(
     private val _threadRetrieveState = MutableStateFlow<ThreadRetrieveUiState>(ThreadRetrieveUiState.None)
     val threadRetrieveState: StateFlow<ThreadRetrieveUiState> = _threadRetrieveState
 
-    private val _reactionsSheetMessageId = MutableStateFlow<Long?>(null)
-    val reactionsSheetMessageId: StateFlow<Long?> = _reactionsSheetMessageId
+    private val reactionsSheetMessageId = MutableStateFlow<Long?>(null)
+
+    private val reactionsSheetRetries = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    /** The state of the reactions sheet, null while it is closed. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val reactionsSheetState: StateFlow<ReactionsSheetUiState?> = reactionsSheetMessageId
+        .flatMapLatest { messageId ->
+            if (messageId == null) flowOf(null) else reactionsSheetStateFor(messageId)
+        }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(CONVERSATION_AND_USER_FLOW_SHARING_TIMEOUT_MS), null)
+
+    private fun reactionsSheetStateFor(messageId: Long): Flow<ReactionsSheetUiState> {
+        val self = ReactionsSheetSelf(actorId = currentUser.userId, displayName = currentUser.displayName)
+        return reactionsSheetState(
+            message = chatRepository.observeMessage(messageId),
+            self = self,
+            retries = reactionsSheetRetries,
+            onLoadFailed = { e -> logger.w(TAG, "Failed to load the reactions of message $messageId", e) }
+        ) {
+            val url = ApiUtils.getUrlForMessageReaction(
+                baseUrl = currentUser.baseUrl!!,
+                roomToken = chatRoomToken,
+                messageId = messageId.toString()
+            )
+            reactionsRepository.getReactionVoters(currentUser.getCredentials(), url)
+        }
+    }
 
     fun showReactionsSheet(messageId: Long) {
-        _reactionsSheetMessageId.value = messageId
+        reactionsSheetMessageId.value = messageId
+    }
+
+    fun retryLoadingReactions() {
+        reactionsSheetRetries.tryEmit(Unit)
     }
 
     fun dismissReactionsSheet() {
-        _reactionsSheetMessageId.value = null
+        reactionsSheetMessageId.value = null
     }
 
     private val _profileSheetMessageId = MutableStateFlow<Long?>(null)
@@ -861,6 +902,14 @@ class ChatViewModel @AssistedInject constructor(
     private var isInitialLoadDelivered = false
     private var leaveRoomJob: Job? = null
     private var joinRoomJob: Job? = null
+    private var capabilitiesJob: Job? = null
+
+    /** The latest conversation that arrived while a request for the remote capabilities was running. */
+    private var pendingCapabilitiesRequest: CapabilitiesRequest? = null
+
+    private data class CapabilitiesRequest(val user: User, val token: String, val conversationModel: ConversationModel)
+
+    private var createRoomJob: Job? = null
 
     // ------------------------------
     // Initialization
@@ -873,6 +922,7 @@ class ChatViewModel @AssistedInject constructor(
         observePinnedMessage()
         observeRoomRefresh()
         observeIncomingMessages()
+        observeIncomingThreadMessages()
     }
 
     fun enterSearchMode() {
@@ -1221,6 +1271,16 @@ class ChatViewModel @AssistedInject constructor(
             .launchIn(viewModelScope)
     }
 
+    private fun observeIncomingThreadMessages() {
+        if (conversationThreadId != null) return
+        chatRepository.incomingThreadMessageFlow
+            .onEach { messages ->
+                _recentThreads.update { it.withIncomingMessages(messages, RECENT_THREADS_LIMIT) }
+                threadMessagesDuringRefresh?.addAll(messages)
+            }
+            .launchIn(viewModelScope)
+    }
+
     private fun observeIncomingMessages() {
         chatRepository.incomingMessageFlow
             .onEach {
@@ -1539,31 +1599,41 @@ class ChatViewModel @AssistedInject constructor(
                 )
 
                 getCapabilities(user, chatRoomToken, conversation)
-                refreshThreadReplies(credentials, user)
+                refreshRecentThreads()
             }
             .launchIn(viewModelScope)
     }
 
     /**
-     * Updates the reply counts of the cached thread roots of the main chat with the counts of the recently
-     * active threads on the server. Does nothing inside a thread or when the server has no threads.
+     * Loads the recently active threads of the main chat into [recentThreads] and updates the reply counts of
+     * their cached thread roots. Does nothing inside a thread or when the server has no threads.
      */
     @Suppress("Detekt.TooGenericExceptionCaught")
-    private fun refreshThreadReplies(credentials: String, user: User) {
+    fun refreshRecentThreads() {
         if (conversationThreadId != null) return
-        viewModelScope.launch {
+        recentThreadsJob?.cancel()
+        recentThreadsJob = viewModelScope.launch {
             val capabilities = spreedCapabilities.filterNotNull().first()
             if (!hasSpreedFeatureCapability(capabilities, SpreedFeatures.THREADS)) return@launch
+            val receivedMessages = mutableListOf<ChatMessageDto>()
+            threadMessagesDuringRefresh = receivedMessages
             try {
+                val user = currentUser
+                val credentials = ApiUtils.getCredentials(user.username, user.token) ?: return@launch
                 val url = ApiUtils.getUrlForRecentThreads(version = 1, baseUrl = user.baseUrl, token = chatRoomToken)
                 val threads = threadsRepository.getThreads(credentials, url, RECENT_THREADS_LIMIT).ocs?.data.orEmpty()
+                _recentThreads.value = threads.withIncomingMessages(receivedMessages, RECENT_THREADS_LIMIT)
                 chatRepository.updateThreadReplies(
                     threads.mapNotNull { it.thread }.associate { it.id.toLong() to it.numReplies }
                 )
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                logger.e(TAG, "Failed to refresh the reply counts of the recent threads", e)
+                logger.e(TAG, "Failed to refresh the recent threads", e)
+            } finally {
+                if (threadMessagesDuringRefresh === receivedMessages) {
+                    threadMessagesDuringRefresh = null
+                }
             }
         }
     }
@@ -1800,41 +1870,50 @@ class ChatViewModel @AssistedInject constructor(
             }
             _spreedCapabilities.value = spreedCapability
         } else {
-            chatNetworkDataSource.getCapabilities(user, token)
-                .subscribeOn(Schedulers.io())
-                ?.observeOn(AndroidSchedulers.mainThread())
-                ?.subscribe(object : Observer<SpreedCapabilityDto> {
-                    override fun onSubscribe(d: Disposable) {
-                        disposableSet.add(d)
-                    }
-
-                    override fun onNext(spreedCapabilities: SpreedCapabilityDto) {
-                        participantPermissions = ParticipantPermissions(
-                            spreedCapabilities,
-                            conversationModel
-                        )
-                        if (isInitialLoadPending()) {
-                            isInitialLoadDelivered = true
-                            _getCapabilitiesViewState.value = GetCapabilitiesInitialLoadState(
-                                spreedCapabilities,
-                                conversationModel
-                            )
-                        } else {
-                            _getCapabilitiesViewState.value = GetCapabilitiesUpdateState(spreedCapabilities)
-                        }
-                        _spreedCapabilities.value = spreedCapabilities
-                    }
-
-                    override fun onError(e: Throwable) {
-                        Log.e(TAG, "Error when fetching spreed capabilities", e)
-                        _getCapabilitiesViewState.value = GetCapabilitiesErrorState
-                    }
-
-                    override fun onComplete() {
-                        // unused atm
-                    }
-                })
+            val request = CapabilitiesRequest(user, token, conversationModel)
+            if (capabilitiesJob?.isActive == true) {
+                pendingCapabilitiesRequest = request
+                return
+            }
+            capabilitiesJob = viewModelScope.launch {
+                var next: CapabilitiesRequest? = request
+                while (next != null) {
+                    fetchRemoteCapabilities(next)
+                    next = pendingCapabilitiesRequest
+                    pendingCapabilitiesRequest = null
+                }
+            }
         }
+    }
+
+    @Suppress("Detekt.TooGenericExceptionCaught")
+    private suspend fun fetchRemoteCapabilities(request: CapabilitiesRequest) {
+        val spreedCapabilities = try {
+            chatNetworkDataSource.getCapabilities(request.user, request.token)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e(TAG, "Error when fetching spreed capabilities", e)
+            // a newer request is waiting and decides the outcome
+            if (pendingCapabilitiesRequest == null) {
+                _getCapabilitiesViewState.value = GetCapabilitiesErrorState
+            }
+            return
+        }
+        participantPermissions = ParticipantPermissions(
+            spreedCapabilities,
+            request.conversationModel
+        )
+        if (isInitialLoadPending()) {
+            isInitialLoadDelivered = true
+            _getCapabilitiesViewState.value = GetCapabilitiesInitialLoadState(
+                spreedCapabilities,
+                request.conversationModel
+            )
+        } else {
+            _getCapabilitiesViewState.value = GetCapabilitiesUpdateState(spreedCapabilities)
+        }
+        _spreedCapabilities.value = spreedCapabilities
     }
 
     /**
@@ -1847,17 +1926,35 @@ class ChatViewModel @AssistedInject constructor(
      * Joins after a leave that is still running, so the server never handles the leave after the join. The wait is
      * cancelled when the screen is paused.
      */
+    @Suppress("Detekt.TooGenericExceptionCaught")
     fun joinRoom(user: User, token: String, roomPassword: String) {
         _joinRoomViewState.value = JoinRoomStartState
         joinRoomJob?.cancel()
         joinRoomJob = viewModelScope.launch {
             leaveRoomJob?.join()
-            chatNetworkDataSource.joinRoom(user, token, roomPassword)
-                .subscribeOn(Schedulers.io())
-                ?.observeOn(AndroidSchedulers.mainThread())
-                ?.retry(JOIN_ROOM_RETRY_COUNT)
-                ?.subscribe(JoinRoomObserver())
+            _joinRoomViewState.value = try {
+                JoinRoomSuccessState(joinRoomWithRetries(user, token, roomPassword))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Error when joining room", e)
+                JoinRoomErrorState
+            }
         }
+    }
+
+    @Suppress("Detekt.TooGenericExceptionCaught")
+    private suspend fun joinRoomWithRetries(user: User, token: String, roomPassword: String): ConversationModel {
+        repeat(JOIN_ROOM_RETRY_COUNT) {
+            try {
+                return chatNetworkDataSource.joinRoom(user, token, roomPassword)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Joining the room failed, retrying", e)
+            }
+        }
+        return chatNetworkDataSource.joinRoom(user, token, roomPassword)
     }
 
     fun setReminder(user: User, roomToken: String, messageId: String, timestamp: Int, chatApiVersion: Int) {
@@ -1910,28 +2007,19 @@ class ChatViewModel @AssistedInject constructor(
         }
     }
 
+    @Suppress("Detekt.TooGenericExceptionCaught")
     fun createRoom(credentials: String, url: String, queryMap: Map<String, String>) {
-        chatNetworkDataSource.createRoom(credentials, url, queryMap)
-            .subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(object : Observer<RoomOverall> {
-                override fun onSubscribe(d: Disposable) {
-                    disposableSet.add(d)
-                }
-
-                override fun onError(e: Throwable) {
-                    _createRoomViewState.value = CreateRoomErrorState
-                    Log.e(TAG, e.message, e)
-                }
-
-                override fun onComplete() {
-                    // unused atm
-                }
-
-                override fun onNext(t: RoomOverall) {
-                    _createRoomViewState.value = CreateRoomSuccessState(t)
-                }
-            })
+        createRoomJob?.cancel()
+        createRoomJob = viewModelScope.launch {
+            _createRoomViewState.value = try {
+                CreateRoomSuccessState(chatNetworkDataSource.createRoom(credentials, url, queryMap))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, e.message, e)
+                CreateRoomErrorState
+            }
+        }
     }
 
     @Suppress("Detekt.TooGenericExceptionCaught")
@@ -2584,8 +2672,8 @@ class ChatViewModel @AssistedInject constructor(
             .launchIn(viewModelScope)
     }
 
-    fun postToRecordTouchObserver(float: Float) {
-        _recordTouchObserver.postValue(float)
+    fun setVoiceRecordingLockOffset(offset: Float) {
+        _voiceRecordingLockOffset.postValue(offset)
     }
 
     fun setVoiceRecordingLocked(boolean: Boolean) {
@@ -2634,25 +2722,6 @@ class ChatViewModel @AssistedInject constructor(
         }
 
         return chatRepository.getMessage(messageId, bundle)
-    }
-
-    inner class JoinRoomObserver : Observer<ConversationModel> {
-        override fun onSubscribe(d: Disposable) {
-            disposableSet.add(d)
-        }
-
-        override fun onNext(conversationModel: ConversationModel) {
-            _joinRoomViewState.value = JoinRoomSuccessState(conversationModel)
-        }
-
-        override fun onError(e: Throwable) {
-            Log.e(TAG, "Error when joining room")
-            _joinRoomViewState.value = JoinRoomErrorState
-        }
-
-        override fun onComplete() {
-            // unused atm
-        }
     }
 
     @Suppress("Detekt.TooGenericExceptionCaught")
@@ -2960,7 +3029,7 @@ class ChatViewModel @AssistedInject constructor(
                 .firstOrNull { it.id > 0 && it.content !is MessageTypeContent.SystemMessage }
                 ?.id
 
-        const val JOIN_ROOM_RETRY_COUNT: Long = 3
+        const val JOIN_ROOM_RETRY_COUNT = 3
         const val HTTP_CODE_OK: Int = 200
         private const val CONVERSATION_AND_USER_FLOW_SHARING_TIMEOUT_MS = 5_000L
         private const val WEBSOCKET_CONNECT_TIMEOUT_MS = 3000L
