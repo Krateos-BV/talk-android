@@ -59,6 +59,7 @@ import com.nextcloud.talk.jobs.WebsocketConnectionsWorker
 import com.nextcloud.talk.ui.theme.ThemeModule
 import com.nextcloud.talk.users.UserManager
 import com.nextcloud.talk.utils.DeviceUtils
+import com.nextcloud.talk.utils.LegacyContactsAccount
 import com.nextcloud.talk.utils.LiveActivities
 import com.nextcloud.talk.utils.NotificationUtils
 import com.nextcloud.talk.utils.SharedFileCopies
@@ -253,6 +254,7 @@ class NextcloudTalkApplication :
 
     private fun initWorkers() {
         appScope.launch { userManager.repairMultipleActiveUsers() }
+        appScope.launch { LegacyContactsAccount.remove(this@NextcloudTalkApplication) }
         // the copies of shares that are done, also when no new share starts
         appScope.launch { SharedFileCopies.removeDoneShares(this@NextcloudTalkApplication) }
         // the read access to picked files whose uploads are done, also one that was cancelled before it started

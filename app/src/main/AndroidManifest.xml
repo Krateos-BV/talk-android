@@ -361,6 +361,17 @@
         </service>
 
         <service
+            android:name=".utils.AuthenticatorService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.accounts.AccountAuthenticator" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accounts.AccountAuthenticator"
+                android:resource="@xml/auth" />
+        </service>
+
+        <service
             android:name=".services.CallForegroundService"
             android:exported="false"
             android:foregroundServiceType="phoneCall|microphone|camera|mediaProjection" />
