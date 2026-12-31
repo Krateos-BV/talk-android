@@ -223,9 +223,6 @@
     <string name="nc_common_unknown">Неизвестно</string>
     <string name="nc_configure_cert_auth">Выбрать сертификат для аутентификации</string>
     <string name="nc_connecting_call">Подключение…</string>
-    <string name="nc_contact_chat_start">Начать</string>
-    <string name="nc_contact_chat_start_message">Вы ещё не общались с %1$s. Новое обсуждение будет добавлено в список у обоих участников.</string>
-    <string name="nc_contact_chat_start_title">Начать обсуждение?</string>
     <string name="nc_contacts_done">Готово</string>
     <string name="nc_contacts_section_emails">Адреса электронной почты</string>
     <string name="nc_contacts_section_groups">Группы</string>
@@ -488,8 +485,6 @@
     <string name="nc_permissions_rationale_dialog_title">Предоставьте разрешения</string>
     <string name="nc_permissions_settings">Открыть настройки</string>
     <string name="nc_permissions_settings_hint">Предоставьте разрешения в разделе «Настройки» > «Разрешения»</string>
-    <string name="nc_phone_book_integration_account_not_found">Учётная запись не найдена</string>
-    <string name="nc_phone_book_integration_chat_via">Чат через %s</string>
     <string name="nc_pip_microphone_mute">Выключить микрофон</string>
     <string name="nc_pip_microphone_unmute">Включить микрофон</string>
     <string name="nc_plain_old_messages">Сообщения</string>
@@ -606,14 +601,6 @@
     <string name="nc_settings_notifications_granted">Уведомления разрешены</string>
     <string name="nc_settings_other_notifications_ringtone">Сообщения</string>
     <string name="nc_settings_other_sound">Другой звук…</string>
-    <string name="nc_settings_phone_book_integration_desc">Сопоставлять контакты по номеру телефона, чтобы добавить ярлык «Конференций» в системное приложение контактов</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Ошибка 429: слишком много запросов</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Вы можете указать свой номер телефона, чтобы другие пользователи могли вас найти</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Введите номер телефона</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Неправильный номер телефона</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Номер телефона сохранён</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Номер телефона</string>
-    <string name="nc_settings_phone_book_integration_title">Интеграция номера телефона</string>
     <string name="nc_settings_privacy">Конфиденциальность</string>
     <string name="nc_settings_proxy_host_title">Узел прокси-сервера</string>
     <string name="nc_settings_proxy_password_title">Пароль прокси-сервера</string>
@@ -653,7 +640,6 @@
     <string name="nc_settings_warning">Предупреждение</string>
     <string name="nc_settings_wrong_account">Повторный вход может быть выполнен только в текущую учётную запись</string>
     <string name="nc_share_contact">Поделиться контактом</string>
-    <string name="nc_share_contact_permission">Требуется разрешение на чтение контактов</string>
     <string name="nc_share_current_location">Поделиться текущим местоположением</string>
     <string name="nc_share_link">Поделиться ссылкой</string>
     <string name="nc_share_location">Поделиться местоположением</string>
@@ -717,7 +703,6 @@
     <string name="no_conversations_archived">Нет архивированных обсуждений</string>
     <string name="no_meetings">Нет запланированных встреч</string>
     <string name="no_offline_messages_saved">Нет сообщений, сохранённых для работы без сети</string>
-    <string name="no_phone_book_integration_due_to_permissions">Интеграция с номерами телефонов недоступна: нет разрешений</string>
     <string name="no_scheduled_messages_offline">Нет соединения с сервером. Не удалось загрузить запланированные сообщения.</string>
     <string name="notification_all_messages">Все сообщения</string>
     <string name="notification_mention_only">Только @-упоминания</string>

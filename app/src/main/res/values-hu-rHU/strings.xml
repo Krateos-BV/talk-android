@@ -181,7 +181,6 @@
     <string name="nc_common_unknown">Ismeretlen</string>
     <string name="nc_configure_cert_auth">Hitelesítési tanúsítvány kiválasztása</string>
     <string name="nc_connecting_call">Csatlakozás…</string>
-    <string name="nc_contact_chat_start">Kezdés</string>
     <string name="nc_contacts_done">Kész</string>
     <string name="nc_contacts_section_emails">E-mail-címek</string>
     <string name="nc_contacts_section_groups">Csoportok</string>
@@ -387,8 +386,6 @@
     <string name="nc_permissions_rationale_dialog_title">Adja meg az engedélyeket</string>
     <string name="nc_permissions_settings">Beállítások megnyitása</string>
     <string name="nc_permissions_settings_hint">Adjon engedélyt a Beállítások > Engedélyek menüpontban</string>
-    <string name="nc_phone_book_integration_account_not_found">A fiók nem található</string>
-    <string name="nc_phone_book_integration_chat_via">Csevegés %s segítségével</string>
     <string name="nc_pip_microphone_mute">Mikrofon némítása</string>
     <string name="nc_pip_microphone_unmute">Mikrofon engedélyezése</string>
     <string name="nc_plain_old_messages">Üzenetek</string>
@@ -489,14 +486,6 @@
     <string name="nc_settings_notifications_declined">Értesítések elutasítva</string>
     <string name="nc_settings_notifications_granted">Értesítések engedélyezve</string>
     <string name="nc_settings_other_notifications_ringtone">Üzenetek</string>
-    <string name="nc_settings_phone_book_integration_desc">Párosítsa a névjegyeket telefonszám alapján, hogy integrálja a Beszélgetéseket a rendszer Névjegyek alkalmazásba</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">429-es hiba – Túl sok kérés</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Beállíthatja telefonszámát, hogy a többi felhasználó megtalálja Önt</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Írja be a telefonszámot</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Érvénytelen telefonszám-formátum</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Telefonszám beállítása sikeresen megtörtént</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Telefonszám</string>
-    <string name="nc_settings_phone_book_integration_title">Telefonszám integráció</string>
     <string name="nc_settings_privacy">Adatvédelem</string>
     <string name="nc_settings_proxy_host_title">Proxy kiszolgáló</string>
     <string name="nc_settings_proxy_password_title">Proxy jelszava</string>
@@ -534,7 +523,6 @@
     <string name="nc_settings_warning">Figyelmeztetés</string>
     <string name="nc_settings_wrong_account">Csak az aktuális fiókot lehet újraengedélyezni</string>
     <string name="nc_share_contact">Névjegy megosztása</string>
-    <string name="nc_share_contact_permission">A névjegyek olvasási engedélye szükséges</string>
     <string name="nc_share_current_location">Jelenlegi hely megosztása</string>
     <string name="nc_share_link">Megosztási hivatkozás</string>
     <string name="nc_share_location">Hely megosztása</string>
@@ -584,7 +572,6 @@
     <string name="next_week">Következő hét</string>
     <string name="no_conversations_archived">Nincs archivált beszélgetés</string>
     <string name="no_offline_messages_saved">Nincs mentett offline üzenet</string>
-    <string name="no_phone_book_integration_due_to_permissions">A hiányzó engedélyek miatt nincs telefonszám-integráció</string>
     <string name="no_scheduled_messages_offline">Nincs kapcsolat a kiszolgálóval – Az ütemezett üzenetek nem tölthetőek be</string>
     <string name="notification_all_messages">Összes üzenet</string>
     <string name="notification_mention_only">csak @-megemlítések</string>

@@ -365,18 +365,6 @@ class AppPreferencesImpl(val context: Context) : AppPreferences {
         setShowEcosystem(false)
     }
 
-    override fun isPhoneBookIntegrationEnabled(): Boolean =
-        runBlocking {
-            async { readBoolean(PHONE_BOOK_INTEGRATION).first() }
-        }.getCompleted()
-
-    override fun setPhoneBookIntegration(value: Boolean) =
-        runBlocking<Unit> {
-            async {
-                writeBoolean(PHONE_BOOK_INTEGRATION, value)
-            }
-        }
-
     override fun getCompressUploadImages(): Boolean =
         runBlocking {
             async { readBoolean(COMPRESS_UPLOAD_IMAGES, defaultValue = true).first() }
@@ -505,23 +493,6 @@ class AppPreferencesImpl(val context: Context) : AppPreferences {
         runBlocking {
             async { readLong(CONVERSATION_LIST_LAST_USER_ID, defaultValue = 0L).first() }
         }.getCompleted()
-
-    override fun setPhoneBookIntegrationLastRun(currentTimeMillis: Long) =
-        runBlocking<Unit> {
-            async {
-                writeLong(PHONE_BOOK_INTEGRATION_LAST_RUN, currentTimeMillis)
-            }
-        }
-
-    override fun getPhoneBookIntegrationLastRun(defaultValue: Long?): Long {
-        val result = if (defaultValue != null) {
-            runBlocking { async { readLong(PHONE_BOOK_INTEGRATION_LAST_RUN, defaultValue = defaultValue).first() } }
-                .getCompleted()
-        } else {
-            runBlocking { async { readLong(PHONE_BOOK_INTEGRATION_LAST_RUN).first() } }.getCompleted()
-        }
-        return result
-    }
 
     override fun setSorting(value: String?) =
         runBlocking<Unit> {
@@ -715,14 +686,12 @@ class AppPreferencesImpl(val context: Context) : AppPreferences {
         const val CALL_VIEW_MODE = "call_view_mode"
         const val INCOGNITO_KEYBOARD = "incognito_keyboard"
         const val SHOW_ECOSYSTEM = "SHOW_ECOSYSTEM"
-        const val PHONE_BOOK_INTEGRATION = "phone_book_integration"
         const val COMPRESS_UPLOAD_IMAGES = "compress_upload_images"
         const val LINK_PREVIEWS = "link_previews"
         const val SCREEN_LOCK_TIMEOUT = "screen_lock_timeout"
         const val LOCK_TIMESTAMP = "lock_timestamp"
         const val DB_CYPHER_V4_UPGRADE = "db_cypher_v4_upgrade"
         const val DB_ROOM_MIGRATED = "db_room_migrated"
-        const val PHONE_BOOK_INTEGRATION_LAST_RUN = "phone_book_integration_last_run"
         const val MESSAGE_QUEUE = "@message_queue"
         const val PLAY_BACK = "_playback"
         const val AUDIO_FILE_PLAY_BACK = "_audio_file_playback"

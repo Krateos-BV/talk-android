@@ -215,9 +215,6 @@
     <string name="nc_common_unknown">Tidak diketahui</string>
     <string name="nc_configure_cert_auth">Pilih sertifikat autentikasi</string>
     <string name="nc_connecting_call">Menghubungkan …</string>
-    <string name="nc_contact_chat_start">Mulai</string>
-    <string name="nc_contact_chat_start_message">Anda belum memiliki percakapan dengan %1$s. Memulai percakapan akan menambahkannya ke daftar percakapan Anda berdua.</string>
-    <string name="nc_contact_chat_start_title">Mulai percakapan?</string>
     <string name="nc_contacts_done">Selesai</string>
     <string name="nc_contacts_section_emails">Alamat email</string>
     <string name="nc_contacts_section_groups">Grup</string>
@@ -473,8 +470,6 @@
     <string name="nc_permissions_rationale_dialog_title">Berikan izin</string>
     <string name="nc_permissions_settings">Buka pengaturan</string>
     <string name="nc_permissions_settings_hint">Berikan izin di Pengaturan > Izin</string>
-    <string name="nc_phone_book_integration_account_not_found">Akun tidak ditemukan</string>
-    <string name="nc_phone_book_integration_chat_via">Mengobrol melalui %s</string>
     <string name="nc_pip_microphone_mute">Bisukan mikrofon</string>
     <string name="nc_pip_microphone_unmute">Aktifkan mikrofon</string>
     <string name="nc_plain_old_messages">Pesan</string>
@@ -588,14 +583,6 @@
     <string name="nc_settings_notifications_declined">Izin notifikasi ditolak</string>
     <string name="nc_settings_notifications_granted">Izin notifikasi diberikan</string>
     <string name="nc_settings_other_notifications_ringtone">Pesan</string>
-    <string name="nc_settings_phone_book_integration_desc">Cocokkan kontak berdasarkan nomor telepon untuk mengintegrasikan pintasan Talk ke aplikasi kontak sistem</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Kesalahan 429 Terlalu Banyak Permintaan</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Anda dapat menetapkan nomor telepon agar pengguna lain dapat menemukan Anda</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Masukkan nomor telepon</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Nomor telepon tidak valid</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Nomor telepon berhasil ditetapkan</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Nomor telepon</string>
-    <string name="nc_settings_phone_book_integration_title">Integrasi nomor telepon</string>
     <string name="nc_settings_privacy">Privasi</string>
     <string name="nc_settings_proxy_host_title">Host proxy</string>
     <string name="nc_settings_proxy_password_title">Kata sandi proxy</string>
@@ -635,7 +622,6 @@
     <string name="nc_settings_warning">Peringatan</string>
     <string name="nc_settings_wrong_account">Hanya akun saat ini yang dapat diotorisasi ulang</string>
     <string name="nc_share_contact">Bagikan kontak</string>
-    <string name="nc_share_contact_permission">Izin membaca kontak diperlukan</string>
     <string name="nc_share_current_location">Bagikan lokasi saat ini</string>
     <string name="nc_share_link">Bagikan tautan</string>
     <string name="nc_share_location">Bagikan lokasi</string>
@@ -692,7 +678,6 @@
     <string name="next_week">Minggu setelah</string>
     <string name="no_conversations_archived">Tidak ada percakapan yang diarsipkan</string>
     <string name="no_offline_messages_saved">Tidak ada pesan luring yang disimpan</string>
-    <string name="no_phone_book_integration_due_to_permissions">Integrasi nomor telepon tidak tersedia karena izin belum diberikan</string>
     <string name="no_scheduled_messages_offline">Tidak ada koneksi ke server - Pesan terjadwal tidak dapat dimuat</string>
     <string name="notification_all_messages">Semua pesan</string>
     <string name="notification_mention_only">Hanya @-mention</string>

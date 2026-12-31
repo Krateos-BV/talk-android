@@ -107,15 +107,6 @@ class SettingsActivity : BaseActivity() {
 
     private val messageSoundPickerLauncher = registerSoundPicker(NotificationSound.MESSAGE)
 
-    private val contactsPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
-            if (results.isNotEmpty() && results.values.all { it }) {
-                viewModel.enablePhoneBookIntegration()
-            } else {
-                viewModel.onContactsPermissionDenied()
-            }
-        }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         NextcloudTalkApplication.sharedApplication!!.componentApplication.inject(this)
@@ -170,18 +161,8 @@ class SettingsActivity : BaseActivity() {
             onScreenLockTimeoutChange = viewModel::setScreenLockTimeout,
             onScreenSecurityChange = viewModel::setScreenSecurity,
             onIncognitoKeyboardChange = viewModel::setIncognitoKeyboard,
-            onPhoneBookIntegrationChange = { enabled ->
-                if (enabled) {
-                    contactsPermissionLauncher.launch(CONTACTS_PERMISSIONS)
-                } else {
-                    viewModel.disablePhoneBookIntegration()
-                }
-            },
             onReadStatusChange = viewModel::setReadStatusShared,
             onTypingStatusChange = viewModel::setTypingStatusShared,
-            onPhoneNumberChange = viewModel::clearPhoneNumberError,
-            onSubmitPhoneNumber = viewModel::submitPhoneNumber,
-            onDismissPhoneNumberDialog = viewModel::dismissPhoneNumberDialog,
             onOpenLogs = ::openLogs,
             onShareReport = {
                 showShareReportDialog(this, userManager, appPreferences, logsRepository, saveZipLauncher)
@@ -322,7 +303,5 @@ class SettingsActivity : BaseActivity() {
 
     companion object {
         private val TAG = SettingsActivity::class.java.simpleName
-        private val CONTACTS_PERMISSIONS =
-            arrayOf(Manifest.permission.WRITE_CONTACTS, Manifest.permission.READ_CONTACTS)
     }
 }

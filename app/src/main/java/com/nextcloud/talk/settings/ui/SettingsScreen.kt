@@ -82,12 +82,8 @@ data class SettingsScreenCallbacks(
     val onScreenLockTimeoutChange: (String) -> Unit = {},
     val onScreenSecurityChange: (Boolean) -> Unit = {},
     val onIncognitoKeyboardChange: (Boolean) -> Unit = {},
-    val onPhoneBookIntegrationChange: (Boolean) -> Unit = {},
     val onReadStatusChange: (Boolean) -> Unit = {},
     val onTypingStatusChange: (Boolean) -> Unit = {},
-    val onPhoneNumberChange: () -> Unit = {},
-    val onSubmitPhoneNumber: (String) -> Unit = {},
-    val onDismissPhoneNumberDialog: () -> Unit = {},
     val onOpenLogs: () -> Unit = {},
     val onShareReport: () -> Unit = {},
     val onMediaQualityChange: (Boolean) -> Unit = {},
@@ -131,14 +127,6 @@ fun SettingsScreen(
             snackbarHost = { SnackbarHost(snackbarHostState) }
         ) { paddingValues ->
             SettingsContent(state = state, callbacks = callbacks, paddingValues = paddingValues)
-        }
-        if (state.showPhoneNumberDialog) {
-            PhoneNumberDialog(
-                isError = state.phoneNumberError,
-                onPhoneNumberChange = callbacks.onPhoneNumberChange,
-                onSubmit = callbacks.onSubmitPhoneNumber,
-                onDismiss = callbacks.onDismissPhoneNumberDialog
-            )
         }
     }
 }
@@ -222,7 +210,6 @@ internal fun previewSettingsState(): SettingsUiState =
             screenLockAvailable = true,
             screenLock = true,
             screenLockTimeout = "300",
-            phoneBookIntegrationAvailable = true,
             readStatusAvailable = true,
             readStatusShared = true,
             typingStatus = TypingStatusUiState.RequiresHighPerformanceBackend

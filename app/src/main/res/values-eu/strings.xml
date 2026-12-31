@@ -220,9 +220,6 @@
     <string name="nc_common_unknown">Ezezaguna</string>
     <string name="nc_configure_cert_auth">Aukeratu autentifikazio ziurtagiria</string>
     <string name="nc_connecting_call">Konektatzen …</string>
-    <string name="nc_contact_chat_start">Hasi</string>
-    <string name="nc_contact_chat_start_message">Oraindik ez duzu elkarrizketarik %1$s(r)ekin. Bat hasten baduzu, bion elkarrizketen zerrendara gehituko da.</string>
-    <string name="nc_contact_chat_start_title">Elkarrizketa hasi nahi duzu?</string>
     <string name="nc_contacts_done">Egina</string>
     <string name="nc_contacts_section_emails">Helbide elektronikoak</string>
     <string name="nc_contacts_section_groups">Taldeak</string>
@@ -485,8 +482,6 @@
     <string name="nc_permissions_rationale_dialog_title">Eman baimenak, mesedez</string>
     <string name="nc_permissions_settings">Ireki ezarpenak</string>
     <string name="nc_permissions_settings_hint">Mesedez, eman baimenak Ezarpenak > Baimenak atalean</string>
-    <string name="nc_phone_book_integration_account_not_found">Ez da kontua aurkitu</string>
-    <string name="nc_phone_book_integration_chat_via">Txateatu %s bidez</string>
     <string name="nc_pip_microphone_mute">Mututu mikrofonoa</string>
     <string name="nc_pip_microphone_unmute">Gaitu mikrofonoa</string>
     <string name="nc_plain_old_messages">Mezuak</string>
@@ -603,14 +598,6 @@
     <string name="nc_settings_notifications_granted">Jakinarazpenak baimenduta daude</string>
     <string name="nc_settings_other_notifications_ringtone">Mezuak</string>
     <string name="nc_settings_other_sound">Beste soinu bat…</string>
-    <string name="nc_settings_phone_book_integration_desc">Lotu telefono zenbakiaren araberako kontaktuak Talk lasterbidea sistemako kontaktuen aplikazioan integratzeko</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">429 errorea. Eskaera gehiegi</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Zure telefono zenbakia ezarri dezakezu beste erabiltzaile batzuek aurkitu ahal izateko</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Sartu telefono zenbakia</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Telefono-zenbaki baliogabea</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Telefono zenbakia ondo ezarri da</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Telefono zenbakia</string>
-    <string name="nc_settings_phone_book_integration_title">Telefono zenbaki integrazioa</string>
     <string name="nc_settings_privacy">Pribatutasuna</string>
     <string name="nc_settings_proxy_host_title">Proxy ostalaria</string>
     <string name="nc_settings_proxy_password_title">Proxy-pasahitza</string>
@@ -650,7 +637,6 @@
     <string name="nc_settings_warning">Oharra</string>
     <string name="nc_settings_wrong_account">Oraingo kontua baino ezin da birbaimendu</string>
     <string name="nc_share_contact">Partekatu kontaktua</string>
-    <string name="nc_share_contact_permission">Kontaktuak irakurtzeko baimena behar da</string>
     <string name="nc_share_current_location">Partekatu uneko kokapena</string>
     <string name="nc_share_link">Partekatu esteka</string>
     <string name="nc_share_location">Partekatu kokapena</string>
@@ -713,7 +699,6 @@
     <string name="next_week">Hurrengo astea</string>
     <string name="no_conversations_archived">Ez dago artxibatutako elkarrizketarik</string>
     <string name="no_offline_messages_saved">Ez dago lineaz kanpoko mezurik gordeta</string>
-    <string name="no_phone_book_integration_due_to_permissions">Ezin izan da telefono zenbakia integratu, baimen falta dela eta</string>
     <string name="no_scheduled_messages_offline">Ez dago zerbitzarirako konexiorik - Ezin izan dira programatutako mezuak kargatu</string>
     <string name="notification_all_messages">Mezu guztiak</string>
     <string name="notification_mention_only">\@-aipamenak soilik</string>

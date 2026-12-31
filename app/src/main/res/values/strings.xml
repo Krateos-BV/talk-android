@@ -50,10 +50,7 @@ How to translate with transifex:
     <string name="nc_deep_link_join_title">Join conversation?</string>
     <string name="nc_deep_link_join_message">This conversation on %1$s is not in your conversation list. Opening it can add you as a participant.</string>
     <string name="nc_deep_link_join">Join</string>
-    <string name="nc_contact_chat_start_title">Start conversation?</string>
-    <string name="nc_contact_chat_start_message">You have no conversation with %1$s yet. Starting one adds it to the conversation list of both of you.</string>
     <!-- Verb: confirm button of the "Start conversation?" dialog. It starts the conversation with the contact. -->
-    <string name="nc_contact_chat_start">Start</string>
 
     <!-- Bottom Navigation -->
     <string name="nc_settings">Settings</string>
@@ -756,7 +753,6 @@ How to translate with transifex:
 
     <!-- share contact -->
     <string name="nc_share_contact">Share contact</string>
-    <string name="nc_share_contact_permission">Permission to read contacts is required</string>
 
     <!-- share to screen -->
 
@@ -793,17 +789,6 @@ How to translate with transifex:
     <string name="nc_audio_error_unsupported">The audio format is not supported</string>
     <string name="nc_audio_error_generic">Could not play the audio</string>
 
-    <!-- Phonebook Integration -->
-    <string name="nc_settings_phone_book_integration_desc">Match contacts based on phone number to integrate Talk shortcut into system contacts app</string>
-    <string name="nc_settings_phone_book_integration_title">Phone number integration</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Phone number</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">You can set your phone number so other users will be able to find you</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Invalid phone number</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Phone number set successfully</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Enter phone number</string>
-    <string name="no_phone_book_integration_due_to_permissions">No phone number integration due to missing permissions</string>
-    <string name="nc_phone_book_integration_chat_via">Chat via %s</string>
-    <string name="nc_phone_book_integration_account_not_found">Account not found</string>
     <string name= "nc_edit">Edit</string>
 
     <!--  save feature -->
@@ -1054,7 +1039,6 @@ How to translate with transifex:
     <string name="video_call">Video call</string>
     <string name="audio_call">Audio call</string>
     <string name="call_in_progress">A call is in progress</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Error 429 Too Many Requests</string>
     <string name="nc_caption">Caption</string>
     <string name="nc_remove_file">Remove file</string>
     <string name="nc_add_more_files">Add more files</string>

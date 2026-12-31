@@ -14,26 +14,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.nextcloud.talk.R
@@ -151,74 +143,11 @@ internal fun RadioOption(label: String, selected: Boolean, onClick: () -> Unit) 
     }
 }
 
-/** Asks for the phone number of the account, which the phone book integration needs. */
-@Composable
-internal fun PhoneNumberDialog(
-    isError: Boolean,
-    onPhoneNumberChange: () -> Unit,
-    onSubmit: (String) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var phoneNumber by rememberSaveable { mutableStateOf("") }
-    val phoneNumberHint = stringResource(R.string.nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint)
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.nc_settings_phone_book_integration_phone_number_dialog_title)) },
-        text = {
-            Column {
-                Text(
-                    text = stringResource(R.string.nc_settings_phone_book_integration_phone_number_dialog_description),
-                    modifier = Modifier.padding(bottom = 16.dp)
-                )
-                OutlinedTextField(
-                    value = phoneNumber,
-                    onValueChange = {
-                        phoneNumber = it
-                        onPhoneNumberChange()
-                    },
-                    label = { Text(phoneNumberHint) },
-                    prefix = { Text("+") },
-                    singleLine = true,
-                    isError = isError,
-                    supportingText = if (isError) {
-                        {
-                            Text(
-                                stringResource(R.string.nc_settings_phone_book_integration_phone_number_dialog_invalid)
-                            )
-                        }
-                    } else {
-                        null
-                    },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone, imeAction = ImeAction.Done),
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { onSubmit(phoneNumber) }, enabled = phoneNumber.isNotBlank()) {
-                Text(stringResource(R.string.nc_common_set))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.nc_common_skip)) }
-        }
-    )
-}
-
 @Preview(name = "Light")
 @Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun MediaQualityDialogPreview() {
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
         MediaQualityDialog(reducedQuality = true, onSelect = {}, onDismiss = {})
-    }
-}
-
-@Preview(name = "Light")
-@Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES)
-@Composable
-private fun PhoneNumberDialogPreview() {
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
-        PhoneNumberDialog(isError = true, onPhoneNumberChange = {}, onSubmit = {}, onDismiss = {})
     }
 }

@@ -167,7 +167,6 @@
     <string name="nc_common_unknown">Desconocido</string>
     <string name="nc_configure_cert_auth">Seleccionar certificado de autenticación</string>
     <string name="nc_connecting_call">Conectando …</string>
-    <string name="nc_contact_chat_start">Iniciar</string>
     <string name="nc_contacts_done">Hecho</string>
     <string name="nc_contacts_section_groups">Grupos</string>
     <string name="nc_contacts_section_teams">Equipos</string>
@@ -365,8 +364,6 @@
     <string name="nc_permissions_rationale_dialog_title">Por favor, otorgue los permisos</string>
     <string name="nc_permissions_settings">Abrir configuración</string>
     <string name="nc_permissions_settings_hint">Por favor, otorgue los permisos en Ajustes > Permisos</string>
-    <string name="nc_phone_book_integration_account_not_found">Cuenta no encontrada</string>
-    <string name="nc_phone_book_integration_chat_via">Chat a través de %s</string>
     <string name="nc_pip_microphone_mute">Silenciar micrófono</string>
     <string name="nc_pip_microphone_unmute">Activar micrófono</string>
     <string name="nc_plain_old_messages">Mensajes</string>
@@ -463,15 +460,6 @@
     <string name="nc_settings_notifications_declined">Las notificaciones no están permitidas</string>
     <string name="nc_settings_notifications_granted">Las notificaciones están permitidas</string>
     <string name="nc_settings_other_notifications_ringtone">Mensajes</string>
-    <string name="nc_settings_phone_book_integration_desc">Comparar el número de teléfono de los contactos para integrar un acceso directo a Talk en la app de contactos del sistema
-</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Error 429 Demasiadas Solicitudes</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Puede establecer su número de teléfono para que otros usuarios puedan encontrarlo</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Introduce número de teléfono</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Número de teléfono no válido</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Número de teléfono guardado correctamente</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Número de teléfono</string>
-    <string name="nc_settings_phone_book_integration_title">Integración del número de teléfono</string>
     <string name="nc_settings_privacy">Privacidad</string>
     <string name="nc_settings_proxy_host_title">Host del proxy</string>
     <string name="nc_settings_proxy_password_title">Contraseña del proxy</string>
@@ -506,7 +494,6 @@
     <string name="nc_settings_warning">Alerta</string>
     <string name="nc_settings_wrong_account">Solo la cuenta actual puede ser reautorizada</string>
     <string name="nc_share_contact">Compartir contacto</string>
-    <string name="nc_share_contact_permission">Se requiere permiso para leer los contactos</string>
     <string name="nc_share_current_location">Compartir ubicación actual</string>
     <string name="nc_share_link">Compartir enlace</string>
     <string name="nc_share_location">Compartir ubicación</string>
@@ -553,7 +540,6 @@
     <string name="next_week">Semana siguiente</string>
     <string name="no_conversations_archived">No hay conversaciones archivadas</string>
     <string name="no_offline_messages_saved">No hay mensajes fuera de línea guardados</string>
-    <string name="no_phone_book_integration_due_to_permissions">No hubo integración de la agenda telefónica debido a la falta de permisos</string>
     <string name="no_scheduled_messages_offline">No hay conexión con el servidor: no se pudieron cargar los mensajes programados</string>
     <string name="notification_all_messages">Todos los mensajes</string>
     <string name="notification_mention_only">Solo las menciones con @</string>

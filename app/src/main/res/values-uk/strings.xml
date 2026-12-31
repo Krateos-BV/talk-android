@@ -163,7 +163,6 @@
     <string name="nc_common_unknown">Невідомо</string>
     <string name="nc_configure_cert_auth">Вибрати сертифікат автентифікації</string>
     <string name="nc_connecting_call">Підключення ...</string>
-    <string name="nc_contact_chat_start">Початок</string>
     <string name="nc_contacts_done">Готово</string>
     <string name="nc_contacts_section_groups">Групи</string>
     <string name="nc_contacts_section_teams">Команди</string>
@@ -355,8 +354,6 @@
     <string name="nc_permissions_rationale_dialog_title">Будь ласка, надайте дозволи</string>
     <string name="nc_permissions_settings">Відкрити налаштування</string>
     <string name="nc_permissions_settings_hint">Будь ласка, надайте дозволи в Налаштуваннях &gt; Дозволи</string>
-    <string name="nc_phone_book_integration_account_not_found">Акаунт не знайдено</string>
-    <string name="nc_phone_book_integration_chat_via">Чат з %s</string>
     <string name="nc_pip_microphone_mute">Вимкнути мікрофон</string>
     <string name="nc_pip_microphone_unmute">Увімкнути мікрофон</string>
     <string name="nc_plain_old_messages">Повідомлення</string>
@@ -445,14 +442,6 @@
     <string name="nc_settings_notifications_declined">Сповіщення відхиляються</string>
     <string name="nc_settings_notifications_granted">Сповіщення надаються</string>
     <string name="nc_settings_other_notifications_ringtone">Повідомлення</string>
-    <string name="nc_settings_phone_book_integration_desc">Контакти, поруч з якими з\'явиться значок застосунку \"Talk\" у застосунку системних контактів</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Помилка 429 Забагато запитів</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Ви можете встановити свій номер телефону, щоб інші користувачі могли вас знайти</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Зазначте номер телефону</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Неправильний номер телефону</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Номер телефону успішно встановлено</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Номер телефону</string>
-    <string name="nc_settings_phone_book_integration_title">Інтеграція номера телефону</string>
     <string name="nc_settings_privacy">Конфіденційність</string>
     <string name="nc_settings_proxy_host_title">Вузол проксі</string>
     <string name="nc_settings_proxy_password_title">Пароль проксі</string>
@@ -487,7 +476,6 @@
     <string name="nc_settings_warning">Увага</string>
     <string name="nc_settings_wrong_account">Повторний вхід може бути виконаний тільки в поточний обліковий запис</string>
     <string name="nc_share_contact">Поділітися контактом</string>
-    <string name="nc_share_contact_permission">Потрібен дозвіл на читання контактів</string>
     <string name="nc_share_current_location">Поділітися поточним місцем розташування</string>
     <string name="nc_share_link">Доступ за посиланням</string>
     <string name="nc_share_location">Поділітися місцем розташування</string>
@@ -535,7 +523,6 @@
     <string name="next_week">Наступний тиждень</string>
     <string name="no_conversations_archived">Розмови не архівуються</string>
     <string name="no_offline_messages_saved">Не збережено жодного офлайн-повідомлення</string>
-    <string name="no_phone_book_integration_due_to_permissions">Відсутні дозволи на інтеграцію номера телефону</string>
     <string name="notification_all_messages">Всі повідомлення</string>
     <string name="notification_mention_only">\@-згадки тільки</string>
     <string name="notification_off">Вимкнено</string>

@@ -138,10 +138,6 @@ public interface AppPreferences {
 
     void removeShowEcosystem();
 
-    boolean isPhoneBookIntegrationEnabled();
-
-    void setPhoneBookIntegration(boolean value);
-
     boolean getCompressUploadImages();
 
     void setCompressUploadImages(boolean value);
@@ -168,10 +164,6 @@ public interface AppPreferences {
     boolean isDbCypherToUpgrade();
 
     void setDbCypherToUpgrade(boolean value);
-
-    void setPhoneBookIntegrationLastRun(long currentTimeMillis);
-
-    long getPhoneBookIntegrationLastRun(Long defaultValue);
 
     void setSorting(String value);
 

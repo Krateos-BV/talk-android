@@ -15,9 +15,6 @@ import com.nextcloud.talk.models.json.userprofile.UserProfileDataDto
 interface SettingsRepository {
     suspend fun getUserProfile(user: User): UserProfileDataDto?
 
-    /** Returns whether the server accepted [phoneNumber]. */
-    suspend fun setPhoneNumber(user: User, phoneNumber: String): Boolean
-
     suspend fun setReadStatusShared(user: User, shared: Boolean)
 
     suspend fun setTypingStatusShared(user: User, shared: Boolean)

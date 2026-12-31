@@ -165,11 +165,6 @@ class DeepLinkRouting(
                 message = activity.getString(R.string.nc_deep_link_join_message, question.server),
                 confirmButton = R.string.nc_deep_link_join
             )
-            is RoutingState.AskToStartContactChat -> showConfirmationDialog(
-                title = R.string.nc_contact_chat_start_title,
-                message = activity.getString(R.string.nc_contact_chat_start_message, question.cloudId),
-                confirmButton = R.string.nc_contact_chat_start
-            )
         }
         shownQuestion = question
     }

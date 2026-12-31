@@ -96,13 +96,4 @@ class DeepLinkActivityTest {
         }
         assertNull("without uri", startedBy(Intent(Intent.ACTION_VIEW).setClass(context, DeepLinkActivity::class.java)))
     }
-
-    @Test
-    fun `the chat action of a phone book contact is passed on`() {
-        val uri = Uri.parse("content://com.android.contacts/data/1")
-        val intent = intentOfOtherApp(Intent.ACTION_VIEW, uri)
-            .setDataAndType(uri, "vnd.android.cursor.item/vnd.com.nextcloud.talk2.chat")
-
-        assertEquals(Request.ContactChat(uri), Request.of(passOn(intent)))
-    }
 }

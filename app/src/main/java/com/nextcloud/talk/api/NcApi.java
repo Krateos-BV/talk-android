@@ -22,7 +22,6 @@ import com.nextcloud.talk.models.json.participants.ParticipantsOverall;
 import com.nextcloud.talk.models.json.push.PushRegistrationOverall;
 import com.nextcloud.talk.models.json.push.VapidOverall;
 import com.nextcloud.talk.models.json.reactions.ReactionsOverall;
-import com.nextcloud.talk.models.json.search.ContactsByNumberOverall;
 import com.nextcloud.talk.models.json.signaling.SignalingOverall;
 import com.nextcloud.talk.models.json.signaling.settings.SignalingSettingsOverall;
 import com.nextcloud.talk.models.json.status.StatusOverall;
@@ -378,11 +377,6 @@ public interface NcApi {
                                                        @Url String url,
                                                        @Field("state") Integer state,
                                                        @Field("timer") Long timer);
-
-    @POST
-    Observable<ContactsByNumberOverall> searchContactsByPhoneNumber(@Header("Authorization") String authorization,
-                                                                    @Url String url,
-                                                                    @Body RequestBody search);
 
     @PUT
     Observable<Response<GenericOverall>> uploadFile(@Header("Authorization") String authorization,

@@ -24,16 +24,6 @@ class SettingsRepositoryImpl @Inject constructor(private val ncApiCoroutines: Nc
             ApiUtils.getUrlForUserProfile(user.baseUrl!!)
         ).ocs?.data
 
-    override suspend fun setPhoneNumber(user: User, phoneNumber: String): Boolean {
-        val response = ncApiCoroutines.setUserData(
-            user.getCredentials(),
-            ApiUtils.getUrlForUserData(user.baseUrl!!, user.userId!!),
-            KEY_PHONE,
-            phoneNumber
-        )
-        return response.ocs?.meta?.statusCode == HTTP_OK
-    }
-
     override suspend fun setReadStatusShared(user: User, shared: Boolean) {
         ncApiCoroutines.setReadStatusPrivacy(
             user.getCredentials(),
@@ -59,12 +49,10 @@ class SettingsRepositoryImpl @Inject constructor(private val ncApiCoroutines: Nc
             .toRequestBody(JSON_MEDIA_TYPE)
 
     companion object {
-        private const val KEY_PHONE = "phone"
         private const val KEY_READ_STATUS_PRIVACY = "read_status_privacy"
         private const val KEY_TYPING_PRIVACY = "typing_privacy"
         private const val PRIVACY_PUBLIC = 0
         private const val PRIVACY_PRIVATE = 1
-        private const val HTTP_OK = 200
         private val JSON_MEDIA_TYPE = "application/json".toMediaType()
     }
 }

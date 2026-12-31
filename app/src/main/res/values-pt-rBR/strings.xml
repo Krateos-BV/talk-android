@@ -222,9 +222,6 @@
     <string name="nc_common_unknown">Desconhecido</string>
     <string name="nc_configure_cert_auth">Selecionar certificado de autenticação</string>
     <string name="nc_connecting_call">Conectando …</string>
-    <string name="nc_contact_chat_start">Iniciar</string>
-    <string name="nc_contact_chat_start_message">Você ainda não conversou com %1$s. Ao iniciar uma conversa, ela será adicionada à lista de conversas de ambos.</string>
-    <string name="nc_contact_chat_start_title">Iniciar conversa?</string>
     <string name="nc_contacts_done">Concluído</string>
     <string name="nc_contacts_section_emails">Endereços de e-mail</string>
     <string name="nc_contacts_section_groups">Grupos</string>
@@ -487,8 +484,6 @@
     <string name="nc_permissions_rationale_dialog_title">Por favor, permita permissões</string>
     <string name="nc_permissions_settings">Abrir as configurações</string>
     <string name="nc_permissions_settings_hint">Por favor, conceda permissões em Configurações > Permissões</string>
-    <string name="nc_phone_book_integration_account_not_found">Conta não encontrada</string>
-    <string name="nc_phone_book_integration_chat_via">Bate-papo via %s</string>
     <string name="nc_pip_microphone_mute">Silenciar microfone</string>
     <string name="nc_pip_microphone_unmute">Ativar microfone</string>
     <string name="nc_plain_old_messages">Mensagens</string>
@@ -605,14 +600,6 @@
     <string name="nc_settings_notifications_granted">As notificações são concedidas</string>
     <string name="nc_settings_other_notifications_ringtone">Mensagens</string>
     <string name="nc_settings_other_sound">Outro som…</string>
-    <string name="nc_settings_phone_book_integration_desc">Combinar os contatos com base no número de telefone para integrar o atalho do Talk no aplicativo de contatos do sistema</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Erro 429 Pedidos Em Excesso</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Você pode definir seu número de telefone para que outros usuários possam encontrar você</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Digite o número de telefone</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Número de telefone inválido</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Número de telefone definido com sucesso</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Número do telefone</string>
-    <string name="nc_settings_phone_book_integration_title">Integração de número de telefone</string>
     <string name="nc_settings_privacy">Privacidade</string>
     <string name="nc_settings_proxy_host_title">Endereço do proxy</string>
     <string name="nc_settings_proxy_password_title">Senha do proxy</string>
@@ -652,7 +639,6 @@
     <string name="nc_settings_warning">Aviso</string>
     <string name="nc_settings_wrong_account">Somente a conta atual pode ser reautorizada</string>
     <string name="nc_share_contact">Compartilhar contato</string>
-    <string name="nc_share_contact_permission">Permissão para ler os contatos é necessária</string>
     <string name="nc_share_current_location">Compartilhar localização atual</string>
     <string name="nc_share_link">Compartilhar link</string>
     <string name="nc_share_location">Compartilhar localização</string>
@@ -716,7 +702,6 @@
     <string name="no_conversations_archived">Nenhuma conversa arquivada</string>
     <string name="no_meetings">Você não tem reuniões agendadas</string>
     <string name="no_offline_messages_saved">Nenhuma mensagem off-line foi salva</string>
-    <string name="no_phone_book_integration_due_to_permissions">Sem integração de número de telefone devido à falta de permissões</string>
     <string name="no_scheduled_messages_offline">Sem conexão com o servidor - Não foi possível carregar as mensagens agendadas</string>
     <string name="notification_all_messages">Todas as mensagens</string>
     <string name="notification_mention_only">Apenas menções de @</string>

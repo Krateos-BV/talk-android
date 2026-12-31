@@ -180,7 +180,6 @@
     <string name="nc_common_unknown">ناشناخته</string>
     <string name="nc_configure_cert_auth">گواهی تأیید اعتبار را انتخاب کنید</string>
     <string name="nc_connecting_call">در حال اتصال …</string>
-    <string name="nc_contact_chat_start">شروع</string>
     <string name="nc_contacts_done">انجام شد</string>
     <string name="nc_contacts_section_groups">گروه‌ها</string>
     <string name="nc_contacts_section_teams">تیم‌ها</string>
@@ -395,8 +394,6 @@
     <string name="nc_permissions_rationale_dialog_title">لطفاً دسترسی‌ها را مجاز کنید</string>
     <string name="nc_permissions_settings">تنظیمات را باز کنید</string>
     <string name="nc_permissions_settings_hint">لطفاً دسترسی‌ها را در تنظیمات &gt; دسترسی‌ها مجاز کنید</string>
-    <string name="nc_phone_book_integration_account_not_found">حساب یافت نشد</string>
-    <string name="nc_phone_book_integration_chat_via">گپ از راه %s</string>
     <string name="nc_pip_microphone_mute">بی‌صدا کردن میکروفن</string>
     <string name="nc_pip_microphone_unmute">فعال کردن میکروفن</string>
     <string name="nc_plain_old_messages">پیام‌ها</string>
@@ -496,14 +493,6 @@
     <string name="nc_settings_notifications_declined">اعلان‌ها رد شدند</string>
     <string name="nc_settings_notifications_granted">اعلان‌ها مجاز شدند</string>
     <string name="nc_settings_other_notifications_ringtone">پیام‌ها</string>
-    <string name="nc_settings_phone_book_integration_desc">تطبیق مخاطبان بر اساس شماره تلفن برای ادغام میانبر Talk در برنامه مخاطبان سیستم</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">خطای ۴۲۹ درخواست‌های بیش از حد</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">می‌توانید شماره تلفن خود را تنظیم کنید تا سایر کاربران بتوانند شما را پیدا کنند</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">شماره تلفن را وارد کنید</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">شما تلفن نامعتبر</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">شمارهٔ تلفن با موفقیت تنظیم شد</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">شماره تلفن</string>
-    <string name="nc_settings_phone_book_integration_title">ادغام شماره تلفن</string>
     <string name="nc_settings_privacy">حریم خصوصی</string>
     <string name="nc_settings_proxy_host_title">میزبان پروکسی</string>
     <string name="nc_settings_proxy_password_title">گذرواژهٔ پروکسی</string>
@@ -542,7 +531,6 @@
     <string name="nc_settings_warning">هشدار</string>
     <string name="nc_settings_wrong_account">فقط حساب کاربری فعلی قابل گرفتن مجوز مجدد است</string>
     <string name="nc_share_contact">هم‌رسانی مخاطب</string>
-    <string name="nc_share_contact_permission">مجوز دسترسی برای خواندن مخاطبان مورد نیاز است</string>
     <string name="nc_share_current_location">هم‌رسانی مکان فعلی</string>
     <string name="nc_share_link">هم‌رسانی پیوند</string>
     <string name="nc_share_location">هم‌رسانی مکان</string>
@@ -593,7 +581,6 @@
     <string name="next_week">هفتهٔ بعد</string>
     <string name="no_conversations_archived">مکالمه‌ای بایگانی نشده</string>
     <string name="no_offline_messages_saved">پیام آفلاینی ذخیره نشده</string>
-    <string name="no_phone_book_integration_due_to_permissions">ادغام شماره تلفن به دلیل نداشتن مجوزها امکان‌پذیر نیست</string>
     <string name="no_scheduled_messages_offline">اتصال به سرور وجود ندارد - پیام‌های زمان‌بندی شده بارگیری نشدند</string>
     <string name="notification_all_messages">همه پیام‌ها</string>
     <string name="notification_mention_only">فقط اشاره‌ها (@)</string>

@@ -168,7 +168,6 @@
     <string name="nc_common_unknown">Невядомы</string>
     <string name="nc_configure_cert_auth">Выберыце сертыфікат аўтэнтыфікацыі</string>
     <string name="nc_connecting_call">Злучэнне …</string>
-    <string name="nc_contact_chat_start">Запусціць</string>
     <string name="nc_contacts_done">Гатова</string>
     <string name="nc_contacts_section_groups">Групы</string>
     <string name="nc_contacts_section_teams">Каманды</string>
@@ -363,8 +362,6 @@
     <string name="nc_permissions_rationale_dialog_title">Дайце дазволы</string>
     <string name="nc_permissions_settings">Адкрыць налады</string>
     <string name="nc_permissions_settings_hint">Дайце дазволы ў раздзеле \"Налады\" > \"Дазволы\"</string>
-    <string name="nc_phone_book_integration_account_not_found">Уліковы запіс не знойдзены</string>
-    <string name="nc_phone_book_integration_chat_via">Чат праз %s</string>
     <string name="nc_pip_microphone_mute">Выключыць мікрафон</string>
     <string name="nc_pip_microphone_unmute">Уключыць мікрафон</string>
     <string name="nc_plain_old_messages">Паведамленні</string>
@@ -455,14 +452,6 @@
     <string name="nc_settings_notifications_declined">Апавяшчэнні адхілены</string>
     <string name="nc_settings_notifications_granted">Апавяшчэнні дазволены</string>
     <string name="nc_settings_other_notifications_ringtone">Паведамленні</string>
-    <string name="nc_settings_phone_book_integration_desc">Супастаўленне кантактаў па нумары тэлефона для інтэграцыі хуткага доступу да Talk у сістэмную праграму кантактаў</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Памылка 429: занадта шмат запытаў</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Вы можаце задаць свой нумар тэлефона, каб іншыя карыстальнікі маглі вас знайсці</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Увядзіце нумар тэлефона</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Памылковы нумар тэлефона</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Нумар тэлефона паспяхова зададзены</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Нумар тэлефона</string>
-    <string name="nc_settings_phone_book_integration_title">Інтэграцыя нумара тэлефона</string>
     <string name="nc_settings_privacy">Прыватнасць</string>
     <string name="nc_settings_proxy_host_title">Хост проксі</string>
     <string name="nc_settings_proxy_password_title">Пароль проксі</string>
@@ -497,7 +486,6 @@
     <string name="nc_settings_warning">Папярэджанне</string>
     <string name="nc_settings_wrong_account">Толькі бягучы ўліковы запіс можа быць перааўтарызаваны</string>
     <string name="nc_share_contact">Абагуліць кантакт</string>
-    <string name="nc_share_contact_permission">Патрабуецца дазвол на чытанне кантактаў</string>
     <string name="nc_share_current_location">Абагуліць бягучае месцазнаходжанне</string>
     <string name="nc_share_link">Абагуліць спасылку</string>
     <string name="nc_share_location">Абагуліць месцазнаходжанне</string>
@@ -545,7 +533,6 @@
     <string name="next_week">На наступным тыдні</string>
     <string name="no_conversations_archived">Няма архіваваных размоў</string>
     <string name="no_offline_messages_saved">Няма захаваных пазасеткавых паведамленняў</string>
-    <string name="no_phone_book_integration_due_to_permissions">Няма інтэграцыі нумара тэлефона з-за адсутнасці дазволаў</string>
     <string name="no_scheduled_messages_offline">Няма злучэння з серверам — не ўдалося загрузіць запланаваныя паведамленні</string>
     <string name="notification_all_messages">Усе паведамленні</string>
     <string name="notification_mention_only">Толькі згадкі з @</string>

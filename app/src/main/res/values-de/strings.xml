@@ -223,9 +223,6 @@
     <string name="nc_common_unknown">Unbekannt</string>
     <string name="nc_configure_cert_auth">Authentifizierungs-Zertifikat auswählen</string>
     <string name="nc_connecting_call">Verbinde …</string>
-    <string name="nc_contact_chat_start">Start</string>
-    <string name="nc_contact_chat_start_message">Sie haben noch keine Unterhaltung mit %1$s geführt. Wenn Sie eine starten, wird sie zur Unterhaltungsliste von beiden hinzugefügt.</string>
-    <string name="nc_contact_chat_start_title">Unterhaltung beginnen?</string>
     <string name="nc_contacts_done">Fertig</string>
     <string name="nc_contacts_section_emails">E-Mail-Adressen</string>
     <string name="nc_contacts_section_groups">Gruppen</string>
@@ -488,8 +485,6 @@
     <string name="nc_permissions_rationale_dialog_title">Bitte alle Berechtigungen erteilen.</string>
     <string name="nc_permissions_settings">Einstellungen öffnen</string>
     <string name="nc_permissions_settings_hint">Bitte Berechtigungen unter Einstellungen > Berechtigungen erteilen</string>
-    <string name="nc_phone_book_integration_account_not_found">Konto nicht gefunden</string>
-    <string name="nc_phone_book_integration_chat_via">Chatten über %s</string>
     <string name="nc_pip_microphone_mute">Mikrofon stummschalten</string>
     <string name="nc_pip_microphone_unmute">Mikrofon aktivieren</string>
     <string name="nc_plain_old_messages">Nachrichten</string>
@@ -606,14 +601,6 @@
     <string name="nc_settings_notifications_granted">Benachrichtigungen werden gewährt</string>
     <string name="nc_settings_other_notifications_ringtone">Nachrichten</string>
     <string name="nc_settings_other_sound">Anderer Klang …</string>
-    <string name="nc_settings_phone_book_integration_desc">Abgleich von Kontakten basierend auf der Telefonnummer zur Integration der Talk-Verknüpfung im Telefonbuch</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Fehler 429: Zu viele Anfragen</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Sie können Ihre Telefonnummer so einstellen, dass andere Benutzer Sie finden können.</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Telefonnummer eingeben</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Ungültige Telefonnummer</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Telefonnummer festgelegt</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Telefonnummer</string>
-    <string name="nc_settings_phone_book_integration_title">Rufnummernintegration</string>
     <string name="nc_settings_privacy">Datenschutz</string>
     <string name="nc_settings_proxy_host_title">Proxy-Host</string>
     <string name="nc_settings_proxy_password_title">Proxy-Passwort</string>
@@ -653,7 +640,6 @@
     <string name="nc_settings_warning">Achtung</string>
     <string name="nc_settings_wrong_account">Nur das aktuelle Konto kann reautorisiert werden</string>
     <string name="nc_share_contact">Kontakt teilen</string>
-    <string name="nc_share_contact_permission">Leseberechtigung für Kontakte erforderlich</string>
     <string name="nc_share_current_location">Aktuelle Position teilen</string>
     <string name="nc_share_link">Link teilen</string>
     <string name="nc_share_location">Ort teilen</string>
@@ -717,7 +703,6 @@
     <string name="no_conversations_archived">Keine archivierten Unterhaltungen</string>
     <string name="no_meetings">Keine Besprechungen geplant</string>
     <string name="no_offline_messages_saved">Keine Offlinenachrichten gespeichert</string>
-    <string name="no_phone_book_integration_due_to_permissions">Keine Rufnummernintegration aufgrund fehlender Berechtigungen</string>
     <string name="no_scheduled_messages_offline">Keine Verbindung zum Server - Geplante Nachrichten konnten nicht geladen werden</string>
     <string name="notification_all_messages">Alle Nachrichten</string>
     <string name="notification_mention_only">Nur @-Erwähnungen</string>

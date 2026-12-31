@@ -55,14 +55,6 @@ internal fun PrivacySection(state: PrivacyUiState, callbacks: SettingsScreenCall
             checked = state.incognitoKeyboard,
             onCheckedChange = callbacks.onIncognitoKeyboardChange
         )
-        if (state.phoneBookIntegrationAvailable) {
-            SettingsSwitchItem(
-                title = stringResource(R.string.nc_settings_phone_book_integration_title),
-                summary = stringResource(R.string.nc_settings_phone_book_integration_desc),
-                checked = state.phoneBookIntegration,
-                onCheckedChange = callbacks.onPhoneBookIntegrationChange
-            )
-        }
         if (state.readStatusAvailable) {
             SettingsSwitchItem(
                 title = stringResource(R.string.nc_settings_read_privacy_title),

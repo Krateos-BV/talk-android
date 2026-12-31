@@ -188,7 +188,6 @@
     <string name="nc_common_unknown">Nežinoma</string>
     <string name="nc_configure_cert_auth">Pasirinkti tapatybės nustatymo sertifikatą</string>
     <string name="nc_connecting_call">Jungiamasi…</string>
-    <string name="nc_contact_chat_start">Pradėti</string>
     <string name="nc_contacts_done">Atlikta</string>
     <string name="nc_contacts_section_emails">El. pašto adresai</string>
     <string name="nc_contacts_section_groups">Grupės</string>
@@ -417,8 +416,6 @@
     <string name="nc_permissions_rationale_dialog_title">Prašome suteikti leidimus</string>
     <string name="nc_permissions_settings">Atverti nustatymus</string>
     <string name="nc_permissions_settings_hint">Prašome suteikti leidimus meniu Nustatymai > Leidimai</string>
-    <string name="nc_phone_book_integration_account_not_found">Paskyra nerasta</string>
-    <string name="nc_phone_book_integration_chat_via">Pokalbis per %s</string>
     <string name="nc_pip_microphone_mute">Išjungti mikrofoną</string>
     <string name="nc_pip_microphone_unmute">Įjungti mikrofoną</string>
     <string name="nc_plain_old_messages">Žinutės</string>
@@ -523,14 +520,6 @@
     <string name="nc_settings_notifications_declined">Pranešimai atmesti</string>
     <string name="nc_settings_notifications_granted">Pranešimai patvirtinti</string>
     <string name="nc_settings_other_notifications_ringtone">Žinutės</string>
-    <string name="nc_settings_phone_book_integration_desc">Suderinkite kontaktus pagal telefono numerį, kad „Pokalbiai“ nuoroda būtų integruota į sistemos kontaktų programėlę</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Klaida 429: per daug užklausų</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Galite nurodyti savo telefono numerį, kad kiti vartotojai galėtų jus rasti</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Įveskite telefono numerį</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Neteisingas telefono numeris</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Telefono numeris sėkmingai nustatytas</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Telefono numeris</string>
-    <string name="nc_settings_phone_book_integration_title">Telefono numerio integravimas</string>
     <string name="nc_settings_privacy">Privatumas</string>
     <string name="nc_settings_proxy_host_title">Tarpinio serverio mazgas</string>
     <string name="nc_settings_proxy_password_title">Tarpinio serverio slaptažodis</string>
@@ -570,7 +559,6 @@
     <string name="nc_settings_warning">Įspėjimas</string>
     <string name="nc_settings_wrong_account">Iš naujo įgaliota gali būti tik esama paskyra</string>
     <string name="nc_share_contact">Bendrinkite kontaktą</string>
-    <string name="nc_share_contact_permission">Reikalingas leidimas skaityti kontaktus</string>
     <string name="nc_share_current_location">Bendrinkite dabartinę vietą</string>
     <string name="nc_share_link">Bendrinimo nuoroda</string>
     <string name="nc_share_location">Bendrinkite vietą</string>
@@ -622,7 +610,6 @@
     <string name="next_week">Kita savaitė</string>
     <string name="no_conversations_archived">Nėra archyvuotų pokalbių</string>
     <string name="no_offline_messages_saved">Nėra išsaugotų pranešimų neprisijungus</string>
-    <string name="no_phone_book_integration_due_to_permissions">Telefono numerio integracija neįmanoma dėl trūkstamų leidimų</string>
     <string name="no_scheduled_messages_offline">Nėra ryšio su serveriu – nepavyko įkelti suplanuotų pranešimų</string>
     <string name="notification_all_messages">Visi pranešimai</string>
     <string name="notification_mention_only">Tik @ paminėjimai</string>

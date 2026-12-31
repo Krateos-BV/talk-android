@@ -148,7 +148,6 @@
     <string name="nc_common_unknown">Ukjent</string>
     <string name="nc_configure_cert_auth">Velg sertifikat for autentisering</string>
     <string name="nc_connecting_call">Kobler til...</string>
-    <string name="nc_contact_chat_start">Start</string>
     <string name="nc_contacts_done">Ferdig</string>
     <string name="nc_contacts_section_emails">E-postadresser</string>
     <string name="nc_contacts_section_groups">Grupper</string>
@@ -328,8 +327,6 @@
     <string name="nc_permissions_rationale_dialog_title">Vennligst tillat rettigheter</string>
     <string name="nc_permissions_settings">Åpne innstillinger</string>
     <string name="nc_permissions_settings_hint">Vennligst gi rettigheter under Innstillinger > Rettigheter</string>
-    <string name="nc_phone_book_integration_account_not_found">Konto ble ikke funnet</string>
-    <string name="nc_phone_book_integration_chat_via">Chat via %s</string>
     <string name="nc_pip_microphone_mute">Demp mikrofon</string>
     <string name="nc_pip_microphone_unmute">Aktiver mikrofon</string>
     <string name="nc_plain_old_messages">Meldinger</string>
@@ -406,14 +403,6 @@
     <string name="nc_settings_notifications_declined">Varsler blir avvist</string>
     <string name="nc_settings_notifications_granted">Varsler innvilges</string>
     <string name="nc_settings_other_notifications_ringtone">Meldinger</string>
-    <string name="nc_settings_phone_book_integration_desc">Samsvar kontakter basert på telefonnummer for å integrere Talk-snarveien i systemkontaktappen</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Feil 429 for mange forespørsler</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Du kan angi telefonnummeret ditt slik at andre brukere kan finne deg</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Skriv inn telefonnummer</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Ugyldig telefonnummer</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Telefonnummeret er angitt</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Telefonnummer</string>
-    <string name="nc_settings_phone_book_integration_title">Telefonnummerintegrasjon</string>
     <string name="nc_settings_privacy">Personvern</string>
     <string name="nc_settings_proxy_host_title">Mellomserver </string>
     <string name="nc_settings_proxy_password_title">Proxy-passord</string>
@@ -446,7 +435,6 @@
     <string name="nc_settings_warning">Advarsel</string>
     <string name="nc_settings_wrong_account">Bare gjeldende konto kan reautoriseres</string>
     <string name="nc_share_contact">Del kontakt</string>
-    <string name="nc_share_contact_permission">Tillatelse til å lese kontakter kreves</string>
     <string name="nc_share_current_location">Del gjeldende plassering</string>
     <string name="nc_share_link">Del lenke</string>
     <string name="nc_share_location">Del plassering</string>
@@ -484,7 +472,6 @@
     <string name="nc_zoom_in">Zoom inn</string>
     <string name="nc_zoom_out">Zoom ut</string>
     <string name="next_week">Neste uke</string>
-    <string name="no_phone_book_integration_due_to_permissions">Ingen telefonnummerintegrasjon på grunn av manglende rettigheter</string>
     <string name="notification_all_messages">Alle meldinger</string>
     <string name="notification_mention_only">kun @-nevner</string>
     <string name="notification_off">Av</string>
