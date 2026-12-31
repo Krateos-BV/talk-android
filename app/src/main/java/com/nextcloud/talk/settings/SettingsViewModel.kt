@@ -19,7 +19,6 @@ import com.nextcloud.talk.dagger.modules.IoDispatcher
 import com.nextcloud.talk.data.network.NetworkMonitor
 import com.nextcloud.talk.data.user.model.User
 import com.nextcloud.talk.jobs.CapabilitiesSyncWorker
-import com.nextcloud.talk.jobs.ContactAddressBookWorker
 import com.nextcloud.talk.logger.Level
 import com.nextcloud.talk.logger.Logger
 import com.nextcloud.talk.logger.LogsRepository
@@ -27,7 +26,6 @@ import com.nextcloud.talk.settings.data.SettingsRepository
 import com.nextcloud.talk.users.UserManager
 import com.nextcloud.talk.utils.CapabilitiesUtil
 import com.nextcloud.talk.utils.SecurityUtils
-import com.nextcloud.talk.utils.SpreedFeatures
 import com.nextcloud.talk.utils.preferences.AppPreferences
 import com.nextcloud.talk.utils.setExpeditedIfSupported
 import com.nextcloud.talk.utils.singletons.ApplicationWideMessageHolder
@@ -259,66 +257,6 @@ class SettingsViewModel @AssistedInject constructor(
         persist { prefs -> prefs.setIncognitoKeyboard(enabled) }
     }
 
-    /** Enables the phone book integration, for which the contacts permissions must be granted. */
-    fun enablePhoneBookIntegration() {
-        setPhoneBookIntegrationState(true)
-        persist { prefs -> prefs.setPhoneBookIntegration(true) }
-        ContactAddressBookWorker.syncNow(workManager)
-        viewModelScope.launch {
-            try {
-                if (settingsRepository.getUserProfile(user.value)?.phone.isNullOrEmpty()) {
-                    _uiState.update { it.copy(showPhoneNumberDialog = true, phoneNumberError = false) }
-                }
-            } catch (e: IOException) {
-                logger.w(TAG, "Failed to check for the phone number", e)
-            } catch (e: HttpException) {
-                logger.w(TAG, "Failed to check for the phone number", e)
-            }
-        }
-    }
-
-    fun disablePhoneBookIntegration() {
-        setPhoneBookIntegrationState(false)
-        persist { prefs -> prefs.setPhoneBookIntegration(false) }
-        ContactAddressBookWorker.deleteAll(workManager)
-    }
-
-    fun onContactsPermissionDenied() {
-        setPhoneBookIntegrationState(false)
-        persist { prefs -> prefs.setPhoneBookIntegration(false) }
-        _events.trySend(SettingsEvent.ShowMessage(R.string.no_phone_book_integration_due_to_permissions))
-    }
-
-    fun submitPhoneNumber(phoneNumber: String) {
-        viewModelScope.launch {
-            val accepted = try {
-                settingsRepository.setPhoneNumber(user.value, phoneNumber)
-            } catch (e: IOException) {
-                logger.e(TAG, "Failed to set the phone number", e)
-                false
-            } catch (e: HttpException) {
-                logger.e(TAG, "Failed to set the phone number", e)
-                false
-            }
-            if (accepted) {
-                _uiState.update { it.copy(showPhoneNumberDialog = false, phoneNumberError = false) }
-                _events.send(
-                    SettingsEvent.ShowMessage(R.string.nc_settings_phone_book_integration_phone_number_dialog_success)
-                )
-            } else {
-                _uiState.update { it.copy(phoneNumberError = true) }
-            }
-        }
-    }
-
-    fun clearPhoneNumberError() {
-        _uiState.update { it.copy(phoneNumberError = false) }
-    }
-
-    fun dismissPhoneNumberDialog() {
-        _uiState.update { it.copy(showPhoneNumberDialog = false, phoneNumberError = false) }
-    }
-
     fun setReadStatusShared(shared: Boolean) {
         updatePrivacySetting(
             setting = readStatusSetting,
@@ -442,8 +380,7 @@ class SettingsViewModel @AssistedInject constructor(
                 screenLock = appPreferences.isScreenLocked,
                 screenLockTimeout = appPreferences.screenLockTimeout,
                 screenSecurity = appPreferences.isScreenSecured,
-                incognitoKeyboard = appPreferences.isKeyboardIncognito,
-                phoneBookIntegration = appPreferences.isPhoneBookIntegrationEnabled
+                incognitoKeyboard = appPreferences.isKeyboardIncognito
             ),
             loggingStatus = loggingStatus(),
             mediaQualityReduced = appPreferences.compressUploadImages,
@@ -493,8 +430,6 @@ class SettingsViewModel @AssistedInject constructor(
                 currentUser.capabilities?.notificationsCapability?.features.isNullOrEmpty()
             ),
             privacy = privacy.copy(
-                phoneBookIntegrationAvailable = isOnline &&
-                    CapabilitiesUtil.hasSpreedFeatureCapability(spreedCapability, SpreedFeatures.PHONEBOOK_SEARCH),
                 readStatusAvailable = isOnline && CapabilitiesUtil.isReadStatusAvailable(spreedCapability),
                 readStatusShared = readStatusChange ?: privacy.readStatusShared,
                 typingStatus = typingStatus
@@ -603,10 +538,6 @@ class SettingsViewModel @AssistedInject constructor(
             setting.requested = confirmed
             _uiState.update { it.copy(privacy = apply(it.privacy, confirmed)) }
         }
-    }
-
-    private fun setPhoneBookIntegrationState(enabled: Boolean) {
-        _uiState.update { it.copy(privacy = it.privacy.copy(phoneBookIntegration = enabled)) }
     }
 
     private fun loggingStatus(): LoggingStatus =

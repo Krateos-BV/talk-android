@@ -7,9 +7,8 @@
 package com.nextcloud.talk.utils
 
 import android.content.Context
-import android.database.Cursor
 import android.net.Uri
-import android.provider.ContactsContract
+import android.provider.ContactsContract.CommonDataKinds.Phone
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -22,78 +21,51 @@ object ContactUtils {
     const val CACHE_MEMORY_SIZE_PERCENTAGE = 0.1
     const val CACHE_DISK_SIZE_PERCENTAGE = 0.02
     private const val FALLBACK_VCARD_NAME = "contact"
-
-    fun getDisplayNameFromDeviceContact(context: Context, id: String?): String? {
-        var displayName: String? = null
-        val whereName =
-            ContactsContract.Data.MIMETYPE +
-                " = ? AND " +
-                ContactsContract.CommonDataKinds.StructuredName.CONTACT_ID +
-                " = ?"
-        val whereNameParams = arrayOf(ContactsContract.CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE, id)
-        val nameCursor = context.contentResolver.query(
-            ContactsContract.Data.CONTENT_URI,
-            null,
-            whereName,
-            whereNameParams,
-            ContactsContract.CommonDataKinds.StructuredName.GIVEN_NAME
-        )
-        if (nameCursor != null) {
-            while (nameCursor.moveToNext()) {
-                displayName =
-                    nameCursor.getString(
-                        nameCursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.StructuredName.DISPLAY_NAME)
-                    )
-            }
-            nameCursor.close()
-        }
-        return displayName
-    }
+    private const val VCARD_LINE_END = "\r\n"
 
     /**
-     * Copies the vCard of the picked contact [contactUri] into the shared attachment cache, off the main thread as
-     * the contacts provider lives in another process. Null if the contact is gone or its name is unsafe as a file name.
+     * Writes the name and number of the picked phone number [phoneUri] as a vCard into the shared attachment cache,
+     * off the main thread as the contacts provider lives in another process. Only that one row is readable without the
+     * contacts permission. Null if it is gone or its name is unsafe as a file name.
      */
-    suspend fun saveContactAsVcfFile(context: Context, contactUri: Uri): File? =
+    suspend fun saveContactAsVcfFile(context: Context, phoneUri: Uri): File? =
         withContext(Dispatchers.IO) {
-            context.contentResolver.query(contactUri, null, null, null, null)?.use { cursor ->
+            val projection = arrayOf(Phone.DISPLAY_NAME, Phone.NUMBER)
+            context.contentResolver.query(phoneUri, projection, null, null, null)?.use { cursor ->
                 if (!cursor.moveToFirst()) return@use null
-                val id = cursor.getString(cursor.getColumnIndexOrThrow(ContactsContract.Contacts._ID))
-                val pickedName = cursor.getColumnIndex(ContactsContract.Contacts.DISPLAY_NAME)
-                    .takeIf { it >= 0 }
-                    ?.let { cursor.getString(it) }
-                val fileName = vcfFileName(getDisplayNameFromDeviceContact(context, id), pickedName)
+                val name = cursor.getString(cursor.getColumnIndexOrThrow(Phone.DISPLAY_NAME))
+                val number = cursor.getString(cursor.getColumnIndexOrThrow(Phone.NUMBER)).orEmpty()
+                val fileName = vcfFileName(name, number)
                 val file = FileUtils.resolveSharedAttachmentFile(context.cacheDir, fileName)
                 if (file == null) {
                     Log.e(TAG, "Refused to save contact with unsafe name: $fileName")
                     return@use null
                 }
-                writeContactToVcfFile(context, cursor, file)
+                file.writeText(vCard(name?.takeIf { it.isNotBlank() } ?: number, number))
                 file
             }
         }
 
+    fun vCard(name: String, number: String): String {
+        val escapedName = escapeVCardText(name)
+        return listOf(
+            "BEGIN:VCARD",
+            "VERSION:3.0",
+            "N:;$escapedName;;;",
+            "FN:$escapedName",
+            "TEL:${escapeVCardText(number)}",
+            "END:VCARD"
+        ).joinToString(separator = VCARD_LINE_END, postfix = VCARD_LINE_END)
+    }
+
+    private fun escapeVCardText(text: String): String =
+        text.replace("\\", "\\\\")
+            .replace(";", "\\;")
+            .replace(",", "\\,")
+            .replace("\r", "")
+            .replace("\n", "\\n")
+
     /** The vCard file name for the first of [names] that is not blank, so a contact without a name still gets one. */
     fun vcfFileName(vararg names: String?): String =
         (names.firstOrNull { !it.isNullOrBlank() } ?: FALLBACK_VCARD_NAME) + ".vcf"
-
-    private fun writeContactToVcfFile(context: Context, cursor: Cursor, file: File) {
-        val lookupKey = cursor.getString(cursor.getColumnIndexOrThrow(ContactsContract.Contacts.LOOKUP_KEY))
-        val uri = Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_VCARD_URI, lookupKey)
-
-        val fd = context.contentResolver.openAssetFileDescriptor(uri, "r")!!
-        fd.use {
-            file.createNewFile()
-            runCatching {
-                fd.createInputStream().use { input ->
-                    file.outputStream().use { output ->
-                        input.copyTo(output)
-                    }
-                }
-            }.onFailure {
-                // a truncated vCard must not be shared later
-                file.delete()
-            }.getOrThrow()
-        }
-    }
 }

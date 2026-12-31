@@ -221,9 +221,6 @@
     <string name="nc_common_unknown">不詳</string>
     <string name="nc_configure_cert_auth">選擇驗證證書</string>
     <string name="nc_connecting_call">連線中 …</string>
-    <string name="nc_contact_chat_start">開始</string>
-    <string name="nc_contact_chat_start_message">你尚未與 %1$s 建立對話。開始對話後，對話將加入你們雙方的對話清單。</string>
-    <string name="nc_contact_chat_start_title">開始對話？</string>
     <string name="nc_contacts_done">完成</string>
     <string name="nc_contacts_section_emails">電郵地址</string>
     <string name="nc_contacts_section_groups">群組</string>
@@ -486,8 +483,6 @@
     <string name="nc_permissions_rationale_dialog_title">請允許權限</string>
     <string name="nc_permissions_settings">開啟設定</string>
     <string name="nc_permissions_settings_hint">請在「設定」→「權限」中授予權限</string>
-    <string name="nc_phone_book_integration_account_not_found">找不到帳戶</string>
-    <string name="nc_phone_book_integration_chat_via">透過 %s 聊天</string>
     <string name="nc_pip_microphone_mute">靜音米高風</string>
     <string name="nc_pip_microphone_unmute">啟用米高風</string>
     <string name="nc_plain_old_messages">訊息</string>
@@ -604,14 +599,6 @@
     <string name="nc_settings_notifications_granted">已授予通知功能</string>
     <string name="nc_settings_other_notifications_ringtone">訊息</string>
     <string name="nc_settings_other_sound">其他聲音…</string>
-    <string name="nc_settings_phone_book_integration_desc">根據電話號碼匹配聯絡人以將 Talk 快捷方式集成到電話簿中</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">錯誤 429 太多要求</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">設置您的電話號碼，以便其他用戶可以找到您</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">輸入電話號碼</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">電話號碼無效</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">電話號碼設置成功</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">電話號碼</string>
-    <string name="nc_settings_phone_book_integration_title">電話號碼整合</string>
     <string name="nc_settings_privacy">私隱</string>
     <string name="nc_settings_proxy_host_title">proxy代理主機</string>
     <string name="nc_settings_proxy_password_title">Proxy 代理伺服器密碼</string>
@@ -651,7 +638,6 @@
     <string name="nc_settings_warning">警告</string>
     <string name="nc_settings_wrong_account">只有特定賬號可以被重新授權</string>
     <string name="nc_share_contact">分享聯絡人</string>
-    <string name="nc_share_contact_permission">需要讀取聯絡人的權限</string>
     <string name="nc_share_current_location">分享目前位置</string>
     <string name="nc_share_link">分享連結</string>
     <string name="nc_share_location">分享位置</string>
@@ -714,7 +700,6 @@
     <string name="next_week">下星期</string>
     <string name="no_conversations_archived">沒有已封存的對話</string>
     <string name="no_offline_messages_saved">未儲存離線訊息</string>
-    <string name="no_phone_book_integration_due_to_permissions">由於缺少權限而無法集成電話號碼</string>
     <string name="no_scheduled_messages_offline">未能連線至伺服器，無法載入已安排訊息</string>
     <string name="notification_all_messages">全部消息</string>
     <string name="notification_mention_only">僅被 @提及的消息</string>

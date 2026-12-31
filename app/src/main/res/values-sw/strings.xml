@@ -164,7 +164,6 @@
     <string name="nc_common_unknown">Haijulikani</string>
     <string name="nc_configure_cert_auth">Chagua cheti cha uthibitishaji</string>
     <string name="nc_connecting_call">Inaunganisha...</string>
-    <string name="nc_contact_chat_start">Anza</string>
     <string name="nc_contacts_done">Imefanyika</string>
     <string name="nc_contacts_section_groups">Makundi</string>
     <string name="nc_contacts_section_teams">Timu</string>
@@ -357,8 +356,6 @@
     <string name="nc_permissions_rationale_dialog_title">Tafadhali ruhusu ruhusa</string>
     <string name="nc_permissions_settings">Mipangilio ya wazi</string>
     <string name="nc_permissions_settings_hint">Tafadhali toa ruhusa katika Mipangilio > Ruhusa</string>
-    <string name="nc_phone_book_integration_account_not_found">Akaunti haipatikani</string>
-    <string name="nc_phone_book_integration_chat_via">Piga gumzo kupitia %s</string>
     <string name="nc_pip_microphone_mute">Weka kimya mikrofoni</string>
     <string name="nc_pip_microphone_unmute">Wezesha mikrofoni</string>
     <string name="nc_plain_old_messages">Jumbe</string>
@@ -452,14 +449,6 @@
     <string name="nc_settings_notifications_declined">Arifa zimekataliwa</string>
     <string name="nc_settings_notifications_granted">Arifa zimetolewa</string>
     <string name="nc_settings_other_notifications_ringtone">Jumbe</string>
-    <string name="nc_settings_phone_book_integration_desc">Linganisha anwani kulingana na nambari ya simu ili kujumuisha njia ya mkato ya Talk kwenye programu ya mawasiliano ya mfumo</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Hitilafu 429 maombi mengi</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Unaweza kuweka nambari yako ya simu ili watumiaji wengine waweze kukupata</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Ingiza namba ya simu</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Namba ya simu batili</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Namba ya simu imepangiliwa kikamilifu</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Namba ya simu</string>
-    <string name="nc_settings_phone_book_integration_title">Ujumuishaji wa nambari ya simu</string>
     <string name="nc_settings_privacy">Faragha</string>
     <string name="nc_settings_proxy_host_title">Mwenyeji wa wakala</string>
     <string name="nc_settings_proxy_password_title">Nenosiri la wakala</string>
@@ -494,7 +483,6 @@
     <string name="nc_settings_warning">Onyo</string>
     <string name="nc_settings_wrong_account">Akaunti ya sasa pekee ndiyo inaweza kuidhinishwa tena</string>
     <string name="nc_share_contact">Shirikisha mawasiliano</string>
-    <string name="nc_share_contact_permission">Ruhusa ya kusoma anwani inahitajika</string>
     <string name="nc_share_current_location">Shirikisha eneo la sasa</string>
     <string name="nc_share_link">Shirikisha kiungo</string>
     <string name="nc_share_location">Shirikisha eneo</string>
@@ -542,7 +530,6 @@
     <string name="next_week">Wiki ijayo</string>
     <string name="no_conversations_archived">Hakuna mazungumzo yaliyohifadhiwa kwenye kumbukumbu</string>
     <string name="no_offline_messages_saved">Hakuna jumbe za nje ya mtandao zilizohifadhiwa</string>
-    <string name="no_phone_book_integration_due_to_permissions">Hakuna muunganisho wa nambari ya simu kwa sababu ya kukosa ruhusa</string>
     <string name="no_scheduled_messages_offline">Hakuna muunganisho kwa seva - Ujumbe ulioratibiwa haukuweza kupakiwa</string>
     <string name="notification_all_messages">Jumbe zote</string>
     <string name="notification_mention_only">\@-mitajo pekee</string>

@@ -84,7 +84,6 @@ import com.nextcloud.talk.events.ConversationsListFetchDataEvent
 import com.nextcloud.talk.events.EventStatus
 import com.nextcloud.talk.invitation.InvitationsActivity
 import com.nextcloud.talk.jobs.AccountRemovalWorker
-import com.nextcloud.talk.jobs.ContactAddressBookWorker.Companion.run
 import com.nextcloud.talk.jobs.DeleteConversationWorker
 import com.nextcloud.talk.jobs.LeaveConversationWorker
 import com.nextcloud.talk.jobs.RemoteWipeSuccessWorker
@@ -506,7 +505,6 @@ class ConversationsListActivity : BaseActivity() {
                 fetchPendingInvitations()
             },
             onFabClick = {
-                run(context, appPreferences)
                 showNewConversationsScreen()
             },
             onUnreadBubbleClick = {

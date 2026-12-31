@@ -231,57 +231,6 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `phone number is asked for when the phone book integration is enabled without one`() {
-        repository.profile = UserProfileDataDto().apply { phone = "" }
-        val viewModel = createViewModel()
-
-        viewModel.enablePhoneBookIntegration()
-
-        assertTrue(viewModel.uiState.value.privacy.phoneBookIntegration)
-        assertTrue(viewModel.uiState.value.showPhoneNumberDialog)
-    }
-
-    @Test
-    fun `rejected phone number keeps the dialog open with an error`() {
-        repository.acceptPhoneNumber = false
-        val viewModel = createViewModel()
-
-        viewModel.submitPhoneNumber("123")
-
-        assertTrue(viewModel.uiState.value.phoneNumberError)
-    }
-
-    @Test
-    fun `accepted phone number closes the dialog and confirms it`() =
-        runTest(dispatcher) {
-            val viewModel = createViewModel()
-            repository.profile = UserProfileDataDto().apply { phone = "" }
-            viewModel.enablePhoneBookIntegration()
-
-            viewModel.submitPhoneNumber("49123456")
-
-            assertFalse(viewModel.uiState.value.showPhoneNumberDialog)
-            assertEquals(
-                SettingsEvent.ShowMessage(R.string.nc_settings_phone_book_integration_phone_number_dialog_success),
-                viewModel.events.first()
-            )
-        }
-
-    @Test
-    fun `denied contacts permission keeps the phone book integration off`() =
-        runTest(dispatcher) {
-            val viewModel = createViewModel()
-
-            viewModel.onContactsPermissionDenied()
-
-            assertFalse(viewModel.uiState.value.privacy.phoneBookIntegration)
-            assertEquals(
-                SettingsEvent.ShowMessage(R.string.no_phone_book_integration_due_to_permissions),
-                viewModel.events.first()
-            )
-        }
-
-    @Test
     fun `screen stays open while its account is removed`() =
         runTest(dispatcher) {
             val viewModel = createViewModel()
@@ -469,15 +418,12 @@ class SettingsViewModelTest {
 
     private class FakeSettingsRepository : SettingsRepository {
         var profile: UserProfileDataDto? = null
-        var acceptPhoneNumber = true
         var failPrivacyRequests = false
         var gate: CompletableDeferred<Unit>? = null
         val readStatusRequests = mutableListOf<Boolean>()
         val completedReadStatusRequests = mutableListOf<Boolean>()
 
         override suspend fun getUserProfile(user: User): UserProfileDataDto? = profile
-
-        override suspend fun setPhoneNumber(user: User, phoneNumber: String): Boolean = acceptPhoneNumber
 
         override suspend fun setReadStatusShared(user: User, shared: Boolean) {
             readStatusRequests += shared

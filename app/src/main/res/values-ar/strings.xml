@@ -194,8 +194,6 @@
     <string name="nc_common_unknown">غير معروف</string>
     <string name="nc_configure_cert_auth">اختر شهادة المصادقة</string>
     <string name="nc_connecting_call">الاتصال جارٍ …</string>
-    <string name="nc_contact_chat_start">ابدأ</string>
-    <string name="nc_contact_chat_start_title">بدء المحادثة؟</string>
     <string name="nc_contacts_done">تم</string>
     <string name="nc_contacts_section_emails">عنوان البريد الالكتروني</string>
     <string name="nc_contacts_section_groups">المجموعات</string>
@@ -420,8 +418,6 @@
     <string name="nc_permissions_rationale_dialog_title">يرجى السماح بالأذونات</string>
     <string name="nc_permissions_settings">فتح الإعدادات</string>
     <string name="nc_permissions_settings_hint">إمنح الأذونات رجاءً من Settings > Permissions</string>
-    <string name="nc_phone_book_integration_account_not_found">الحساب غير موجود </string>
-    <string name="nc_phone_book_integration_chat_via">المحادثة عبر %s</string>
     <string name="nc_pip_microphone_mute">كتم لاقط الصوت microphone</string>
     <string name="nc_pip_microphone_unmute">فعّل الميكروفون</string>
     <string name="nc_plain_old_messages">الرسائل</string>
@@ -523,14 +519,6 @@
     <string name="nc_settings_notifications_granted">تمّ منح أدونات الإشعارات</string>
     <string name="nc_settings_other_notifications_ringtone">الرسائل</string>
     <string name="nc_settings_other_sound">صوت آخر…</string>
-    <string name="nc_settings_phone_book_integration_desc">مُطابقة جهات الاتصال بناءً على رقم الهاتف لدمج اختصارات تطبيق \"المحادثة\" Talk في تطبيق \"جهات الاتصال\" على الهاتف</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">الخطأ رقم 429؛ طلبات كثيرة جداً</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">بإمكانك تعيين رقم هاتفك حتى يتمكن المستخدمون الآخرون من العثور عليك</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">ادخل الجوال</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">رقم الهاتف غير صحيح </string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">تم تعيين رقم الهاتف بنجاح </string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">رقم الهاتف</string>
-    <string name="nc_settings_phone_book_integration_title">ارتباط رقم الهاتف</string>
     <string name="nc_settings_privacy">الخصوصية</string>
     <string name="nc_settings_proxy_host_title">مضيف البروكسي</string>
     <string name="nc_settings_proxy_password_title">كلمة مرور الوكيل proxy</string>
@@ -568,7 +556,6 @@
     <string name="nc_settings_warning">تحذير</string>
     <string name="nc_settings_wrong_account">يمكن إعادة تفويض الحساب الجاري فقط </string>
     <string name="nc_share_contact">شارك جهة اتصال</string>
-    <string name="nc_share_contact_permission">إذن قراءة جهات الاتصال مطلوب</string>
     <string name="nc_share_current_location">شارك الموقع الحالي</string>
     <string name="nc_share_link">رابط المشاركة</string>
     <string name="nc_share_location">مشاركة الموقع</string>
@@ -624,7 +611,6 @@
     <string name="next_week">الأسبوع القادم</string>
     <string name="no_conversations_archived">لا توجد محادثات مؤرشفة</string>
     <string name="no_offline_messages_saved">لم يتم حفظ أي رسائل غير متصلة بالإنترنت</string>
-    <string name="no_phone_book_integration_due_to_permissions">لا ارتباط لرقم الهاتف بسبب أذونات ناقصة</string>
     <string name="notification_all_messages">كل الرسائل</string>
     <string name="notification_mention_only">\@-إشارة فقط</string>
     <string name="notification_off">معطل</string>

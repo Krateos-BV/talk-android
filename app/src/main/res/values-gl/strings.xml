@@ -165,7 +165,6 @@
     <string name="nc_common_unknown">Descoñecido</string>
     <string name="nc_configure_cert_auth">Seleccionar o certificado de autenticación</string>
     <string name="nc_connecting_call">Conectando…</string>
-    <string name="nc_contact_chat_start">Iniciar</string>
     <string name="nc_contacts_done">Feito</string>
     <string name="nc_contacts_section_emails">Enderezos de correo</string>
     <string name="nc_contacts_section_groups">Grupos</string>
@@ -366,8 +365,6 @@
     <string name="nc_permissions_rationale_dialog_title">Autorice os permisos</string>
     <string name="nc_permissions_settings">Abrir os axustes</string>
     <string name="nc_permissions_settings_hint">Conceda os permisos en Axustes > Permisos</string>
-    <string name="nc_phone_book_integration_account_not_found">Non se atopou a conta</string>
-    <string name="nc_phone_book_integration_chat_via">Parolar a través de %s</string>
     <string name="nc_pip_microphone_mute">Silenciar o micrófono</string>
     <string name="nc_pip_microphone_unmute">Activar o micrófono</string>
     <string name="nc_plain_old_messages">Mensaxes</string>
@@ -464,14 +461,6 @@
     <string name="nc_settings_notifications_declined">As notificacións son rexeitadas</string>
     <string name="nc_settings_notifications_granted">As notificacións están permitidas</string>
     <string name="nc_settings_other_notifications_ringtone">Mensaxes</string>
-    <string name="nc_settings_phone_book_integration_desc">Emparellar os contactos en función do número de teléfono para integrar o atallo de Parladoiro na lista de teléfonos</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Erro 429, demasiadas solicitudes</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Pode definir o seu número de teléfono para que outros usuarios poidan atopalo</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Introduza o número de teléfono</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Número de teléfono non válido</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">O número de teléfono foi estabelecido correctamente</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Número de teléfono</string>
-    <string name="nc_settings_phone_book_integration_title">Integración do número de teléfono</string>
     <string name="nc_settings_privacy">Privacidade</string>
     <string name="nc_settings_proxy_host_title">Máquina do proxy</string>
     <string name="nc_settings_proxy_password_title">Contrasinal do proxy</string>
@@ -506,7 +495,6 @@
     <string name="nc_settings_warning">Advertencia</string>
     <string name="nc_settings_wrong_account">Só pode volver autorizarse a conta actual</string>
     <string name="nc_share_contact">Compartir o contacto</string>
-    <string name="nc_share_contact_permission">Precísase de permiso para ler a lista de contactos</string>
     <string name="nc_share_current_location">Compartir a localización actual</string>
     <string name="nc_share_link">Ligazón para compartir</string>
     <string name="nc_share_location">Compartir a localización</string>
@@ -555,7 +543,6 @@
     <string name="next_week">Semana seguinte</string>
     <string name="no_conversations_archived">Non hai conversas arquivadas</string>
     <string name="no_offline_messages_saved">Non se gardou ningunha mensaxe sen conexión</string>
-    <string name="no_phone_book_integration_due_to_permissions">Non hai integración do número de teléfono por mor da falta de permisos</string>
     <string name="no_scheduled_messages_offline">No hai conexión co servidor: non foi posíbel cargar as mensaxes programadas.</string>
     <string name="notification_all_messages">Todas as mensaxes</string>
     <string name="notification_mention_only">Só as mencións con \@</string>

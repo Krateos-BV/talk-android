@@ -2574,15 +2574,6 @@ class ChatActivity :
         )
     }
 
-    private fun requestReadContacts() {
-        requestPermissions(
-            arrayOf(
-                Manifest.permission.READ_CONTACTS
-            ),
-            REQUEST_READ_CONTACT_PERMISSION
-        )
-    }
-
     private fun requestReadFilesPermissions() {
         requestPermissions(
             arrayOf(
@@ -2811,13 +2802,6 @@ class ChatActivity :
             } else {
                 showSnackbar(context.getString(R.string.nc_voice_message_missing_audio_permission))
             }
-        } else if (requestCode == REQUEST_READ_CONTACT_PERMISSION) {
-            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                val intent = Intent(Intent.ACTION_PICK, ContactsContract.Contacts.CONTENT_URI)
-                startSelectContactForResult.launch(intent)
-            } else {
-                showSnackbar(context.getString(R.string.nc_share_contact_permission))
-            }
         } else if (requestCode == REQUEST_CAMERA_PERMISSION) {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 showSnackbar(context.getString(R.string.camera_permission_granted))
@@ -2879,7 +2863,9 @@ class ChatActivity :
     }
 
     fun sendChooseContactIntent() {
-        requestReadContacts()
+        startSelectContactForResult.launch(
+            Intent(Intent.ACTION_PICK, ContactsContract.CommonDataKinds.Phone.CONTENT_URI)
+        )
     }
 
     fun showBrowserScreen() {
@@ -4352,7 +4338,6 @@ class ChatActivity :
         private const val AGE_THRESHOLD_FOR_DELETE_MESSAGE: Int = 21600000 // (6 hours in millis = 6 * 3600 * 1000)
         private const val REQUEST_SHARE_FILE_PERMISSION: Int = 221
         private const val REQUEST_RECORD_AUDIO_PERMISSION = 222
-        private const val REQUEST_READ_CONTACT_PERMISSION = 234
         private const val REQUEST_CAMERA_PERMISSION = 223
         private const val FILE_DATE_PATTERN = "yyyy-MM-dd HH-mm-ss"
         private const val KEY_SHARED_TEXT_TAKEN = "sharedTextTaken"

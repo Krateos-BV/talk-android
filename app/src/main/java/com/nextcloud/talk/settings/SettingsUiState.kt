@@ -22,9 +22,7 @@ data class SettingsUiState(
     val clientCertificateSet: Boolean = false,
     val proxy: ProxyUiState = ProxyUiState(),
     /** Whether the screen was opened to fix the notification setup, so that problems there are highlighted. */
-    val highlightNotificationIssues: Boolean = false,
-    val showPhoneNumberDialog: Boolean = false,
-    val phoneNumberError: Boolean = false
+    val highlightNotificationIssues: Boolean = false
 )
 
 @Immutable
@@ -121,8 +119,6 @@ data class PrivacyUiState(
     val screenLockTimeout: String = "",
     val screenSecurity: Boolean = false,
     val incognitoKeyboard: Boolean = false,
-    val phoneBookIntegrationAvailable: Boolean = false,
-    val phoneBookIntegration: Boolean = false,
     val readStatusAvailable: Boolean = false,
     val readStatusShared: Boolean = false,
     val typingStatus: TypingStatusUiState = TypingStatusUiState.Hidden

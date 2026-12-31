@@ -116,7 +116,6 @@
     <string name="nc_common_unknown">Nepoznata pogreška</string>
     <string name="nc_configure_cert_auth">Odaberi vjerodajnicu za autentifikaciju</string>
     <string name="nc_connecting_call">Povezivanje…</string>
-    <string name="nc_contact_chat_start">Pokreni</string>
     <string name="nc_contacts_done">Gotovo</string>
     <string name="nc_contacts_section_groups">Grupe</string>
     <string name="nc_contacts_section_teams">Timovi</string>
@@ -259,8 +258,6 @@
     <string name="nc_participants_add">Dodaj sudionike</string>
     <string name="nc_password">Zaporka</string>
     <string name="nc_permissions_settings">Otvori postavke</string>
-    <string name="nc_phone_book_integration_account_not_found">Račun nije pronađen</string>
-    <string name="nc_phone_book_integration_chat_via">Razmjenjujte poruke putem %s</string>
     <string name="nc_pip_microphone_unmute">Omogućite mikrofon</string>
     <string name="nc_plain_old_messages">Poruke</string>
     <string name="nc_presentation">Prezentacija</string>
@@ -338,13 +335,6 @@
     <string name="nc_settings_no_talk_installed">Aplikacija Talk nije instalirana na poslužitelju s kojim ste se pokušali autentificirati</string>
     <string name="nc_settings_notification_sounds_post_oreo">Obavijesti</string>
     <string name="nc_settings_other_notifications_ringtone">Poruke</string>
-    <string name="nc_settings_phone_book_integration_desc">Izvršite podudaranje kontakata na temelju telefonskog broja radi integracije prečaca aplikacije Talk u aplikaciju sustava za kontakte</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Možete postaviti svoj telefonski broj kako bi vas drugi korisnici mogli pronaći</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Unesite broj telefona</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Nevažeći broj telefona</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Broj telefona je uspješno postavljen</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Broj telefona</string>
-    <string name="nc_settings_phone_book_integration_title">Integracija broja telefona</string>
     <string name="nc_settings_privacy">Privatnost</string>
     <string name="nc_settings_proxy_host_title">Proxy računalo</string>
     <string name="nc_settings_proxy_password_title">Zaporka za proxy</string>
@@ -405,7 +395,6 @@
     <string name="nc_zoom_in">Uvećaj</string>
     <string name="nc_zoom_out">Umanji</string>
     <string name="next_week">Sljedeći tjedan</string>
-    <string name="no_phone_book_integration_due_to_permissions">Integracija broja telefona nije moguća jer nedostaje dopuštenje</string>
     <string name="notification_mention_only">Samo @spominjanja</string>
     <string name="notification_off">Isključeno</string>
     <string name="notifications_default">Zadani</string>

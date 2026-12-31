@@ -220,9 +220,6 @@
     <string name="nc_common_unknown">Okänd</string>
     <string name="nc_configure_cert_auth">Välj autentiseringscertifikat</string>
     <string name="nc_connecting_call">Ansluter…</string>
-    <string name="nc_contact_chat_start">Starta</string>
-    <string name="nc_contact_chat_start_message">Du har ännu ingen konversation med %1$s. Om du startar en läggs den till i konversationslistan för er båda.</string>
-    <string name="nc_contact_chat_start_title">Starta en konversation?</string>
     <string name="nc_contacts_done">Färdig</string>
     <string name="nc_contacts_section_emails">E-postadresser</string>
     <string name="nc_contacts_section_groups">Grupper</string>
@@ -485,8 +482,6 @@
     <string name="nc_permissions_rationale_dialog_title">Tillåt behörigheter</string>
     <string name="nc_permissions_settings">Öppna inställningar</string>
     <string name="nc_permissions_settings_hint">Bevilja behörigheter under Inställningar > Behörigheter</string>
-    <string name="nc_phone_book_integration_account_not_found">Kontot hittades inte</string>
-    <string name="nc_phone_book_integration_chat_via">Chatta via %s</string>
     <string name="nc_pip_microphone_mute">Stäng av mikrofon</string>
     <string name="nc_pip_microphone_unmute">Aktivera mikrofon</string>
     <string name="nc_plain_old_messages">Meddelanden</string>
@@ -603,14 +598,6 @@
     <string name="nc_settings_notifications_granted">Aviseringar beviljade</string>
     <string name="nc_settings_other_notifications_ringtone">Meddelanden</string>
     <string name="nc_settings_other_sound">Annat ljud…</string>
-    <string name="nc_settings_phone_book_integration_desc">Matcha kontakter baserat på telefonnummer för att integrera Talk-genväg i systemkontaktappen</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Fel 429 För många förfrågningar</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Du kan ställa in ditt telefonnummer så att andra användare kan hitta dig</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Ange telefonnummer</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Ogiltigt telefonnummer</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Telefonnumret har ställts in</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Telefonnummer</string>
-    <string name="nc_settings_phone_book_integration_title">Integrering av telefonnummer</string>
     <string name="nc_settings_privacy">Integritet</string>
     <string name="nc_settings_proxy_host_title">Proxy-värd</string>
     <string name="nc_settings_proxy_password_title">Proxylösenord</string>
@@ -650,7 +637,6 @@
     <string name="nc_settings_warning">Varning</string>
     <string name="nc_settings_wrong_account">Bara nuvarande konto kan återautentiseras</string>
     <string name="nc_share_contact">Dela kontakt</string>
-    <string name="nc_share_contact_permission">Tillstånd att läsa kontakter behövs</string>
     <string name="nc_share_current_location">Dela aktuell plats</string>
     <string name="nc_share_link">Delningslänk</string>
     <string name="nc_share_location">Dela plats</string>
@@ -713,7 +699,6 @@
     <string name="next_week">Nästa vecka</string>
     <string name="no_conversations_archived">Inga arkiverade konversationer</string>
     <string name="no_offline_messages_saved">Inga offlinemeddelanden sparade</string>
-    <string name="no_phone_book_integration_due_to_permissions">Ingen integrering av telefonnummer på grund av saknade behörigheter</string>
     <string name="no_scheduled_messages_offline">Ingen anslutning till servern – schemalagda meddelanden kunde inte läsas in</string>
     <string name="notification_all_messages">Alla meddelanden</string>
     <string name="notification_mention_only">Endast @-omnämnanden</string>

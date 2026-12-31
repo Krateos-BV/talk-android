@@ -36,7 +36,6 @@ enum class SpreedFeatures(val value: String) {
     LISTABLE_ROOMS("listable-rooms"),
     LOCKED_ONE_TO_ONE_ROOMS("locked-one-to-one-rooms"),
     TEMP_USER_AVATAR_API("temp-user-avatar-api"),
-    PHONEBOOK_SEARCH("phonebook-search"),
     GEO_LOCATION_SHARING("geo-location-sharing"),
     TALK_POLLS("talk-polls"),
     FAVORITES("favorites"),

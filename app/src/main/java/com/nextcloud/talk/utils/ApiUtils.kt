@@ -444,8 +444,6 @@ object ApiUtils {
     fun getUrlForNcNotificationWithId(baseUrl: String, notificationId: String): String =
         "$baseUrl$OCS_API_VERSION/apps/notifications/api/v2/notifications/$notificationId"
 
-    fun getUrlForSearchByNumber(baseUrl: String): String = "$baseUrl$OCS_API_VERSION/cloud/users/search/by-phone"
-
     fun getUrlForUnbindingRoom(baseUrl: String, roomToken: String): String =
         "$baseUrl/ocs/v2.php/apps/spreed/api/v4/room/$roomToken/object"
 

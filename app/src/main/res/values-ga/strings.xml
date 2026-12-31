@@ -220,9 +220,6 @@
     <string name="nc_common_unknown">Anaithnid</string>
     <string name="nc_configure_cert_auth">Roghnaigh teastas fíordheimhnithe</string>
     <string name="nc_connecting_call">Ag nascadh…</string>
-    <string name="nc_contact_chat_start">Tosaigh</string>
-    <string name="nc_contact_chat_start_message">Níl aon chomhrá agat le %1$s go fóill. Má chuireann tú ceann ar bun, cuirfear leis an liosta comhráite agaibh beirt é.</string>
-    <string name="nc_contact_chat_start_title">Cuir tús le comhrá?</string>
     <string name="nc_contacts_done">Déanta</string>
     <string name="nc_contacts_section_emails">Seoltaí ríomhphoist</string>
     <string name="nc_contacts_section_groups">Grúpaí</string>
@@ -483,8 +480,6 @@
     <string name="nc_permissions_rationale_dialog_title">Ceadaigh ceadanna le do thoil</string>
     <string name="nc_permissions_settings">Oscail socruithe</string>
     <string name="nc_permissions_settings_hint">Tabhair ceadanna ag Socruithe > Ceadanna le do thoil</string>
-    <string name="nc_phone_book_integration_account_not_found">Cuntas gan aimsiú</string>
-    <string name="nc_phone_book_integration_chat_via">Déan comhrá trí %s</string>
     <string name="nc_pip_microphone_mute">Balbhaigh micreafón</string>
     <string name="nc_pip_microphone_unmute">Cumasaigh micreafón</string>
     <string name="nc_plain_old_messages">Teachtaireachtaí</string>
@@ -601,14 +596,6 @@
     <string name="nc_settings_notifications_granted">Deonaítear fógraí</string>
     <string name="nc_settings_other_notifications_ringtone">Teachtaireachtaí</string>
     <string name="nc_settings_other_sound">Fuaim eile…</string>
-    <string name="nc_settings_phone_book_integration_desc">Meaitseáil teagmhálaithe bunaithe ar uimhir theileafóin chun aicearra Talk a chomhtháthú san aip teagmhálacha córais</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Earráid 429 An Iomarca Iarratas</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Is féidir leat d’uimhir theileafóin a shocrú ionas go mbeidh úsáideoirí eile in ann teacht ort</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Cuir isteach uimhir theileafóin</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Uimhir theileafóin neamhbhailí</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">D\'éirigh leis an uimhir theileafóin a shocrú</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Uimhir teileafón</string>
-    <string name="nc_settings_phone_book_integration_title">Comhtháthú uimhir theileafóin</string>
     <string name="nc_settings_privacy">Príobháideacht</string>
     <string name="nc_settings_proxy_host_title">Óstach seachfhreastalaí</string>
     <string name="nc_settings_proxy_password_title">Pasfhocal seachfhreastalaí</string>
@@ -648,7 +635,6 @@
     <string name="nc_settings_warning">Rabhadh</string>
     <string name="nc_settings_wrong_account">Ní féidir ach cuntas reatha a athúdarú</string>
     <string name="nc_share_contact">Roinn teagmhála</string>
-    <string name="nc_share_contact_permission">Teastaíonn cead chun teagmhálaithe a léamh</string>
     <string name="nc_share_current_location">Roinn an suíomh reatha</string>
     <string name="nc_share_link">Comhroinn nasc</string>
     <string name="nc_share_location">Comhroinn suíomh</string>
@@ -709,7 +695,6 @@
     <string name="next_week">An tseachtain seo chugainn</string>
     <string name="no_conversations_archived">Níl aon chomhráite sa chartlann</string>
     <string name="no_offline_messages_saved">Níor sábháladh aon teachtaireacht as líne</string>
-    <string name="no_phone_book_integration_due_to_permissions">Níl aon chomhtháthú uimhir theileafóin mar gheall ar cheadanna in easnamh</string>
     <string name="no_scheduled_messages_offline">Gan nasc leis an bhfreastalaí - Níorbh fhéidir teachtaireachtaí sceidealaithe a luchtú</string>
     <string name="notification_all_messages">Gach teachtaireacht</string>
     <string name="notification_mention_only">\@-luaite amháin</string>

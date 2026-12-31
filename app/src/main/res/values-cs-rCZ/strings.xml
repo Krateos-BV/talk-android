@@ -181,7 +181,6 @@
     <string name="nc_common_unknown">Neznámé</string>
     <string name="nc_configure_cert_auth">Vyberte certifikát pro ověřování se</string>
     <string name="nc_connecting_call">Připojování …</string>
-    <string name="nc_contact_chat_start">Spustit</string>
     <string name="nc_contacts_done">Hotovo</string>
     <string name="nc_contacts_section_emails">E-mailové adresy</string>
     <string name="nc_contacts_section_groups">Skupiny</string>
@@ -398,8 +397,6 @@
     <string name="nc_permissions_rationale_dialog_title">Udělte oprávnění</string>
     <string name="nc_permissions_settings">Otevřít nastavení</string>
     <string name="nc_permissions_settings_hint">Udělte oprávnění v Nastavení > Oprávnění</string>
-    <string name="nc_phone_book_integration_account_not_found">Účet nenalezen</string>
-    <string name="nc_phone_book_integration_chat_via">Rozhovor prostřednictvím %s</string>
     <string name="nc_pip_microphone_mute">Ztlumit mikrofon</string>
     <string name="nc_pip_microphone_unmute">Zapnout mikrofon</string>
     <string name="nc_plain_old_messages">Zprávy</string>
@@ -500,14 +497,6 @@
     <string name="nc_settings_notifications_declined">Upozorňování jsou odmítnuta</string>
     <string name="nc_settings_notifications_granted">Upozorňování jsou udělena</string>
     <string name="nc_settings_other_notifications_ringtone">Zprávy</string>
-    <string name="nc_settings_phone_book_integration_desc">Najít kontakty se stejným telefonním číslem a přidat zkratku Talk do systémové aplikace pro kontakty</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Chyba 429 – příliš mnoho požadavků</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Můžete si nastavit své telefonní číslo a tak vás budou moci ostatní uživatelé najít</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Zadejte telefonní číslo</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Neplatné telefonní číslo</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Nastavení telefonního čísla úspěšné</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Telefonní číslo</string>
-    <string name="nc_settings_phone_book_integration_title">Propojení telefonních čísel</string>
     <string name="nc_settings_privacy">Soukromí</string>
     <string name="nc_settings_proxy_host_title">Hostitel proxy</string>
     <string name="nc_settings_proxy_password_title">Heslo do proxy</string>
@@ -544,7 +533,6 @@
     <string name="nc_settings_warning">Varování</string>
     <string name="nc_settings_wrong_account">Pověření může být znovuzískáno pouze pro stávající účet</string>
     <string name="nc_share_contact">Sdílet kontakt</string>
-    <string name="nc_share_contact_permission">Je třeba oprávnění ke čtení kontaktů</string>
     <string name="nc_share_current_location">Sdílet stávající umístění</string>
     <string name="nc_share_link">Nasdílet odkaz</string>
     <string name="nc_share_location">Sdílet umístění</string>
@@ -595,7 +583,6 @@
     <string name="next_week">Příští týden</string>
     <string name="no_conversations_archived">Žádné archivované konverzace</string>
     <string name="no_offline_messages_saved">Neuloženy žádné zprávy pro režim bez připojení</string>
-    <string name="no_phone_book_integration_due_to_permissions">Není možné propojit telefonní čísla, protože chybí potřebná oprávnění</string>
     <string name="no_scheduled_messages_offline">Není spojení se serverem – Naplánované zprávy proto nebylo možné načíst</string>
     <string name="notification_all_messages">Všechny zprávy</string>
     <string name="notification_mention_only">Pouze zmínky ve stylu @jméno</string>

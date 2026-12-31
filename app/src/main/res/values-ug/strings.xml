@@ -164,7 +164,6 @@
     <string name="nc_common_unknown">نامەلۇم</string>
     <string name="nc_configure_cert_auth">دەلىللەش گۇۋاھنامىسىنى تاللاڭ</string>
     <string name="nc_connecting_call">ئۇلىنىش…</string>
-    <string name="nc_contact_chat_start">باشلاش</string>
     <string name="nc_contacts_done">تامام</string>
     <string name="nc_contacts_section_groups">گۇرۇپپىلار</string>
     <string name="nc_contacts_section_teams">كوماندىلار</string>
@@ -355,8 +354,6 @@
     <string name="nc_permissions_rationale_dialog_title">رۇخسەت قىلىڭ</string>
     <string name="nc_permissions_settings">تەڭشەكلەرنى ئېچىڭ</string>
     <string name="nc_permissions_settings_hint">تەڭشەكلەر > ئىجازەتلەر ئارقىلىق رۇخسەت بېرىڭ</string>
-    <string name="nc_phone_book_integration_account_not_found">ھېسابات تېپىلمىدى</string>
-    <string name="nc_phone_book_integration_chat_via">%s ئارقىلىق پاراڭ</string>
     <string name="nc_pip_microphone_mute">ئۈنسىز مىكروفون</string>
     <string name="nc_pip_microphone_unmute">مىكروفوننى قوزغىتىڭ</string>
     <string name="nc_plain_old_messages">ئۇچۇرلار</string>
@@ -445,14 +442,6 @@
     <string name="nc_settings_notifications_declined">ئۇقتۇرۇش رەت قىلىندى</string>
     <string name="nc_settings_notifications_granted">ئۇقتۇرۇش تارقىتىلدى</string>
     <string name="nc_settings_other_notifications_ringtone">ئۇچۇرلار</string>
-    <string name="nc_settings_phone_book_integration_desc">تېلېفون نومۇرىنى ئاساس قىلغان ئالاقىنى ماسلاشتۇرۇپ ، سۆزلىشىش تېزلەتمىسىنى سىستېما ئالاقىلىشىش دېتالىغا بىرلەشتۈرۈڭ</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">429 خاتالىق بەك كۆپ</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">تېلېفون نومۇرىڭىزنى تەڭشىسىڭىز بولىدۇ ، شۇنداق بولغاندا باشقا ئىشلەتكۈچىلەر سىزنى تاپالايدۇ</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">تېلېفون نومۇرىنى كىرگۈزۈڭ</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">تېلېفون نومۇرى ئىناۋەتسىز</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">تېلېفون نومۇرى مۇۋەپپەقىيەتلىك تەڭشەلدى</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">تېلېفون نومۇرى</string>
-    <string name="nc_settings_phone_book_integration_title">تېلېفون نومۇرىنى بىرلەشتۈرۈش</string>
     <string name="nc_settings_privacy">مەخپىيەتلىك</string>
     <string name="nc_settings_proxy_host_title">ۋاكالەتچى</string>
     <string name="nc_settings_proxy_password_title">ۋاكالەتچى پارول</string>
@@ -487,7 +476,6 @@
     <string name="nc_settings_warning">ئاگاھلاندۇرۇش</string>
     <string name="nc_settings_wrong_account">پەقەت نۆۋەتتىكى ھېساباتنىلا رۇخسەت قىلىشقا بولىدۇ</string>
     <string name="nc_share_contact">ئالاقىلىشىش</string>
-    <string name="nc_share_contact_permission">ئالاقىداشلارنى ئوقۇش ئىجازەتنامىسى تەلەپ قىلىنىدۇ</string>
     <string name="nc_share_current_location">نۆۋەتتىكى ئورۇننى ئورتاقلىشىڭ</string>
     <string name="nc_share_link">ئۇلىنىشنى ھەمبەھىرلەش</string>
     <string name="nc_share_location">ئورۇننى ئورتاقلىشىش</string>
@@ -535,7 +523,6 @@
     <string name="next_week">كېلەر ھەپتە</string>
     <string name="no_conversations_archived">ئارخىپلانغان سۆھبەت يوق</string>
     <string name="no_offline_messages_saved">ساقلانغان تورسىز ئۇچۇر يوق</string>
-    <string name="no_phone_book_integration_due_to_permissions">ئىجازەت يوقالغانلىقتىن تېلېفون نومۇرىنى بىرلەشتۈرۈش يوق</string>
     <string name="notification_all_messages">بارلىق ئۇچۇرلار</string>
     <string name="notification_mention_only">\@-mentions پەقەتلا</string>
     <string name="notification_off">ئىتىك</string>

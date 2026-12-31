@@ -164,7 +164,6 @@
     <string name="nc_common_unknown">Непознато</string>
     <string name="nc_configure_cert_auth">Одабери сертификат за пријаву</string>
     <string name="nc_connecting_call">Повезивање ..</string>
-    <string name="nc_contact_chat_start">Почетак</string>
     <string name="nc_contacts_done">Готово</string>
     <string name="nc_contacts_section_emails">И-мејл адресе</string>
     <string name="nc_contacts_section_groups">Групе</string>
@@ -357,8 +356,6 @@
     <string name="nc_permissions_rationale_dialog_title">Молимо вас да дате дозволе</string>
     <string name="nc_permissions_settings">Отвори поставке</string>
     <string name="nc_permissions_settings_hint">Молимо вас да одобрите доволе у Подешавања > Дозволе</string>
-    <string name="nc_phone_book_integration_account_not_found">Налог није нађен</string>
-    <string name="nc_phone_book_integration_chat_via">Чет преко %s</string>
     <string name="nc_pip_microphone_mute">Утули микрофон</string>
     <string name="nc_pip_microphone_unmute">Укључи микрофон</string>
     <string name="nc_plain_old_messages">Поруке</string>
@@ -447,14 +444,6 @@
     <string name="nc_settings_notifications_declined">Обавештења су одбијена</string>
     <string name="nc_settings_notifications_granted">Обавештења су дозвољена</string>
     <string name="nc_settings_other_notifications_ringtone">Поруке</string>
-    <string name="nc_settings_phone_book_integration_desc">Подудара контакте према броју телефона тако да се Talk пречица интегрише у системску апликацију контаката</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Грешка 429 Превише захтева</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Можете да поставите свој број телефона тако да остали корисници могу да вас пронађу</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Унесите број телефона</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Неисправан број телефона</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Број телефона је успешно постављен</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Број телефона</string>
-    <string name="nc_settings_phone_book_integration_title">Интеграција броја телефона</string>
     <string name="nc_settings_privacy">Приватност</string>
     <string name="nc_settings_proxy_host_title">Домаћин</string>
     <string name="nc_settings_proxy_password_title">Прокси лозинка</string>
@@ -489,7 +478,6 @@
     <string name="nc_settings_warning">Упозорење</string>
     <string name="nc_settings_wrong_account">Само тренутни налог се може поново ауторизовати</string>
     <string name="nc_share_contact">Дели контакт</string>
-    <string name="nc_share_contact_permission">Неопходна је дозвола за читање контаката</string>
     <string name="nc_share_current_location">Дели тренутну локацију</string>
     <string name="nc_share_link">Подели везу</string>
     <string name="nc_share_location">Дели локацију</string>
@@ -537,7 +525,6 @@
     <string name="next_week">Наредне недеље</string>
     <string name="no_conversations_archived">Нема архивираних разговора</string>
     <string name="no_offline_messages_saved">Није сачувана ниједна порука за ван мреже</string>
-    <string name="no_phone_book_integration_due_to_permissions">Нема интеграције броја телефона јер недостају дозволе</string>
     <string name="notification_all_messages">Све поруке</string>
     <string name="notification_mention_only">Само @-помињања</string>
     <string name="notification_off">Искључено</string>

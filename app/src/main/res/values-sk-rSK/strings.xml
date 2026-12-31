@@ -223,9 +223,6 @@
     <string name="nc_common_unknown">Neznámy</string>
     <string name="nc_configure_cert_auth">Vybrať autentifikačný certifikát</string>
     <string name="nc_connecting_call">Pripájam sa …</string>
-    <string name="nc_contact_chat_start">Začať</string>
-    <string name="nc_contact_chat_start_message">S používateľom %1$s zatiaľ nemáte žiadnu konverzáciu. Po jej začatí sa pridá do zoznamu konverzácií vás oboch.</string>
-    <string name="nc_contact_chat_start_title">Začať konverzáciu?</string>
     <string name="nc_contacts_done">Hotovo</string>
     <string name="nc_contacts_section_emails">E-mailové adresy</string>
     <string name="nc_contacts_section_groups">Skupiny</string>
@@ -488,8 +485,6 @@
     <string name="nc_permissions_rationale_dialog_title">Prosím, udeľte oprávnenia</string>
     <string name="nc_permissions_settings">Otvoriť nastavenia</string>
     <string name="nc_permissions_settings_hint">Udeľte oprávnenia v časti Nastavenia &gt; oprávnenia</string>
-    <string name="nc_phone_book_integration_account_not_found">Účet sa nenašiel</string>
-    <string name="nc_phone_book_integration_chat_via">Chatovanie cez %s</string>
     <string name="nc_pip_microphone_mute">Stíšiť mikrofón</string>
     <string name="nc_pip_microphone_unmute">Povoliť mikrofón</string>
     <string name="nc_plain_old_messages">Správy</string>
@@ -606,14 +601,6 @@
     <string name="nc_settings_notifications_granted">Upozornenia sú povolené</string>
     <string name="nc_settings_other_notifications_ringtone">Správy</string>
     <string name="nc_settings_other_sound">Iný zvuk …</string>
-    <string name="nc_settings_phone_book_integration_desc">Priradiť kontakty podľa telefónneho čísla a integrovať odkaz na Rozhovor do aplikácie systémových kontaktov</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Chyba 429 Príliš veľa požiadaviek</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Môžete nastaviť svoje telefónne číslo, aby vás ostatní používatelia mohli nájsť</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Zadajte telefónne číslo</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Zlé telefónne číslo</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Telefónne číslo bolo úspešne nastavené</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Telefónne číslo</string>
-    <string name="nc_settings_phone_book_integration_title">Integrácia telefónneho čísla</string>
     <string name="nc_settings_privacy">Súkromie</string>
     <string name="nc_settings_proxy_host_title">Proxy host</string>
     <string name="nc_settings_proxy_password_title">Heslo proxy</string>
@@ -653,7 +640,6 @@
     <string name="nc_settings_warning">Varovanie</string>
     <string name="nc_settings_wrong_account">Iba aktuálny účet môže byť znova prihlásený</string>
     <string name="nc_share_contact">Zdieľať kontakt</string>
-    <string name="nc_share_contact_permission">Je potrebné oprávnenie čítať kontakty</string>
     <string name="nc_share_current_location">Zdieľať súčasnú polohu</string>
     <string name="nc_share_link">Zdieľať odkaz</string>
     <string name="nc_share_location">Zdieľať polohu</string>
@@ -717,7 +703,6 @@
     <string name="no_conversations_archived">Žiadne archivované konverzácie</string>
     <string name="no_meetings">Nemáte naplánované žiadne stretnutia</string>
     <string name="no_offline_messages_saved">Žiadne správy pri odpojení neboli uložené</string>
-    <string name="no_phone_book_integration_due_to_permissions">Integrácia telefónneho čísla nie je možná z dôvodu chýbajúcich oprávnení</string>
     <string name="no_scheduled_messages_offline">Žiadne pripojenie k serveru – naplánované správy sa nepodarilo načítať</string>
     <string name="notification_all_messages">Všetky správy</string>
     <string name="notification_mention_only">Iba zmienky v tvare @-meno</string>

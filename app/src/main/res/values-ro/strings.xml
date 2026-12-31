@@ -213,7 +213,6 @@
     <string name="nc_common_unknown">Necunoscut</string>
     <string name="nc_configure_cert_auth">Selectează certificatul de autentificare</string>
     <string name="nc_connecting_call">Se conectează…</string>
-    <string name="nc_contact_chat_start">Plecare</string>
     <string name="nc_contacts_done">Gata</string>
     <string name="nc_contacts_section_emails">Adrese de e-mail</string>
     <string name="nc_contacts_section_groups">Grupuri</string>
@@ -467,8 +466,6 @@
     <string name="nc_permissions_rationale_dialog_title">Acordă permisiunile</string>
     <string name="nc_permissions_settings">Deschide setările</string>
     <string name="nc_permissions_settings_hint">Acordă permisiunile din Setări &gt; Permisiuni</string>
-    <string name="nc_phone_book_integration_account_not_found">Contul nu a fost găsit</string>
-    <string name="nc_phone_book_integration_chat_via">Discută prin %s</string>
     <string name="nc_pip_microphone_mute">Dezactivează microfonul</string>
     <string name="nc_pip_microphone_unmute">Activează microfonul</string>
     <string name="nc_plain_old_messages">Mesaje</string>
@@ -578,14 +575,6 @@
     <string name="nc_settings_notifications_declined">Notificările sunt refuzate</string>
     <string name="nc_settings_notifications_granted">Notificările sunt permise</string>
     <string name="nc_settings_other_notifications_ringtone">Mesaje</string>
-    <string name="nc_settings_phone_book_integration_desc">Potrivește contactele după numărul de telefon pentru a integra scurtătura Talk în aplicația de contacte a sistemului</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Eroare 429: prea multe solicitări</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Îți poți seta numărul de telefon, astfel încât alți utilizatori să te poată găsi</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Introdu numărul de telefon</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Număr de telefon nevalid</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Numărul de telefon a fost setat</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Număr de telefon</string>
-    <string name="nc_settings_phone_book_integration_title">Integrarea numărului de telefon</string>
     <string name="nc_settings_privacy">Confidențialitate</string>
     <string name="nc_settings_proxy_host_title">Gazdă proxy</string>
     <string name="nc_settings_proxy_password_title">Parolă proxy</string>
@@ -625,7 +614,6 @@
     <string name="nc_settings_warning">Atenție</string>
     <string name="nc_settings_wrong_account">Doar contul curent poate fi reautorizat</string>
     <string name="nc_share_contact">Partajează un contact</string>
-    <string name="nc_share_contact_permission">Este necesară permisiunea de citire a contactelor</string>
     <string name="nc_share_current_location">Partajează locația curentă</string>
     <string name="nc_share_link">Partajează linkul</string>
     <string name="nc_share_location">Partajează locația</string>
@@ -678,7 +666,6 @@
     <string name="next_week">Săptămâna viitoare</string>
     <string name="no_conversations_archived">Nicio conversație arhivată</string>
     <string name="no_offline_messages_saved">Niciun mesaj offline salvat</string>
-    <string name="no_phone_book_integration_due_to_permissions">Integrarea numărului de telefon nu este posibilă din cauza permisiunilor lipsă</string>
     <string name="no_scheduled_messages_offline">Nu există conexiune la server – mesajele programate nu au putut fi încărcate</string>
     <string name="notification_all_messages">Toate mesajele</string>
     <string name="notification_mention_only">Doar @-mențiuni</string>

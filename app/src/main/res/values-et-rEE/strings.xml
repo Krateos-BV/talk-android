@@ -223,9 +223,6 @@
     <string name="nc_common_unknown">Teadmata</string>
     <string name="nc_configure_cert_auth">Vali autentimise sertifikaat</string>
     <string name="nc_connecting_call">Ühendan…</string>
-    <string name="nc_contact_chat_start">Algus</string>
-    <string name="nc_contact_chat_start_message">Sul pole kasutajaga „%1$s“ veel ühtegi vestlust. Sellise loomine lisab ta mõlema kasutaja vestluste loendisse.</string>
-    <string name="nc_contact_chat_start_title">Kas alustad vestlust?</string>
     <string name="nc_contacts_done">Valmis</string>
     <string name="nc_contacts_section_emails">E-posti aadressid</string>
     <string name="nc_contacts_section_groups">Grupid</string>
@@ -488,8 +485,6 @@
     <string name="nc_permissions_rationale_dialog_title">Palun anna vajalikud õigused</string>
     <string name="nc_permissions_settings">Ava seadistused</string>
     <string name="nc_permissions_settings_hint">Palun luba vajalikud õigused menüüst „Seadistused“ → „Õigused“</string>
-    <string name="nc_phone_book_integration_account_not_found">Kasutajakontot ei leidu</string>
-    <string name="nc_phone_book_integration_chat_via">Vestle %s vahendusel</string>
     <string name="nc_pip_microphone_mute">Summuta mikrofon</string>
     <string name="nc_pip_microphone_unmute">Lülita mikrofon sisse</string>
     <string name="nc_plain_old_messages">Sõnumid</string>
@@ -606,14 +601,6 @@
     <string name="nc_settings_notifications_granted">Teavitused on lubatud</string>
     <string name="nc_settings_other_notifications_ringtone">Sõnumid</string>
     <string name="nc_settings_other_sound">Muu heli…</string>
-    <string name="nc_settings_phone_book_integration_desc">Otsi telefoni kontaktide andmete ja Xenia Talk rakenduse andmete vasteid telefoninumbri alusel</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Viga 429 - liiga palju päringuid</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">Võid lisada oma telefoninumbri, mille alusel teised kasutajad saavad sind leida</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Sisesta telefoninumber</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Vigane telefoninumber</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Telefoninumbri lisamine õnnestus</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">Telefoninumber</string>
-    <string name="nc_settings_phone_book_integration_title">Telefoninumbri lõiming</string>
     <string name="nc_settings_privacy">Privaatsus</string>
     <string name="nc_settings_proxy_host_title">Proksiserveri aadress</string>
     <string name="nc_settings_proxy_password_title">Proksiserveri salasõna</string>
@@ -653,7 +640,6 @@
     <string name="nc_settings_warning">Hoiatus</string>
     <string name="nc_settings_wrong_account">Uuesti saad autoriseerida vaid hetkel kasutatavat kontot</string>
     <string name="nc_share_contact">Jaga kontakti</string>
-    <string name="nc_share_contact_permission">Vajalikud on õigused kontaktide lugemiseks</string>
     <string name="nc_share_current_location">Jaga praegust asukohta</string>
     <string name="nc_share_link">Jaga linki</string>
     <string name="nc_share_location">Jaga asukohta</string>
@@ -717,7 +703,6 @@
     <string name="no_conversations_archived">Arhiveeritud vestlusi pole</string>
     <string name="no_meetings">Sul pole ühtegi kohtumist kavandatud</string>
     <string name="no_offline_messages_saved">Ühtegi vallasrežiimis salvestatud sõnumit ei leidu</string>
-    <string name="no_phone_book_integration_due_to_permissions">Telefoninumbrite lõiming ei toimi puuduvate õiguste tõttu</string>
     <string name="no_scheduled_messages_offline">Puudub ühendus serveriga. Ajastatud sõnumite andmete laadimine pole võimalik</string>
     <string name="notification_all_messages">Kõik sõnumid</string>
     <string name="notification_mention_only">Vaid @-mainimised</string>

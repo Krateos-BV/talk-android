@@ -164,7 +164,6 @@
     <string name="nc_common_unknown">ບໍ່ຮູ້</string>
     <string name="nc_configure_cert_auth">Select authentication certificate</string>
     <string name="nc_connecting_call">Connecting …</string>
-    <string name="nc_contact_chat_start">ເລີ່ມ</string>
     <string name="nc_contacts_done">ສໍາເລັດ</string>
     <string name="nc_contacts_section_groups">ກຸ່ມ</string>
     <string name="nc_contacts_section_teams">ທີມ</string>
@@ -355,8 +354,6 @@
     <string name="nc_permissions_rationale_dialog_title">Please allow permissions</string>
     <string name="nc_permissions_settings">ເປີດການຕັ້ງຄ່າ</string>
     <string name="nc_permissions_settings_hint">Please grant permissions at Settings > Permissions</string>
-    <string name="nc_phone_book_integration_account_not_found">Account not found</string>
-    <string name="nc_phone_book_integration_chat_via">Chat via %s</string>
     <string name="nc_pip_microphone_mute">Mute microphone</string>
     <string name="nc_pip_microphone_unmute">Enable microphone</string>
     <string name="nc_plain_old_messages">Messages</string>
@@ -445,14 +442,6 @@
     <string name="nc_settings_notifications_declined">Notifications are declined</string>
     <string name="nc_settings_notifications_granted">Notifications are granted</string>
     <string name="nc_settings_other_notifications_ringtone">Messages</string>
-    <string name="nc_settings_phone_book_integration_desc">Match contacts based on phone number to integrate Talk shortcut into system contacts app</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_429">Error 429 Too Many Requests</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_description">You can set your phone number so other users will be able to find you</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_edit_text_hint">Enter phone number</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_invalid">Invalid phone number</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_success">Phone number set successfully</string>
-    <string name="nc_settings_phone_book_integration_phone_number_dialog_title">ເບີໂທລະສັບ</string>
-    <string name="nc_settings_phone_book_integration_title">Phone number integration</string>
     <string name="nc_settings_privacy">ສ່ວນຕົວ</string>
     <string name="nc_settings_proxy_host_title">Proxy host</string>
     <string name="nc_settings_proxy_password_title">Proxy password</string>
@@ -487,7 +476,6 @@
     <string name="nc_settings_warning">ແຈ້ງເຕືອນ</string>
     <string name="nc_settings_wrong_account">Only current account can be reauthorized</string>
     <string name="nc_share_contact">Share contact</string>
-    <string name="nc_share_contact_permission">Permission to read contacts is required</string>
     <string name="nc_share_current_location">Share current location</string>
     <string name="nc_share_link">ແບ່ງປັນລິງ</string>
     <string name="nc_share_location">Share location</string>
@@ -533,7 +521,6 @@
     <string name="next_week">Next week</string>
     <string name="no_conversations_archived">No archived conversations</string>
     <string name="no_offline_messages_saved">No offline messages saved</string>
-    <string name="no_phone_book_integration_due_to_permissions">No phone number integration due to missing permissions</string>
     <string name="notification_all_messages">All messages</string>
     <string name="notification_mention_only">\@-mentions only</string>
     <string name="notification_off">Off</string>
